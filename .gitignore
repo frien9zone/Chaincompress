@@ -1,0 +1,22 @@
+# Локальні конфігурації
+.env
+.env.*
+!.env.example
+
+# Python і Jupyter
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Залежності та збірки
+node_modules/
+dist/
+coverage/
+contracts/artifacts/
+contracts/cache/
+
+# Вихідні зображення та результати експериментів
+/data/*
+!/data/.gitkeep
