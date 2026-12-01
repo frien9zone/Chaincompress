@@ -6,7 +6,7 @@
 
 **Автори** — Зінченко Г.Є. та Кадигроб Т.А., група ПЗПІ-23-9.
 
-**Поточний етап** — реалізація блокчейн-частини та локальна перевірка CI (ЛР № 2).
+**Поточний етап** — реалізовано блокчейн-частину та підтверджено запуск CI (ЛР № 2).
 
 ## Призначення
 
@@ -101,4 +101,4 @@ python -m oracle.gas_demo --stage after-opt2 --evidence-dir "$run_dir"
 
 ### GitHub Actions
 
-[Workflow CI](.github/workflows/ci.yml) запускає Solidity-тести, перевірку 85 % рядків і гілок, Slither і два набори Python-тестів на `push`, `pull_request` та вручну. CI налаштовано локально, запуск GitHub Actions очікує публікації гілки. [Відтворення й докази](docs/lr2/ci-cd.md).
+[Workflow CI](.github/workflows/ci.yml) запускає Solidity-тести, перевірку 85 % рядків і гілок, Slither і два набори Python-тестів на `push`, `pull_request` та вручну. У першому запуску на гілці `lab2-blockchain` пройшли всі три jobs. [Запуск GitHub Actions](https://github.com/frien9zone/Chaincompress/actions/runs/46710886280), [відтворення й докази](docs/lr2/ci-cd.md).

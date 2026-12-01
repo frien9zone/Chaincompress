@@ -1,0 +1,48 @@
+Extract from GitHub Actions job logs for run 46710886280
+https://github.com/frien9zone/Chaincompress/actions/runs/46710886280
+Commit: c4fbf2237ded97b799ea8402a8c2d5bc05e5b9c4
+Runner timestamps are UTC.
+
+Slither static analysis (success)
+https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869712736
+2026-12-01T18:06:42.8067178Z forge Version: 1.3.1-v1.3.1
+2026-12-01T18:06:52.9051811Z forge Version: 1.3.1-v1.3.1
+2026-12-01T18:06:52.9073046Z Python 3.12.16
+2026-12-01T18:06:56.4391951Z . analyzed (10 contracts with 102 detectors), 5 result(s) found
+2026-12-01T18:06:56.5186907Z Slither pipeline exit: 0
+2026-12-01T18:06:56.5601492Z Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.acceptDeal(uint256)
+2026-12-01T18:06:56.5602453Z Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.settleDeal(uint256)
+2026-12-01T18:06:56.5603082Z Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.refundExpired(uint256)
+2026-12-01T18:06:56.5603799Z Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.createDeal(bytes32,address,uint128,uint64,uint64)
+2026-12-01T18:06:56.5604529Z Reviewed: Informational/High low-level-calls — contracts/StorageDeal.sol StorageDeal.withdraw()
+2026-12-01T18:06:56.5605029Z Slither totals: 0 High, 0 Medium, 4 Low, 1 Informational, 0 Optimization
+2026-12-01T18:06:56.5605375Z PASS: no blocking Slither findings.
+2026-12-01T18:06:58.1000142Z Artifact static-analysis has been successfully uploaded! Final size is 9008 bytes. Artifact ID is 15521296857
+
+Solidity tests and coverage (success)
+https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869713409
+2026-12-01T18:06:48.0713028Z forge Version: 1.3.1-v1.3.1
+2026-12-01T18:06:48.5204002Z forge Version: 1.3.1-v1.3.1
+2026-12-01T18:06:48.9895033Z Python 3.12.16
+2026-12-01T18:06:50.9514832Z Compiling 38 files with Solc 0.8.30
+2026-12-01T18:06:57.3354460Z Ran 9 test suites in 3.48s (3.79s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)
+2026-12-01T18:06:57.3694540Z Compiling 38 files with Solc 0.8.30
+2026-12-01T18:07:06.7875526Z Ran 9 test suites in 7.21s (8.03s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)
+2026-12-01T18:07:06.9258220Z Compiling 38 files with Solc 0.8.30
+2026-12-01T18:07:16.4249546Z Ran 9 test suites in 7.31s (12.98s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)
+2026-12-01T18:07:17.5046784Z ModelAudit.sol: lines 24/24 (100.00%), branches 5/5 (100.00%)
+2026-12-01T18:07:17.5047330Z FileRegistry.sol: lines 77/77 (100.00%), branches 16/16 (100.00%)
+2026-12-01T18:07:17.5047912Z StorageDeal.sol: lines 55/55 (100.00%), branches 14/14 (100.00%)
+2026-12-01T18:07:17.5048395Z Production total: lines 156/156 (100.00%), branches 35/35 (100.00%)
+2026-12-01T18:07:17.5048945Z PASS: production lines and branches meet the 85% minimum.
+2026-12-01T18:07:21.6836160Z Ran 9 test suites in 4.10s (4.28s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)
+2026-12-01T18:07:23.4805883Z Artifact solidity-checks has been successfully uploaded! Final size is 17916 bytes. Artifact ID is 15521901750
+
+Oracle and CI policy tests (success)
+https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869713462
+2026-12-01T18:06:39.5128914Z Python 3.12.16
+2026-12-01T18:07:01.5409849Z Ran 9 tests in 0.028s
+2026-12-01T18:07:01.5410267Z OK
+2026-12-01T18:07:02.8964544Z Ran 17 tests in 1.198s
+2026-12-01T18:07:02.8964949Z OK
+2026-12-01T18:07:04.3235421Z Artifact python-checks has been successfully uploaded! Final size is 3816 bytes. Artifact ID is 15521466177\n

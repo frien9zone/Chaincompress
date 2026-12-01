@@ -1,0 +1,278 @@
+{
+  "run": {
+    "id": 46710886280,
+    "name": "ChainCompress CI",
+    "head_branch": "lab2-blockchain",
+    "head_sha": "c4fbf2237ded97b799ea8402a8c2d5bc05e5b9c4",
+    "event": "push",
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/frien9zone/Chaincompress/actions/runs/46710886280",
+    "created_at": "2026-12-01T18:06:31Z",
+    "updated_at": "2026-12-01T18:07:27Z"
+  },
+  "jobs": [
+    {
+      "id": 142869712736,
+      "name": "Slither static analysis",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869712736",
+      "started_at": "2026-12-01T18:06:36Z",
+      "completed_at": "2026-12-01T18:07:01Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Install security dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Analyze contracts and check findings",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Write analysis summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Upload Slither evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Post Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142869713409,
+      "name": "Solidity tests and coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869713409",
+      "started_at": "2026-12-01T18:06:36Z",
+      "completed_at": "2026-12-01T18:07:27Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Build, test and check coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Write Solidity summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Upload Solidity evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142869713462,
+      "name": "Oracle and CI policy tests",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/frien9zone/Chaincompress/actions/runs/46710886280/job/142869713462",
+      "started_at": "2026-12-01T18:06:35Z",
+      "completed_at": "2026-12-01T18:07:07Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Install oracle dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Test oracle and CI policies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Write Python summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Upload Python evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15521901750,
+      "name": "solidity-checks",
+      "size_in_bytes": 17916,
+      "digest": "sha256:f705ebca01d54b208eff93005b170f6f06d642fccbfc4240c123499e7b1348cb",
+      "expired": false,
+      "created_at": "2026-12-01T18:07:23Z",
+      "expires_at": "2026-12-31T18:07:21Z"
+    },
+    {
+      "id": 15521466177,
+      "name": "python-checks",
+      "size_in_bytes": 3816,
+      "digest": "sha256:9bce7ca9124d39ba2dd7a9fc69240e5ca4bb9cd93e2302d8d8998738a045f88c",
+      "expired": false,
+      "created_at": "2026-12-01T18:07:04Z",
+      "expires_at": "2026-12-31T18:07:03Z"
+    },
+    {
+      "id": 15521296857,
+      "name": "static-analysis",
+      "size_in_bytes": 9008,
+      "digest": "sha256:197cefad36a305ed3e38c0aa827a3abe5559b5d820f96667a01b7a339e5e0dfc",
+      "expired": false,
+      "created_at": "2026-12-01T18:06:57Z",
+      "expires_at": "2026-12-31T18:06:56Z"
+    }
+  ]
+}
