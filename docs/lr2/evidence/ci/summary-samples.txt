@@ -1,0 +1,19 @@
+Local samples of the workflow summary commands
+
+### Solidity
+
+- Checks: success
+- Ran 9 test suites in 22.43s (23.72s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)
+- Production total: lines 156/156 (100.00%), branches 35/35 (100.00%)
+
+### Slither
+
+- Checks: success
+- Slither totals: 0 High, 0 Medium, 4 Low, 1 Informational, 0 Optimization
+- PASS: no blocking Slither findings.
+
+### Python
+
+- Checks: success
+- Oracle: Ran 9 tests in 0.463s
+- CI policies: Ran 17 tests in 42.893s

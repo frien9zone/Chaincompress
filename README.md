@@ -6,7 +6,7 @@
 
 **Автори** — Зінченко Г.Є. та Кадигроб Т.А., група ПЗПІ-23-9.
 
-**Поточний етап** — аналіз предметної області та проєктування системи (ЛР № 1).
+**Поточний етап** — реалізація блокчейн-частини та локальна перевірка CI (ЛР № 2).
 
 ## Призначення
 
@@ -48,3 +48,57 @@ ChainCompress підбирає формат JPEG, WebP або AVIF і парам
 | [`docs/`](docs/) | Проєктна документація й архітектурні діаграми |
 
 Змінні інтеграції блокчейну та сховища описано у файлі [`.env.example`](.env.example).
+
+## Блокчейн-частина
+
+`ModelAudit` реєструє версії моделей і події аудиту. `FileRegistry` зберігає CID, SHA-256 файлів і параметри стиснення. `StorageDeal` резервує оплату, веде стан угоди та зараховує кошти для виведення. Локальний сценарій використовує Anvil, офлайн-вузол Kubo і заглушку оракула з фактичним вимірюванням SSIM та окремим тестовим прогнозом. [Контракти](docs/lr2/contracts-implementation.md), [IPFS та оракул](docs/lr2/ipfs-oracle-implementation.md).
+
+### Середовище і тести
+
+Потрібні Git Bash, Foundry 1.3.1 і Python 3.12. Forge встановлює погоджений Solidity 0.8.30. Скрипт завантажує OpenZeppelin Contracts 5.4.0 і forge-std 1.9.7 та перевіряє зафіксовані коміти. Для демонстрації потрібен Kubo 0.36.0. [Підготовка Windows](docs/lr2/environment-setup.md).
+
+```bash
+bash script/install-dependencies.sh
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install --only-binary=:all: -r oracle/requirements.txt
+forge build
+forge test -vv
+forge coverage --report lcov
+python script/check_coverage.py lcov.info
+python -m unittest discover -s tests/python -v
+python -m unittest discover -s tests/ci -v
+```
+
+`bash script/ci-foundry.sh` додатково перевіряє форматування, фіксує параметри fuzz та інваріантів і зберігає звіти Forge у `ci-artifacts/solidity/`.
+
+### Статичний аналіз
+
+Для Slither 0.11.6 використовується окреме середовище.
+
+```bash
+python -m venv .venv-security
+source .venv-security/Scripts/activate
+python -m pip install --only-binary=:all: -r security/requirements.txt
+bash script/ci-slither.sh
+```
+
+Для повторного запуску вкажіть новий каталог звітів як аргумент `ci-slither.sh`. Перевірка порівнює результати з розібраними зауваженнями після оптимізацій. [Політика Slither](docs/lr2/ci-cd.md#статичний-аналіз).
+
+### Локальна демонстрація
+
+У Git Bash з активним `.venv` і доступними в `PATH` Anvil та Kubo виконайте наступні команди. Повний сценарій охоплює реєстрацію JPEG, прийняття й завершення угоди, виплату провайдеру, аудит і окреме повернення за неприйнятою угодою.
+
+```bash
+forge build
+python -m oracle.local_demo
+mkdir -p .chaincompress-local
+run_dir=$(mktemp -d .chaincompress-local/gas-check.XXXXXX)
+python -m oracle.gas_demo --stage after-opt2 --evidence-dir "$run_dir"
+```
+
+Обидва сценарії самі запускають і зупиняють локальні процеси. Квитанції й методику порівняння наведено у [звіті газу](docs/lr2/gas-analysis.md).
+
+### GitHub Actions
+
+[Workflow CI](.github/workflows/ci.yml) запускає Solidity-тести, перевірку 85 % рядків і гілок, Slither і два набори Python-тестів на `push`, `pull_request` та вручну. CI налаштовано локально, запуск GitHub Actions очікує публікації гілки. [Відтворення й докази](docs/lr2/ci-cd.md).

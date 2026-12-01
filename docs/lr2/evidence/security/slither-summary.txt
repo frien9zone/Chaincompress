@@ -1,0 +1,192 @@
+Command: slither . --ignore-compile --foundry-build-info-directory .security-tmp/out/build-info --exclude-dependencies --filter-paths (^|[\/])(lib|tests|script)[\/] --disable-color --print human-summary,contract-summary
+Exit code: 0
+
+--- stdout ---
+--ignore-compile used, if something goes wrong, consider removing the ignore compile flag
+'forge config --json' running
+
+--- stderr ---
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 3
+Number of contracts in dependencies: 7
+Source lines of code (SLOC) in source files: 365
+Source lines of code (SLOC) in dependencies: 169
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 1
+Number of low issues: 4
+Number of medium issues: 0
+Number of high issues: 0
+
+ERCs: ERC165
+
++--------------+-------------+--------+------------+--------------+-------------+
+| Name         | # functions | ERCS   | ERC20 info | Complex code | Features    |
++--------------+-------------+--------+------------+--------------+-------------+
+| FileRegistry | 39          | ERC165 |            | No           |             |
+| ModelAudit   | 29          | ERC165 |            | No           |             |
+| StorageDeal  | 41          | ERC165 |            | No           | Receive ETH |
+|              |             |        |            |              | Send ETH    |
++--------------+-------------+--------+------------+--------------+-------------+
+INFO:Printers:
++ Contract FileRegistry (Most derived contract)
+  - From Pausable
+    - _pause() (internal)
+    - _requireNotPaused() (internal)
+    - _requirePaused() (internal)
+    - _unpause() (internal)
+    - paused() (public)
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+  - From AccessControl
+    - _checkRole(bytes32) (internal)
+    - _checkRole(bytes32,address) (internal)
+    - _grantRole(bytes32,address) (internal)
+    - _revokeRole(bytes32,address) (internal)
+    - _setRoleAdmin(bytes32,bytes32) (internal)
+    - getRoleAdmin(bytes32) (public)
+    - hasRole(bytes32,address) (public)
+    - supportsInterface(bytes4) (public)
+  - From FileRegistry
+    - _isSupportedCid(bytes) (private)
+    - _validateInput(FileRegistry.FileInput) (private)
+    - auditFile(bytes32,uint16,bytes32) (external)
+    - constructor(ModelAudit,address,address,address) (public)
+    - getFile(bytes32) (external)
+    - grantRole(bytes32,address) (public)
+    - pause() (external)
+    - registerFile(FileRegistry.FileInput) (external)
+    - renounceRole(bytes32,address) (public)
+    - replaceOracle(address) (external)
+    - revokeRole(bytes32,address) (public)
+    - unpause() (external)
+
++ Contract ModelAudit (Most derived contract)
+  - From AccessControl
+    - _checkRole(bytes32) (internal)
+    - _checkRole(bytes32,address) (internal)
+    - _grantRole(bytes32,address) (internal)
+    - _revokeRole(bytes32,address) (internal)
+    - _setRoleAdmin(bytes32,bytes32) (internal)
+    - getRoleAdmin(bytes32) (public)
+    - grantRole(bytes32,address) (public)
+    - hasRole(bytes32,address) (public)
+    - renounceRole(bytes32,address) (public)
+    - revokeRole(bytes32,address) (public)
+    - supportsInterface(bytes4) (public)
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+  - From ModelAudit
+    - _requireModel(bytes32) (private)
+    - constructor(address) (public)
+    - getModel(bytes32) (external)
+    - isActive(bytes32) (external)
+    - recordAudit(bytes32,bytes32,address,uint16,bytes32) (external)
+    - registerModel(bytes32,bytes32) (external)
+    - setActive(bytes32,bool) (external)
+
++ Contract StorageDeal (Most derived contract)
+  - From ReentrancyGuard
+    - _nonReentrantAfter() (private)
+    - _nonReentrantBefore() (private)
+    - _reentrancyGuardEntered() (internal)
+    - constructor() (internal)
+  - From Pausable
+    - _pause() (internal)
+    - _requireNotPaused() (internal)
+    - _requirePaused() (internal)
+    - _unpause() (internal)
+    - paused() (public)
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+  - From AccessControl
+    - _checkRole(bytes32) (internal)
+    - _checkRole(bytes32,address) (internal)
+    - _grantRole(bytes32,address) (internal)
+    - _revokeRole(bytes32,address) (internal)
+    - _setRoleAdmin(bytes32,bytes32) (internal)
+    - getRoleAdmin(bytes32) (public)
+    - grantRole(bytes32,address) (public)
+    - hasRole(bytes32,address) (public)
+    - renounceRole(bytes32,address) (public)
+    - revokeRole(bytes32,address) (public)
+    - supportsInterface(bytes4) (public)
+  - From StorageDeal
+    - _requireDeal(uint256) (private)
+    - acceptDeal(uint256) (external)
+    - constructor(FileRegistry,address) (public)
+    - createDeal(bytes32,address,uint128,uint64,uint64) (external)
+    - getDeal(uint256) (external)
+    - pause() (external)
+    - refundExpired(uint256) (external)
+    - settleDeal(uint256) (external)
+    - unpause() (external)
+    - withdraw() (external)
+
++ Contract AccessControl
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+  - From AccessControl
+    - _checkRole(bytes32) (internal)
+    - _checkRole(bytes32,address) (internal)
+    - _grantRole(bytes32,address) (internal)
+    - _revokeRole(bytes32,address) (internal)
+    - _setRoleAdmin(bytes32,bytes32) (internal)
+    - getRoleAdmin(bytes32) (public)
+    - grantRole(bytes32,address) (public)
+    - hasRole(bytes32,address) (public)
+    - renounceRole(bytes32,address) (public)
+    - revokeRole(bytes32,address) (public)
+    - supportsInterface(bytes4) (public)
+
++ Contract IAccessControl
+  - From IAccessControl
+    - getRoleAdmin(bytes32) (external)
+    - grantRole(bytes32,address) (external)
+    - hasRole(bytes32,address) (external)
+    - renounceRole(bytes32,address) (external)
+    - revokeRole(bytes32,address) (external)
+
++ Contract Context
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+
++ Contract Pausable
+  - From Context
+    - _contextSuffixLength() (internal)
+    - _msgData() (internal)
+    - _msgSender() (internal)
+  - From Pausable
+    - _pause() (internal)
+    - _requireNotPaused() (internal)
+    - _requirePaused() (internal)
+    - _unpause() (internal)
+    - paused() (public)
+
++ Contract ReentrancyGuard
+  - From ReentrancyGuard
+    - _nonReentrantAfter() (private)
+    - _nonReentrantBefore() (private)
+    - _reentrancyGuardEntered() (internal)
+    - constructor() (internal)
+
++ Contract ERC165
+  - From ERC165
+    - supportsInterface(bytes4) (public)
+
++ Contract IERC165
+  - From IERC165
+    - supportsInterface(bytes4) (external)
+
+INFO:Slither:. analyzed (10 contracts)

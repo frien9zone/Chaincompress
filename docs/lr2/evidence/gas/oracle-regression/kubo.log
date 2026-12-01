@@ -1,0 +1,5 @@
+Kubo version: 0.36.0
+Swarm not listening, running in offline mode.
+RPC API server listening on /ip4/127.0.0.1/tcp/51147
+Gateway server listening on /ip4/127.0.0.1/tcp/51148
+Daemon is ready

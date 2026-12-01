@@ -1,0 +1,4 @@
+﻿operation,status,beforeGas,afterOpt1Gas,afterOpt2Gas,opt1SavedGas,opt1SavedPct,opt2SavedGas,opt2SavedPct,totalSavedGas,totalSavedPct
+revertWithdrawNoCredit,0,28564,28564,28564,0,0.00,0,0.00,0,0.00
+revertSettleAgain,0,25959,25959,25953,0,0.00,6,0.02,6,0.02
+revertGrantOracleRole,0,23360,23360,23360,0,0.00,0,0.00,0,0.00

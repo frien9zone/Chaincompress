@@ -1,0 +1,38 @@
+Command: git diff --check
+Exit code: 0
+Command: git status --short
+ M .env.example
+ M .gitignore
+?? .gitattributes
+?? AGENTS.md
+?? contracts/FileRegistry.sol
+?? contracts/ModelAudit.sol
+?? contracts/StorageDeal.sol
+?? docs/lr2/
+?? foundry.toml
+?? labs/
+?? lib/
+?? oracle/common.py
+?? oracle/deploy_local.py
+?? oracle/fixtures/
+?? oracle/gas_demo.py
+?? oracle/images.py
+?? oracle/ipfs.py
+?? oracle/local_demo.py
+?? oracle/oracle_stub.py
+?? oracle/requirements.txt
+?? oracle/verify_integrity.py
+?? remappings.txt
+?? script/
+?? security/
+?? tests/ChainCompressFuzz.t.sol
+?? tests/ChainCompressIntegration.t.sol
+?? tests/FileRegistry.t.sol
+?? tests/FoundrySmoke.t.sol
+?? tests/ModelAudit.t.sol
+?? tests/StorageDeal.t.sol
+?? tests/helpers/
+?? tests/invariant/
+?? tests/python/
+Exit code: 0
+Branch: lab2-blockchain

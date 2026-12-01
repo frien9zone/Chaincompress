@@ -1,0 +1,28 @@
+Command: .\.venv\Scripts\python.exe -m oracle.gas_demo --stage after-opt1
+Kubo 0.36.0 offline on http://127.0.0.1:51056, gateway http://127.0.0.1:51057, PID 1208
+anvil/v1.3.1 chain 31337 on http://127.0.0.1:51055, PID 17948
+Deployed ModelAudit: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Deployed FileRegistry: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+Deployed StorageDeal: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+Registered stub model: 0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6 artifact SHA-256 0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f
+FileRegistry.registerFile status=1 tx=0x1b7ffc540d22303d518dc1ebf224c1337c37b26afa2ca84bfe36f30854a872f8
+fileId=0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4 CID=bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a pinned=True
+original SHA-256=c3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d compressed SHA-256=6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8
+Measured SSIM=0.985212955607, actualSsim=9852, sizeBytes=4958
+Stub predictions predictedSsim=9700, predictedSizeBytes=5000
+Repeated requestId: existing record verified, no second transaction
+ACCEPTED: integrity verified (exit 0) SHA-256=0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8
+REJECTED: received bytes differ from FileRegistry (exit 1) SHA-256=0x5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd
+Settled deal 1 at 1796000128, withdrew 4958000000000000 wei for provider 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+Refunded deal 2 at 1796000430, withdrew 4958000000000000 wei for owner 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+ModelAudit.QualityAudited status=1 tx=0x895570600564b3b1fb825c63c662e251d4a39c5f6a67243cb12e293091ff2ba6
+Anvil stopped (PID 17948)
+Kubo stopped (PID 1208)
+Evidence saved to D:\Blockchain\Chaincompress\docs\lr2\evidence\gas\transaction-receipts\after-opt1
+deployments: 3,479,464 gas
+setup: 122,248 gas
+mainScenario: 653,818 gas
+registerAndCreate: 489,031 gas
+refundScenario: 559,459 gas
+N08: FAIL
+Exit code: 0

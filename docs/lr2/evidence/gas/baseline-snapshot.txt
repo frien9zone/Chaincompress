@@ -1,0 +1,82 @@
+Command: forge snapshot --snap docs/lr2/evidence/gas/before.snap --no-match-test ^(testFuzz|invariant_)
+Compiling 27 files with Solc 0.8.30
+Solc 0.8.30 finished in 18.86s
+Compiler run successful!
+
+Ran 1 test for tests/FoundrySmoke.t.sol:FoundrySmokeTest
+[PASS] testOpenZeppelinAccessControl() (gas: 273598)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 20.68ms (16.54ms CPU time)
+
+Ran 9 tests for tests/ModelAudit.t.sol:ModelAuditTest
+[PASS] testAdminOnlyAndUnknownModelHandling() (gas: 82775)
+[PASS] testAuditsActiveVersionAtMaximumScoreWithoutChangingIt() (gas: 105263)
+[PASS] testOnlyRegistryCanAuditAnInactiveKnownModel() (gas: 99526)
+[PASS] testRegistersAndChangesModelStatus() (gas: 77813)
+[PASS] testRejectsDuplicateModelAndZeroInput() (gas: 66383)
+[PASS] testRejectsEmptyEvidenceForOtherwiseValidAudit() (gas: 94226)
+[PASS] testRejectsMissingAuditIdentity() (gas: 100395)
+[PASS] testRejectsZeroAdministratorAtDeployment() (gas: 36236)
+[PASS] testRevokedRegistryCannotAppendHistory() (gas: 83974)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 21.58ms (3.22ms CPU time)
+
+Ran 1 test for tests/invariant/ChainCompressInvariant.t.sol:ChainCompressInvariantTest
+[PASS] testHandlerMutatesStateAndRejectsDuplicateOperations() (gas: 851252)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 47.03ms (12.28ms CPU time)
+
+Ran 8 tests for tests/StorageDeal.t.sol:StorageDealExtendedTest
+[PASS] testAcceptsLargestRepresentableEndTimestamp() (gas: 271916)
+[PASS] testPauseEventsAndUnpauseRestoresCreatingAndAccepting() (gas: 441391)
+[PASS] testRejectsInvalidDeploymentConfiguration() (gas: 127138)
+[PASS] testSettlementsAccumulateCreditAndLeavePendingEscrowLocked() (gas: 647959)
+[PASS] testTerminalDealsCannotBeAcceptedOrSwitchedToOtherTerminalState() (gas: 487610)
+[PASS] testTwoExpiredOffersAccumulateOneOwnerCredit() (gas: 442021)
+[PASS] testUncreditedAccountCannotWithdrawAnotherAccountsCredit() (gas: 284191)
+[PASS] testWithdrawalGuardRejectsNestedCallAndPaysCreditOnce() (gas: 481766)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 8.24ms (1.56ms CPU time)
+
+Ran 9 tests for tests/StorageDeal.t.sol:StorageDealTest
+[PASS] testAcceptsOnlyDesignatedProviderAtDeadlineAndOnlyOnce() (gas: 253335)
+[PASS] testCreatesEscrowWithMeasuredSizeAndExactTerms() (gas: 257131)
+[PASS] testOnlyRegisteredFileOwnerMayCreateDeal() (gas: 61038)
+[PASS] testRefundsOnlyExpiredUnacceptedDealToOwner() (gas: 278457)
+[PASS] testRejectsInvalidTermsIncludingTimeOverflow() (gas: 192445)
+[PASS] testRejectsNonexistentDealsForEveryTransition() (gas: 27658)
+[PASS] testRejectsUnderpaymentOverpaymentAndChecksWidePrice() (gas: 142370)
+[PASS] testSettlesOnceAtEndAndPaysProviderViaCredit() (gas: 315076)
+[PASS] testWithdrawalRevertPreservesCreditAndEscrowBalance() (gas: 368114)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.78ms (1.27ms CPU time)
+
+Ran 9 tests for tests/FileRegistry.t.sol:FileRegistryExtendedTest
+[PASS] testAcceptsAllowedCodecAndQualityCombinations() (gas: 3339198)
+[PASS] testAcceptsZeroAndMaximumSsimAtTheirExactThresholds() (gas: 583659)
+[PASS] testGrantedAuditorCanAuditWithoutChangingMetadata() (gas: 357613)
+[PASS] testOnlyAuditorAdministratorCanGrantOrRevokeOrdinaryRoles() (gas: 33228)
+[PASS] testPauseAdministrationAndEvents() (gas: 316306)
+[PASS] testRejectsInvalidDeploymentConfiguration() (gas: 163994)
+[PASS] testRejectsWrongCidV1CodecAndDigestHeader() (gas: 45970)
+[PASS] testRenouncingAnOrdinaryRolePreservesTheCurrentOracle() (gas: 303747)
+[PASS] testRevokedAuditorCannotSubmitAudit() (gas: 316630)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 82.93ms (32.62ms CPU time)
+
+Ran 5 tests for tests/ChainCompressIntegration.t.sol:ChainCompressIntegrationTest
+[PASS] testAuditRequiresTheInterContractRoleAndCanResumeAfterRegrant() (gas: 344484)
+[PASS] testIndependentOwnersAndProvidersKeepPaymentsIsolated() (gas: 1018507)
+[PASS] testOracleRotationKeepsEarlierRecordAndDealUsable() (gas: 841741)
+[PASS] testOwnerCanUseExistingFileAfterModelDeactivation() (gas: 589437)
+[PASS] testPausedSystemStillAllowsHistoricalAuditSettlementRefundAndWithdrawal() (gas: 838170)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 75.97ms (39.68ms CPU time)
+
+Ran 9 tests for tests/FileRegistry.t.sol:FileRegistryTest
+[PASS] testEnforcesOracleAndAuditorRolesAndAuditableFields() (gas: 323083)
+[PASS] testPausesAndReinstallsOracleAfterSelfRenunciation() (gas: 347977)
+[PASS] testRejectsDuplicateRequestAndKeepsOriginalRecord() (gas: 304576)
+[PASS] testRejectsInactiveAndUnknownModelVersions() (gas: 81265)
+[PASS] testRejectsLowMeasuredSsimDespiteHighPrediction() (gas: 45816)
+[PASS] testReplacesOracleAtomicallyAndBlocksGenericRoleChanges() (gas: 361258)
+[PASS] testStoresFullRecordWhenMeasuredSsimEqualsThreshold() (gas: 305449)
+[PASS] testValidatesMetadataAndSsimRanges() (gas: 196982)
+[PASS] testValidatesSupportedCidForms() (gas: 694822)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 13.28ms (8.07ms CPU time)
+
+Ran 8 test suites in 230.61ms (275.49ms CPU time): 51 tests passed, 0 failed, 0 skipped (51 total tests)
+Exit code: 0

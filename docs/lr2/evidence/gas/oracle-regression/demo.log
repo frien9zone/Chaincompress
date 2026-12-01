@@ -1,0 +1,17 @@
+Kubo 0.36.0 offline on http://127.0.0.1:51147, gateway http://127.0.0.1:51148, PID 26668
+anvil/v1.3.1 chain 31337 on http://127.0.0.1:51146, PID 16840
+Deployed ModelAudit: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Deployed FileRegistry: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+Deployed StorageDeal: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+Registered stub model: 0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6 artifact SHA-256 0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f
+FileRegistry.registerFile status=1 tx=0xc89df37834b27ecd9e5ce5a41a4cbb58fa4371ebf5ddd4ee5925337d67d6ec20
+fileId=0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4 CID=bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a pinned=True
+original SHA-256=c3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d compressed SHA-256=6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8
+Measured SSIM=0.985212955607, actualSsim=9852, sizeBytes=4958
+Stub predictions predictedSsim=9700, predictedSizeBytes=5000
+Repeated requestId: existing record verified, no second transaction
+ACCEPTED: integrity verified (exit 0) SHA-256=0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8
+REJECTED: received bytes differ from FileRegistry (exit 1) SHA-256=0x5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd
+ModelAudit.QualityAudited status=1 tx=0x40077c76b316b389e96f43935858e8bf79e5b08c44c9173053f932ed2e5cd175
+Anvil stopped (PID 16840)
+Kubo stopped (PID 26668)

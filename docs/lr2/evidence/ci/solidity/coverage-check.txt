@@ -1,0 +1,5 @@
+ModelAudit.sol: lines 24/24 (100.00%), branches 5/5 (100.00%)
+FileRegistry.sol: lines 77/77 (100.00%), branches 16/16 (100.00%)
+StorageDeal.sol: lines 55/55 (100.00%), branches 14/14 (100.00%)
+Production total: lines 156/156 (100.00%), branches 35/35 (100.00%)
+PASS: production lines and branches meet the 85% minimum.

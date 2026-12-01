@@ -1,0 +1,1 @@
+Git Bash status for Python sys.exit(-1): 127

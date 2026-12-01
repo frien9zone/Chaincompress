@@ -1,0 +1,78 @@
+{
+  "branch": "lab2-blockchain",
+  "head": "a9ede1dbca52db996d72e7b4ceca9bc1bdfa0ab8",
+  "status": [
+    "## lab2-blockchain",
+    " M .env.example",
+    " M .gitignore",
+    "?? .gitattributes",
+    "?? AGENTS.md",
+    "?? contracts/FileRegistry.sol",
+    "?? contracts/ModelAudit.sol",
+    "?? contracts/StorageDeal.sol",
+    "?? docs/lr2/",
+    "?? foundry.toml",
+    "?? labs/",
+    "?? lib/",
+    "?? oracle/common.py",
+    "?? oracle/deploy_local.py",
+    "?? oracle/fixtures/",
+    "?? oracle/images.py",
+    "?? oracle/ipfs.py",
+    "?? oracle/local_demo.py",
+    "?? oracle/oracle_stub.py",
+    "?? oracle/requirements.txt",
+    "?? oracle/verify_integrity.py",
+    "?? remappings.txt",
+    "?? script/",
+    "?? security/",
+    "?? tests/ChainCompressFuzz.t.sol",
+    "?? tests/ChainCompressIntegration.t.sol",
+    "?? tests/FileRegistry.t.sol",
+    "?? tests/FoundrySmoke.t.sol",
+    "?? tests/ModelAudit.t.sol",
+    "?? tests/StorageDeal.t.sol",
+    "?? tests/helpers/",
+    "?? tests/invariant/",
+    "?? tests/python/"
+  ],
+  "files": [
+    {
+      "path": "contracts/ModelAudit.sol",
+      "sha256": "0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f"
+    },
+    {
+      "path": "contracts/FileRegistry.sol",
+      "sha256": "15c7ce6cf98d7c071638078df39c1cad30070e295d527b5a045a80a4ec9a6075"
+    },
+    {
+      "path": "contracts/StorageDeal.sol",
+      "sha256": "305ff16440cce5b848b2a0e227d246d81229d5fd6d6bf284eb84c97139746dd4"
+    },
+    {
+      "path": "foundry.toml",
+      "sha256": "e7f2259629d4cde1c8630c03a7baf2319fcc5eb5f1a31e3f294c68d79f71f059"
+    },
+    {
+      "path": "notebooks/div2k_analysis.ipynb",
+      "sha256": "f39ba1fb6053a96230e1cb0330c33da5f61e83e411a6ec7d91a5fd5a5bfbadbe"
+    },
+    {
+      "path": "docs/lr2/gas-baseline.txt",
+      "sha256": "2cf516f327dcb7a360567c40ad93ac1267f1cb8083a69cb5e17226b1fb253ba1"
+    },
+    {
+      "path": "labs/ЛР 1 - Аналіз і проєктування.docx",
+      "sha256": "e8acd4cd24e7f365aceb9d45068e85a1327e25d311569d4f989833cc2b522057"
+    },
+    {
+      "path": "labs/ЛР 2 - Блокчейн-частина (1).docx",
+      "sha256": "3e97c3a3a3d53b6f1eb3d47556052ba70ac6bb6f29d1206158c4b78f42073592"
+    },
+    {
+      "path": "labs/LR1_ChainCompress (2).docx",
+      "sha256": "76ab396830e1a94a9f87cd97e0335cb6cfb6d69e7e839c789d1e167bf6751c4b"
+    }
+  ],
+  "dataDirectoryExists": false
+}

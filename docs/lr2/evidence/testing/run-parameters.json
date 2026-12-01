@@ -1,0 +1,19 @@
+{
+  "foundry": "1.3.1",
+  "solc": "0.8.30",
+  "evmVersion": "prague",
+  "optimizer": true,
+  "optimizerRuns": 200,
+  "viaIr": false,
+  "fuzz": {
+    "runs": 256,
+    "additionalRuns": 1000,
+    "seed": "0x434841494e434f4d5052455353"
+  },
+  "invariant": {
+    "depth": 64,
+    "showMetrics": true,
+    "runs": 128,
+    "failOnRevert": true
+  }
+}

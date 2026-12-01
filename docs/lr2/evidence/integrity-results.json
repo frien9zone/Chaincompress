@@ -1,0 +1,37 @@
+{
+  "kuboVersion": "0.36.0",
+  "ipfsApi": "http://127.0.0.1:50193",
+  "gateway": "http://127.0.0.1:50194",
+  "measuredSsim": 0.9852129556065742,
+  "predictionSource": "deterministic-stub",
+  "genuine": {
+    "exitCode": 0,
+    "fileId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+    "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+    "source": "ipfs",
+    "expectedSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+    "actualSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+    "expectedSizeBytes": 4958,
+    "actualSizeBytes": 4958,
+    "accepted": true
+  },
+  "tampered": {
+    "exitCode": 1,
+    "fileId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+    "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+    "source": "received-file",
+    "expectedSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+    "actualSha256": "0x5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd",
+    "expectedSizeBytes": 4958,
+    "actualSizeBytes": 4906,
+    "accepted": false
+  },
+  "repeatedRegistration": "already_registered",
+  "auditEvent": {
+    "fileId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+    "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+    "auditor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "score": 9852,
+    "evidenceHash": "0x0e8cada948a14fb5cf035f688c29d911c2a755caea3a18d2f40a22f6d884e9cc"
+  }
+}

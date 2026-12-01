@@ -1,0 +1,16 @@
+Command: .\.venv\Scripts\python.exe -m unittest discover -s tests/python -v
+test_handles_unavailable_ipfs (test_oracle.OracleTest.test_handles_unavailable_ipfs) ... ok
+test_integrity_accepts_exact_bytes (test_oracle.OracleTest.test_integrity_accepts_exact_bytes) ... ok
+test_integrity_rejects_modified_file_and_incorrect_size (test_oracle.OracleTest.test_integrity_rejects_modified_file_and_incorrect_size) ... ok
+test_measures_ssim_and_keeps_stub_prediction_separate (test_oracle.OracleTest.test_measures_ssim_and_keeps_stub_prediction_separate) ... ok
+test_model_input_canonical_vector (test_oracle.OracleTest.test_model_input_canonical_vector) ... ok
+test_rejects_invalid_compression_metadata (test_oracle.OracleTest.test_rejects_invalid_compression_metadata) ... ok
+test_rejects_mismatched_compressed_format (test_oracle.OracleTest.test_rejects_mismatched_compressed_format) ... ok
+test_requires_literal_loopback_for_local_rpc (test_oracle.OracleTest.test_requires_literal_loopback_for_local_rpc) ... ok
+test_sha256_known_vector (test_oracle.OracleTest.test_sha256_known_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.360s
+
+OK
+Exit code: 0

@@ -1,0 +1,210 @@
+Collecting aiohappyeyeballs==2.7.1 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 1))
+  Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiohttp==3.14.5 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 2))
+  Using cached aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiosignal==1.4.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 3))
+  Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting annotated-types==0.8.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 4))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting attrs==26.1.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 5))
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting bitarray==3.12.4 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 6))
+  Using cached bitarray-3.12.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting certifi==2026.11.20 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 7))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.5.3 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 8))
+  Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting ckzg==2.1.8 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 9))
+  Using cached ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+Collecting cytoolz==1.2.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 10))
+  Using cached cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+Collecting eth-account==0.14.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 11))
+  Using cached eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting eth-hash==0.8.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 12))
+  Using cached eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting eth-keyfile==0.10.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 13))
+  Using cached eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+Collecting eth-keys==0.8.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 14))
+  Using cached eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+Collecting eth-rlp==3.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 15))
+  Using cached eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting eth-typing==6.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 16))
+  Using cached eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+Collecting eth-utils==6.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 17))
+  Using cached eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+Collecting eth_abi==6.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 18))
+  Using cached eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting frozenlist==1.8.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 19))
+  Using cached frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting hexbytes==2.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 20))
+  Using cached hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting idna==3.20 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 21))
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting ImageIO==2.38.2 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 22))
+  Using cached imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+Collecting lazy-loader==0.6 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 23))
+  Using cached lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting multidict==7.2.1 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 24))
+  Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting networkx==3.7 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 25))
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting numpy==2.2.6 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 26))
+  Using cached numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting packaging==26.4 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 27))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting parsimonious==0.10.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 28))
+  Using cached parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+Collecting pillow==11.3.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 29))
+  Using cached pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting propcache==0.5.4 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 30))
+  Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting py-ecc==8.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 31))
+  Using cached py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+Collecting pycryptodome==3.24.1 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 32))
+  Using cached pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+Collecting pydantic==2.14.4 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 33))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic_core==2.50.5 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 34))
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting pyunormalize==18.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 35))
+  Using cached pyunormalize-18.0.0-py3-none-any.whl.metadata (5.5 kB)
+Collecting regex==2026.11.30 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 36))
+  Using cached regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting requests==2.34.2 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 37))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rlp==5.0.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 38))
+  Using cached rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting scikit-image==0.25.2 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 39))
+  Using cached scikit_image-0.25.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Collecting scipy==1.15.3 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 40))
+  Using cached scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting tifffile==2026.11.26 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 41))
+  Using cached tifffile-2026.11.26-py3-none-any.whl.metadata (32 kB)
+Collecting toolz==1.2.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 42))
+  Using cached toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting types-requests==2.33.0.20261030 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 43))
+  Using cached types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+Collecting typing-inspection==0.4.5 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 44))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 45))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3==2.8.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 46))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting web3==7.12.0 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 47))
+  Using cached web3-7.12.0-py3-none-any.whl.metadata (5.6 kB)
+Collecting websockets==15.0.1 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 48))
+  Using cached websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting yarl==1.25.1 (from -r .chaincompress-local/ci-wheel-check/oracle.txt (line 49))
+  Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ---------------------------------------- 1.9/1.9 MB 15.1 MB/s eta 0:00:00
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading bitarray-3.12.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (405 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+   ---------------------------------------- 3.2/3.2 MB 16.8 MB/s eta 0:00:00
+Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+   --------------------------------------- 586.3/586.3 kB 21.6 MB/s eta 0:00:00
+Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 17.2 MB/s eta 0:00:00
+Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ---------------------------------------- 16.5/16.5 MB 18.0 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+Downloading pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+   ---------------------------------------- 6.6/6.6 MB 17.8 MB/s eta 0:00:00
+Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ---------------------------------------- 2.3/2.3 MB 18.5 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ---------------------------------------- 2.3/2.3 MB 18.4 MB/s eta 0:00:00
+Downloading pyunormalize-18.0.0-py3-none-any.whl (78 kB)
+Downloading regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+   --------------------------------------- 821.0/821.0 kB 11.9 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+Downloading scikit_image-0.25.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.0 MB)
+   ---------------------------------------- 15.0/15.0 MB 17.8 MB/s eta 0:00:00
+Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)
+   ---------------------------------------- 37.3/37.3 MB 18.1 MB/s eta 0:00:00
+Downloading tifffile-2026.11.26-py3-none-any.whl (281 kB)
+Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+Downloading types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading web3-7.12.0-py3-none-any.whl (1.4 MB)
+   ---------------------------------------- 1.4/1.4 MB 14.2 MB/s eta 0:00:00
+Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\aiohappyeyeballs-2.7.1-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\aiosignal-1.4.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\annotated_types-0.8.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\attrs-26.1.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\bitarray-3.12.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\certifi-2026.11.20-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_account-0.14.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_hash-0.8.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_keyfile-0.10.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_keys-0.8.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_rlp-3.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_typing-6.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_utils-6.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\eth_abi-6.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\hexbytes-2.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\idna-3.20-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\imageio-2.38.2-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\lazy_loader-0.6-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\networkx-3.7-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\packaging-26.4-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\parsimonious-0.10.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\py_ecc-8.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\pydantic-2.14.4-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\pyunormalize-18.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\requests-2.34.2-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\rlp-5.0.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\scikit_image-0.25.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\tifffile-2026.11.26-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\toolz-1.2.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\types_requests-2.33.0.20261030-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\typing_inspection-0.4.5-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\typing_extensions-4.16.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\urllib3-2.8.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\web3-7.12.0-py3-none-any.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved d:\blockchain\chaincompress\.chaincompress-local\ci-wheel-check\oracle\yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded aiohappyeyeballs aiohttp aiosignal annotated-types attrs bitarray certifi charset-normalizer ckzg cytoolz eth-account eth-hash eth-keyfile eth-keys eth-rlp eth-typing eth-utils eth_abi frozenlist hexbytes idna ImageIO lazy-loader multidict networkx numpy packaging parsimonious pillow propcache py-ecc pycryptodome pydantic pydantic_core pyunormalize regex requests rlp scikit-image scipy tifffile toolz types-requests typing-inspection typing_extensions urllib3 web3 websockets yarl
+Exit code: 0

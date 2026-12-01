@@ -1,0 +1,147 @@
+name: ChainCompress CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  solidity:
+    name: Solidity tests and coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1 at verification
+        with:
+          version: v1.3.1
+          cache: false
+      - name: Build, test and check coverage
+        id: checks
+        run: bash script/ci-foundry.sh
+      - name: Write Solidity summary
+        if: ${{ !cancelled() }}
+        env:
+          CHECK_RESULT: ${{ steps.checks.outcome }}
+        run: |
+          {
+            printf '### Solidity\n\n- Checks: %s\n' "$CHECK_RESULT"
+            for report in ci-artifacts/solidity/forge-test.txt ci-artifacts/solidity/coverage-check.txt; do
+              if [[ -f "$report" ]]; then
+                sed -n -E 's/^(Ran .*test suites.*tests passed.*|Production total: .*)$/- \1/p' "$report"
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Solidity evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: solidity-checks
+          path: ci-artifacts/solidity/
+          if-no-files-found: error
+          retention-days: 30
+
+  security:
+    name: Slither static analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1 at verification
+        with:
+          version: v1.3.1
+          cache: false
+      - name: Install security dependencies
+        run: |
+          mkdir -p ci-artifacts/security
+          python -m pip install --only-binary=:all: -r security/requirements.txt 2>&1 | tee ci-artifacts/security/pip-install.txt
+          python -m pip check 2>&1 | tee ci-artifacts/security/pip-check.txt
+      - name: Analyze contracts and check findings
+        id: checks
+        run: bash script/ci-slither.sh
+      - name: Write analysis summary
+        if: ${{ !cancelled() }}
+        env:
+          CHECK_RESULT: ${{ steps.checks.outcome }}
+        run: |
+          {
+            printf '### Slither\n\n- Checks: %s\n' "$CHECK_RESULT"
+            if [[ -f ci-artifacts/security/slither-check.txt ]]; then
+              sed -n -E 's/^(Slither totals: .*|PASS: .*|FAIL: .*)$/- \1/p' ci-artifacts/security/slither-check.txt
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Slither evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: static-analysis
+          path: ci-artifacts/security/
+          if-no-files-found: error
+          retention-days: 30
+
+  python:
+    name: Oracle and CI policy tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install oracle dependencies
+        run: |
+          mkdir -p ci-artifacts/python
+          python --version 2>&1 | tee ci-artifacts/python/tool-versions.txt
+          python -m pip install --only-binary=:all: -r oracle/requirements.txt 2>&1 | tee ci-artifacts/python/pip-install.txt
+          python -m pip check 2>&1 | tee ci-artifacts/python/pip-check.txt
+      - name: Test oracle and CI policies
+        id: checks
+        run: |
+          python -m unittest discover -s tests/python -v 2>&1 | tee ci-artifacts/python/python-oracle.txt
+          python -m unittest discover -s tests/ci -v 2>&1 | tee ci-artifacts/python/python-ci.txt
+      - name: Write Python summary
+        if: ${{ !cancelled() }}
+        env:
+          CHECK_RESULT: ${{ steps.checks.outcome }}
+        run: |
+          {
+            printf '### Python\n\n- Checks: %s\n' "$CHECK_RESULT"
+            if [[ -f ci-artifacts/python/python-oracle.txt ]]; then
+              sed -n -E 's/^(Ran [0-9]+ tests? .*)$/- Oracle: \1/p' ci-artifacts/python/python-oracle.txt
+            fi
+            if [[ -f ci-artifacts/python/python-ci.txt ]]; then
+              sed -n -E 's/^(Ran [0-9]+ tests? .*)$/- CI policies: \1/p' ci-artifacts/python/python-ci.txt
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Python evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: python-checks
+          path: ci-artifacts/python/
+          if-no-files-found: error
+          retention-days: 30

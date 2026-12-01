@@ -1,0 +1,33 @@
+Python
+Python 3.12.14
+
+Slither
+Traceback (most recent call last):
+  File "C:\Users\<profile>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [WinError 3] ������� �� ������� ����� ��������� ����: 'C:\\Users\\<profile>\\.solc-select\\artifacts'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Blockchain\Chaincompress\.venv-security\Scripts\slither.exe\__main__.py", line 4, in <module>
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\slither\__init__.py", line 5, in <module>
+    from .slither import Slither
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\slither\slither.py", line 3, in <module>
+    from crytic_compile import CryticCompile, InvalidCompilation
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\crytic_compile\__init__.py", line 15, in <module>
+    from .compilation_unit import CompilationUnit
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\crytic_compile\compilation_unit.py", line 14, in <module>
+    from crytic_compile.compiler.compiler import CompilerVersion
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\crytic_compile\compiler\compiler.py", line 5, in <module>
+    from solc_select.solc_select import install_artifacts, installed_versions
+  File "D:\Blockchain\Chaincompress\.venv-security\Lib\site-packages\solc_select\solc_select.py", line 38, in <module>
+    Path.mkdir(ARTIFACTS_DIR, parents=True, exist_ok=True)
+  File "C:\Users\<profile>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1315, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\<profile>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] �������� � �������: 'C:\\Users\\<profile>\\.solc-select'
+Recorded version probe exit=1

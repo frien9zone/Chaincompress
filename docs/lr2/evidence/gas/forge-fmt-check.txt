@@ -1,0 +1,2 @@
+Command: forge fmt --check
+Exit code: 0

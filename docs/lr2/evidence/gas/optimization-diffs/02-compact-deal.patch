@@ -1,0 +1,109 @@
+--- a/contracts/StorageDeal.sol
++++ b/contracts/StorageDeal.sol
+@@ -29,13 +29,26 @@
+         Status status;
+     }
+ 
++    // The mapping key supplies dealId. Group provider and rate with the fields read during transitions.
++    struct StoredDeal {
++        address owner;
++        address provider;
++        uint64 term;
++        Status status;
++        bytes32 fileId;
++        uint128 rate;
++        uint64 acceptBy;
++        uint64 endsAt;
++        uint256 amount;
++    }
++
+     /// @notice Registry that supplies the file owner and measured size.
+     FileRegistry public immutable fileRegistry;
+     /// @notice ETH owed to each beneficiary, in wei.
+     mapping(address account => uint256 credit) public credits;
+ 
+     uint256 private _lastDealId;
+-    mapping(uint256 dealId => Deal) private _deals;
++    mapping(uint256 dealId => StoredDeal) private _deals;
+ 
+     event DealCreated(uint256 indexed dealId, bytes32 indexed fileId, address indexed provider, uint256 amount);
+     event DealAccepted(uint256 indexed dealId, uint64 endsAt);
+@@ -88,17 +101,16 @@
+         if (msg.value != amount) revert IncorrectPayment();
+ 
+         dealId = ++_lastDealId;
+-        _deals[dealId] = Deal({
+-            dealId: dealId,
++        _deals[dealId] = StoredDeal({
+             owner: msg.sender,
+             provider: provider,
++            term: term,
++            status: Status.Created,
+             fileId: fileId,
+             rate: rate,
+-            amount: amount,
+-            term: term,
+             acceptBy: acceptBy,
+             endsAt: 0,
+-            status: Status.Created
++            amount: amount
+         });
+         emit DealCreated(dealId, fileId, provider, amount);
+     }
+@@ -106,7 +118,7 @@
+     /// @notice Activates a pending offer when called by the designated provider by the deadline.
+     /// @param dealId Identifier of the created deal.
+     function acceptDeal(uint256 dealId) external whenNotPaused {
+-        Deal storage deal = _requireDeal(dealId);
++        StoredDeal storage deal = _requireDeal(dealId);
+         if (deal.status != Status.Created) revert InvalidState();
+         if (msg.sender != deal.provider) revert ForbiddenProvider();
+         if (block.timestamp > deal.acceptBy) revert DeadlinePassed();
+@@ -120,7 +132,7 @@
+     /// @notice Credits the provider when the storage term of an active deal has elapsed.
+     /// @param dealId Identifier of the active deal.
+     function settleDeal(uint256 dealId) external {
+-        Deal storage deal = _requireDeal(dealId);
++        StoredDeal storage deal = _requireDeal(dealId);
+         if (deal.status != Status.Active) revert InvalidState();
+         if (block.timestamp < deal.endsAt) revert TooEarly();
+ 
+@@ -132,7 +144,7 @@
+     /// @notice Credits the owner after an unaccepted offer has expired.
+     /// @param dealId Identifier of the pending deal.
+     function refundExpired(uint256 dealId) external {
+-        Deal storage deal = _requireDeal(dealId);
++        StoredDeal storage deal = _requireDeal(dealId);
+         if (deal.status != Status.Created) revert InvalidState();
+         if (block.timestamp <= deal.acceptBy) revert TooEarly();
+ 
+@@ -156,7 +168,19 @@
+     /// @param dealId Identifier of the deal.
+     /// @return Deal with its terms, timestamps and status.
+     function getDeal(uint256 dealId) external view returns (Deal memory) {
+-        return _requireDeal(dealId);
++        StoredDeal storage deal = _requireDeal(dealId);
++        return Deal({
++            dealId: dealId,
++            owner: deal.owner,
++            provider: deal.provider,
++            fileId: deal.fileId,
++            rate: deal.rate,
++            amount: deal.amount,
++            term: deal.term,
++            acceptBy: deal.acceptBy,
++            endsAt: deal.endsAt,
++            status: deal.status
++        });
+     }
+ 
+     /// @notice Blocks creating and accepting deals while preserving settlement, refunds and withdrawals.
+@@ -169,7 +193,7 @@
+         _unpause();
+     }
+ 
+-    function _requireDeal(uint256 dealId) private view returns (Deal storage deal) {
++    function _requireDeal(uint256 dealId) private view returns (StoredDeal storage deal) {
+         deal = _deals[dealId];
+         if (deal.owner == address(0)) revert UnknownDeal();
+     }

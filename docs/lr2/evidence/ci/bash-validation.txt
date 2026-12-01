@@ -1,0 +1,4 @@
+script/install-dependencies.sh: LF and bash -n passed.
+script/ci-foundry.sh: LF and bash -n passed.
+script/ci-slither.sh: LF and bash -n passed.
+8 embedded Bash steps passed syntax checks. 3 summaries rendered from local logs.

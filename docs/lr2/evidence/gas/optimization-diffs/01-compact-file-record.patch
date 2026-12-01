@@ -1,0 +1,97 @@
+--- a/contracts/FileRegistry.sol
++++ b/contracts/FileRegistry.sol
+@@ -61,12 +61,29 @@
+         bytes32 modelInputHash;
+     }
+ 
++    // The mapping key supplies requestId. Adjacent small fields pack into two slots with owner.
++    struct StoredFile {
++        address owner;
++        uint64 sizeBytes;
++        uint8 codec;
++        uint8 quality;
++        uint16 minSsim;
++        uint16 actualSsim;
++        uint16 predictedSsim;
++        uint64 predictedSizeBytes;
++        bytes32 originalHash;
++        bytes32 compressedHash;
++        bytes32 modelId;
++        bytes32 modelInputHash;
++        string cid;
++    }
++
+     /// @notice Contract that checks model versions and emits audit events.
+     ModelAudit public immutable modelAudit;
+     /// @notice Current oracle address, or zero after it renounces its role.
+     address public oracle;
+ 
+-    mapping(bytes32 fileId => FileRecord) private _files;
++    mapping(bytes32 fileId => StoredFile) private _files;
+ 
+     event FileRegistered(bytes32 indexed fileId, address indexed owner, bytes32 indexed modelId);
+     event OracleReplaced(address indexed previousOracle, address indexed newOracle);
+@@ -113,21 +130,20 @@
+         if (input.actualSsim < input.minSsim) revert QualityBelowThreshold();
+         if (!modelAudit.isActive(input.modelId)) revert InactiveModel();
+ 
+-        _files[fileId] = FileRecord({
+-            requestId: fileId,
++        _files[fileId] = StoredFile({
+             owner: input.owner,
+-            originalHash: input.originalHash,
+-            compressedHash: input.compressedHash,
+-            cid: input.cid,
+             sizeBytes: input.sizeBytes,
+             codec: input.codec,
+             quality: input.quality,
+-            modelId: input.modelId,
+             minSsim: input.minSsim,
+             actualSsim: input.actualSsim,
+             predictedSsim: input.predictedSsim,
+             predictedSizeBytes: input.predictedSizeBytes,
+-            modelInputHash: input.modelInputHash
++            originalHash: input.originalHash,
++            compressedHash: input.compressedHash,
++            modelId: input.modelId,
++            modelInputHash: input.modelInputHash,
++            cid: input.cid
+         });
+ 
+         emit FileRegistered(fileId, input.owner, input.modelId);
+@@ -137,9 +153,24 @@
+     /// @param fileId Identifier equal to the original request ID.
+     /// @return Recorded compression metadata and prediction.
+     function getFile(bytes32 fileId) external view returns (FileRecord memory) {
+-        FileRecord storage file = _files[fileId];
++        StoredFile storage file = _files[fileId];
+         if (file.owner == address(0)) revert UnknownFile();
+-        return file;
++        return FileRecord({
++            requestId: fileId,
++            owner: file.owner,
++            originalHash: file.originalHash,
++            compressedHash: file.compressedHash,
++            cid: file.cid,
++            sizeBytes: file.sizeBytes,
++            codec: file.codec,
++            quality: file.quality,
++            modelId: file.modelId,
++            minSsim: file.minSsim,
++            actualSsim: file.actualSsim,
++            predictedSsim: file.predictedSsim,
++            predictedSizeBytes: file.predictedSizeBytes,
++            modelInputHash: file.modelInputHash
++        });
+     }
+ 
+     /// @notice Forwards an audit of a registered file to the model audit log.
+@@ -147,7 +178,7 @@
+     /// @param score Recomputed audit score on the scale from 0 to 10,000.
+     /// @param evidenceHash Nonzero hash of the off-chain audit evidence.
+     function auditFile(bytes32 fileId, uint16 score, bytes32 evidenceHash) external onlyRole(AUDITOR_ROLE) {
+-        FileRecord storage file = _files[fileId];
++        StoredFile storage file = _files[fileId];
+         if (file.owner == address(0)) revert UnknownFile();
+         if (score > MAX_SSIM || evidenceHash == bytes32(0)) revert InvalidInput();
+ 

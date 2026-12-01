@@ -1,0 +1,18 @@
+Publication audit / lab2-blockchain
+Index: empty
+Candidate files: 248
+Scanned for secret patterns (tracked files and candidates): 256
+Secret and path alerts: 0
+Root environment files: .env.example
+Ignored paths (confirmed when alerts are zero): .env, .env.local, .venv/, .venv-security/, .chaincompress-local/, .security-tmp/, ci-artifacts/, out/, cache/, broadcast/, lcov.info, data/, lib/forge-std/, lib/openzeppelin-contracts/
+Proposed set excludes the following worktree files:
+  labs/LR1_ChainCompress (2).docx
+  labs/ЛР 1 - Аналіз і проєктування.docx
+  labs/ЛР 2 - Блокчейн-частина (1).docx
+Largest proposed files:
+  300321 bytes  docs/lr2/figures/gas/gas-functions.png
+  299875 bytes  docs/lr2/evidence/gas/coverage.txt
+  299290 bytes  docs/lr2/evidence/gas/opt1-coverage.txt
+  298979 bytes  docs/lr2/evidence/security/coverage.txt
+  298938 bytes  docs/lr2/evidence/testing/coverage.txt
+Total proposed size: 5448545 bytes

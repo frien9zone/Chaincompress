@@ -1,0 +1,9 @@
+*.sol text eol=lf
+script/*.sh text eol=lf
+
+# Preserve unified diff context and blank lines at the end of verbatim tool logs.
+docs/lr2/evidence/gas/optimization-diffs/*.patch whitespace=-blank-at-eol,-blank-at-eof
+docs/lr2/evidence/ci/solidity/forge-build.txt whitespace=-blank-at-eof
+docs/lr2/evidence/gas/tool-versions.txt whitespace=-blank-at-eof
+docs/lr2/evidence/security/baseline-build.txt whitespace=-blank-at-eof
+docs/lr2/evidence/testing/build.txt whitespace=-blank-at-eof

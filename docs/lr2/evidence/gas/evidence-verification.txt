@@ -1,0 +1,19 @@
+Identical JSON ABI in all three stages: ModelAudit
+Identical JSON ABI in all three stages: FileRegistry
+Identical JSON ABI in all three stages: StorageDeal
+before: all 51 rows match receipts (48 successful including 3 deployments, 3 reverted)
+after-opt1: all 51 rows match receipts (48 successful including 3 deployments, 3 reverted)
+after-opt2: all 51 rows match receipts (48 successful including 3 deployments, 3 reverted)
+before: FileRegistry.FileRecord has 9 fixed slots
+after-opt2: FileRegistry.StoredFile has 7 fixed slots
+before: StorageDeal.Deal has 7 fixed slots
+after-opt2: StorageDeal.StoredDeal has 5 fixed slots
+Slither detector, impact, confidence and function match stage 6:
+1 low-level-calls Informational High withdraw
+1 timestamp Low Medium acceptDeal
+1 timestamp Low Medium createDeal
+1 timestamp Low Medium refundExpired
+1 timestamp Low Medium settleDeal
+Expected source changes only; foundry.toml, existing materials and historical gas baseline hashes match
+git apply --reverse --check passed: 01-compact-file-record.patch
+git apply --reverse --check passed: 02-compact-deal.patch

@@ -1,0 +1,16 @@
+{
+  "requestId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+  "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "originalHash": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+  "compressedHash": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+  "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+  "sizeBytes": 4958,
+  "codec": 0,
+  "quality": 85,
+  "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+  "minSsim": 9500,
+  "actualSsim": 9852,
+  "predictedSsim": 9700,
+  "predictedSizeBytes": 5000,
+  "modelInputHash": "0x4a19c3e6d325de2d03c302e3b271086e45358c7adf76d461d66cb1db3fabffe3"
+}

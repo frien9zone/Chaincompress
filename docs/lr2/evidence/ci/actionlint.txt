@@ -1,0 +1,7 @@
+verbose: Linting .github/workflows/ci.yml
+verbose: Using project at D:\Blockchain\Chaincompress
+verbose: Found 0 parse errors in 0 ms for .github/workflows/ci.yml
+verbose: Rule "shellcheck" was disabled: exec: "shellcheck": executable file not found in %PATH%
+verbose: Rule "pyflakes" was disabled: exec: "pyflakes": executable file not found in %PATH%
+verbose: Found total 0 errors in 80 ms for .github/workflows/ci.yml
+Exit code: 0

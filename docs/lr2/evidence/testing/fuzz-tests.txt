@@ -1,0 +1,11 @@
+No files changed, compilation skipped
+
+Ran 5 tests for tests/ChainCompressFuzz.t.sol:ChainCompressFuzzTest
+[PASS] testFuzz_AcceptanceAndSettlementRespectTimeBounds(uint64,uint64,uint64) (runs: 1000, μ: 539156, ~: 539287)
+[PASS] testFuzz_AcceptsMeasuredSsimAtOrAboveThreshold(uint16,uint16,uint16) (runs: 1000, μ: 302904, ~: 302888)
+[PASS] testFuzz_CreditEqualsEscrowAndCannotBeWithdrawnTwice(uint64,uint128,bool) (runs: 1000, μ: 560520, ~: 564431)
+[PASS] testFuzz_ExactPriceAcrossFullSizeAndRateWidths(uint64,uint128) (runs: 1000, μ: 542820, ~: 542835)
+[PASS] testFuzz_RejectsMeasuredSsimBelowThresholdEvenWithHigherPrediction(uint16,uint16) (runs: 1000, μ: 51106, ~: 51245)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 425.42ms (1.48s CPU time)
+
+Ran 1 test suite in 426.33ms (425.42ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

@@ -1,0 +1,2 @@
+Command: forge fmt contracts/FileRegistry.sol
+Exit code: 0

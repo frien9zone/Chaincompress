@@ -1,0 +1,49 @@
+No files changed, compilation skipped
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\contracts\StorageDeal.sol:33:35
+   |
+33 |     FileRegistry public immutable fileRegistry;
+   |                                   ------------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\tests\StorageDeal.t.sol:24:35
+   |
+24 |     StorageDeal private immutable _storageDeal;
+   |                                   ------------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\tests\invariant\ChainCompressHandler.sol:29:36
+   |
+29 |     FileRegistry private immutable _registry;
+   |                                    ---------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\tests\invariant\ChainCompressHandler.sol:30:35
+   |
+30 |     StorageDeal private immutable _storageDeal;
+   |                                   ------------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\tests\invariant\ChainCompressHandler.sol:31:31
+   |
+31 |     address private immutable _admin;
+   |                               ------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> D:\Blockchain\Chaincompress\contracts\FileRegistry.sol:65:33
+   |
+65 |     ModelAudit public immutable modelAudit;
+   |                                 ----------
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+

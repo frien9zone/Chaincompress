@@ -1,0 +1,13 @@
+Command: forge test --match-contract ChainCompressFuzzTest --match-test ^testFuzz_ -vv
+No files changed, compilation skipped
+
+Ran 5 tests for tests/ChainCompressFuzz.t.sol:ChainCompressFuzzTest
+[PASS] testFuzz_AcceptanceAndSettlementRespectTimeBounds(uint64,uint64,uint64) (runs: 1000, μ: 450428, ~: 450571)
+[PASS] testFuzz_AcceptsMeasuredSsimAtOrAboveThreshold(uint16,uint16,uint16) (runs: 1000, μ: 258573, ~: 258558)
+[PASS] testFuzz_CreditEqualsEscrowAndCannotBeWithdrawnTwice(uint64,uint128,bool) (runs: 1000, μ: 471835, ~: 475715)
+[PASS] testFuzz_ExactPriceAcrossFullSizeAndRateWidths(uint64,uint128) (runs: 1000, μ: 453786, ~: 453801)
+[PASS] testFuzz_RejectsMeasuredSsimBelowThresholdEvenWithHigherPrediction(uint16,uint16) (runs: 1000, μ: 51085, ~: 51233)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.08s (3.96s CPU time)
+
+Ran 1 test suite in 1.10s (1.08s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+Exit code: 0

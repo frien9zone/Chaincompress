@@ -1,0 +1,616 @@
+{
+  "stage": "after-opt1",
+  "genesisTimestamp": 1796000000,
+  "deployment": {
+    "chainId": 31337,
+    "rpcUrl": "http://127.0.0.1:51055",
+    "genesisHash": "0x808450bbd38fbb017a387c872969330296175ae95e5ae9813d7db76b6eb06c21",
+    "contracts": {
+      "ModelAudit": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "FileRegistry": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "StorageDeal": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "accounts": {
+      "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "oracle": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "auditor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+    "modelArtifactHash": "0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f"
+  },
+  "build": {
+    "ModelAudit": {
+      "compiler": "0.8.30+commit.73712a01",
+      "evm": "prague",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "viaIR": false,
+      "initBytecodeBytes": 2428,
+      "runtimeBytecodeBytes": 2099,
+      "sourceSha256": "0x0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f"
+    },
+    "FileRegistry": {
+      "compiler": "0.8.30+commit.73712a01",
+      "evm": "prague",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "viaIR": false,
+      "initBytecodeBytes": 7601,
+      "runtimeBytecodeBytes": 6987,
+      "sourceSha256": "0xdb561c945a871de6c2832d7b3f9de741b1e0fc2ee30c5b5d01998f0140e7b5fa"
+    },
+    "StorageDeal": {
+      "compiler": "0.8.30+commit.73712a01",
+      "evm": "prague",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "viaIR": false,
+      "initBytecodeBytes": 5786,
+      "runtimeBytecodeBytes": 5365,
+      "sourceSha256": "0x305ff16440cce5b848b2a0e227d246d81229d5fd6d6bf284eb84c97139746dd4"
+    }
+  },
+  "measuredSsim": 0.9852129556065742,
+  "record": {
+    "requestId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "originalHash": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+    "compressedHash": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+    "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+    "sizeBytes": 4958,
+    "codec": 0,
+    "quality": 85,
+    "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+    "minSsim": 9500,
+    "actualSsim": 9852,
+    "predictedSsim": 9700,
+    "predictedSizeBytes": 5000,
+    "modelInputHash": "0x4a19c3e6d325de2d03c302e3b271086e45358c7adf76d461d66cb1db3fabffe3"
+  },
+  "scenario": {
+    "fileId": "0xca6ce3dbd2bd51de978061bfe8840d17b482ce8a809036b8a1c7a3d9332d62c4",
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "provider": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "rateWeiPerByte": 1000000000000,
+    "storageFeeWei": 4958000000000000,
+    "termSeconds": 120,
+    "acceptanceWindowSeconds": 300,
+    "main": {
+      "dealId": 1,
+      "acceptBy": 1796000306,
+      "endsAt": 1796000128,
+      "settledAt": 1796000128,
+      "finalStatus": 2,
+      "withdrawal": {
+        "creditBeforeWei": 4958000000000000,
+        "creditAfterWei": 0,
+        "account": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "balanceBeforeWei": 9999999985658818696944,
+        "balanceAfterWei": 10000004933533175052464,
+        "networkFeeWei": 10125643644480
+      }
+    },
+    "refund": {
+      "dealId": 2,
+      "acceptBy": 1796000429,
+      "refundedAt": 1796000430,
+      "finalStatus": 3,
+      "withdrawal": {
+        "creditBeforeWei": 4958000000000000,
+        "creditAfterWei": 0,
+        "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "balanceBeforeWei": 9999989883224836718643,
+        "balanceAfterWei": 9999994834421872579763,
+        "networkFeeWei": 6802964138880
+      }
+    },
+    "finalEscrowBalanceWei": 0
+  },
+  "cidLength": 59,
+  "gas": {
+    "ModelAudit": {
+      "gasUsed": 537132,
+      "status": 1,
+      "txHash": "0x07487a720d8968e3b9a33318cadddf8f97a8facf314ca4d9ad2633dc7de059b7",
+      "blockNumber": 1,
+      "effectiveGasPriceWei": 1000000000,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": null
+    },
+    "FileRegistry": {
+      "gasUsed": 1672838,
+      "status": 1,
+      "txHash": "0x0a798258aafc583143142c1b0325f3f16544055808083bc87bb2b22d1e2b6f52",
+      "blockNumber": 2,
+      "effectiveGasPriceWei": 879476100,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": null
+    },
+    "StorageDeal": {
+      "gasUsed": 1269494,
+      "status": 1,
+      "txHash": "0xf1b16381126c59943260d358332e320a622cacac768e4aba07321375dc693210",
+      "blockNumber": 3,
+      "effectiveGasPriceWei": 781801763,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": null
+    },
+    "grantRegistryRole": {
+      "gasUsed": 51506,
+      "status": 1,
+      "txHash": "0x59df8f46b424a46be7db43c97ddebab402ace174564d07786c87435a2b49d699",
+      "blockNumber": 4,
+      "effectiveGasPriceWei": 692347315,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "registerModel": {
+      "gasUsed": 70742,
+      "status": 1,
+      "txHash": "0x602332458066a5527bdba31ffe16e52b08e8a5432a5b303b4d3d772ac64451bc",
+      "blockNumber": 5,
+      "effectiveGasPriceWei": 606101068,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "registerFile": {
+      "gasUsed": 256671,
+      "status": 1,
+      "txHash": "0x1b7ffc540d22303d518dc1ebf224c1337c37b26afa2ca84bfe36f30854a872f8",
+      "blockNumber": 6,
+      "effectiveGasPriceWei": 530695742,
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "createDeal": {
+      "gasUsed": 232360,
+      "status": 1,
+      "txHash": "0x7a3f57e72b190160edc447b800c0e4f6aed2390c4a7015633accc08c588eebb3",
+      "blockNumber": 7,
+      "effectiveGasPriceWei": 465493893,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "acceptDeal": {
+      "gasUsed": 35132,
+      "status": 1,
+      "txHash": "0x483a31b1c06a691d8400e81a56ae3ec518d2130786ec3693a300ba361256f55d",
+      "blockNumber": 8,
+      "effectiveGasPriceWei": 408208508,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "settleDeal": {
+      "gasUsed": 57193,
+      "status": 1,
+      "txHash": "0xb824d5af009b3caf6eaf21821f256093262e59c135d5d213cc50d0d3ed26ed96",
+      "blockNumber": 9,
+      "effectiveGasPriceWei": 357301955,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "withdrawProvider": {
+      "gasUsed": 32370,
+      "status": 1,
+      "txHash": "0x11736f31418142fb5173f5d8d38eae535c0cb408e8ab4892b1b089ad0a257371",
+      "blockNumber": 10,
+      "effectiveGasPriceWei": 312809504,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "createRefundDeal": {
+      "gasUsed": 215260,
+      "status": 1,
+      "txHash": "0xdd083e2e69a0f49a7abfc6f3d4baba259838f56b4cee63d103057aa83dcce1d3",
+      "blockNumber": 11,
+      "effectiveGasPriceWei": 273792697,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "refundExpired": {
+      "gasUsed": 55158,
+      "status": 1,
+      "txHash": "0x6d4d2a13a439e99afc6976393954541c7d6a325ceffc465e230bd5c32e78ed89",
+      "blockNumber": 12,
+      "effectiveGasPriceWei": 240059749,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "withdrawOwner": {
+      "gasUsed": 32370,
+      "status": 1,
+      "txHash": "0x7b65c7ea392b76d36834aca5cb196813c969136e0c97c9882657c4cca094b4db",
+      "blockNumber": 13,
+      "effectiveGasPriceWei": 210162624,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "createSettleCredit1": {
+      "gasUsed": 215260,
+      "status": 1,
+      "txHash": "0xa922f0da64973886ad57dcc43fb046a0a6ac93a26c35a5d785bee580df2d7f63",
+      "blockNumber": 14,
+      "effectiveGasPriceWei": 183948988,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "createSettleCredit2": {
+      "gasUsed": 215260,
+      "status": 1,
+      "txHash": "0x0f329dad6b4a8289699ab5249acf51960794e48136a777d33ce2877c2b30bcdf",
+      "blockNumber": 15,
+      "effectiveGasPriceWei": 161285339,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "acceptSettleCredit1": {
+      "gasUsed": 35132,
+      "status": 1,
+      "txHash": "0xe7b60410fbed491d177936454e855c33aba35ea285b43d5bd506d8f50b4ffde1",
+      "blockNumber": 16,
+      "effectiveGasPriceWei": 141413991,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "acceptSettleCredit2": {
+      "gasUsed": 35132,
+      "status": 1,
+      "txHash": "0x2d5e453907f4314e2398a88746ddf34e5531e2004f4380d1e48c9e6c78970e96",
+      "blockNumber": 17,
+      "effectiveGasPriceWei": 123778644,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "finishSettleCredit1": {
+      "gasUsed": 57193,
+      "status": 1,
+      "txHash": "0x6632caa86794808524cc39ee4a51f5de631918e79975eff0439ea6e9730d1a9b",
+      "blockNumber": 18,
+      "effectiveGasPriceWei": 108342552,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "finishSettleCredit2": {
+      "gasUsed": 40093,
+      "status": 1,
+      "txHash": "0x0681c1baa05a21e3cbff496330ac19f18da1fa768834cb5a26be9512c9feb108",
+      "blockNumber": 19,
+      "effectiveGasPriceWei": 94851370,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "withdrawSettleCredit": {
+      "gasUsed": 32370,
+      "status": 1,
+      "txHash": "0x7f4c80da9c2ead189da8588ac2ed92f1ab30670dc64805acbcf286e9bff91d47",
+      "blockNumber": 20,
+      "effectiveGasPriceWei": 83026640,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "createRefundCredit1": {
+      "gasUsed": 215260,
+      "status": 1,
+      "txHash": "0xbcded75ea6c9456b682195bc3419f007112815e1150873d7488fbc2b01c2c5d1",
+      "blockNumber": 21,
+      "effectiveGasPriceWei": 72670707,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "createRefundCredit2": {
+      "gasUsed": 215260,
+      "status": 1,
+      "txHash": "0x5867f8465fc399b74aaf5a094aa79be8c8416d0a19eb94d26ea370a85bb7ea82",
+      "blockNumber": 22,
+      "effectiveGasPriceWei": 63717228,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "finishRefundCredit1": {
+      "gasUsed": 55158,
+      "status": 1,
+      "txHash": "0x27692d9e3a9552371e644a5e0f759091f185c1f802e0bbcd8a8eff95f7586ede",
+      "blockNumber": 23,
+      "effectiveGasPriceWei": 55866873,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "finishRefundCredit2": {
+      "gasUsed": 38058,
+      "status": 1,
+      "txHash": "0xde2cf55bfc86d4ec921bb15a4c515d4204cba4f937af9736d87067a31a34773e",
+      "blockNumber": 24,
+      "effectiveGasPriceWei": 48909194,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "withdrawRefundCredit": {
+      "gasUsed": 32370,
+      "status": 1,
+      "txHash": "0xcd3c23248bd0bc53b5a8b9c428513a4ebf0e84d625052f4258e5042ade826d47",
+      "blockNumber": 25,
+      "effectiveGasPriceWei": 42811057,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "revertWithdrawNoCredit": {
+      "gasUsed": 28564,
+      "status": 0,
+      "txHash": "0xdb9d2450d5010c6f0668c0f1235ceeda51ecc8aaafbb23a9aa538425ac5579f1",
+      "blockNumber": 26,
+      "effectiveGasPriceWei": 37471224,
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "revertSettleAgain": {
+      "gasUsed": 25959,
+      "status": 0,
+      "txHash": "0x3d08f208f1aa083cea6ff0f27d4eabab4fd689209e89216c182a88e2f772b97d",
+      "blockNumber": 27,
+      "effectiveGasPriceWei": 32796241,
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "deactivateModel": {
+      "gasUsed": 28331,
+      "status": 1,
+      "txHash": "0xea3c425f98c27878451bf8128e234c8869b23ffd6c99e186fecac636d2bc9bbe",
+      "blockNumber": 28,
+      "effectiveGasPriceWei": 28703806,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "activateModel": {
+      "gasUsed": 50243,
+      "status": 1,
+      "txHash": "0x671bf8c92777f446665fde5c75ae7d5656a8964801ebb2a5e3eff2df8fd31dc8",
+      "blockNumber": 29,
+      "effectiveGasPriceWei": 25122607,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "ModelAudit.grantRole": {
+      "gasUsed": 51506,
+      "status": 1,
+      "txHash": "0xdf87e68f0c2843dfe9d12d2b966438971ef8f6179030188a8f8782683fe3f8f8",
+      "blockNumber": 30,
+      "effectiveGasPriceWei": 21992800,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "recordAuditDirect": {
+      "gasUsed": 30828,
+      "status": 1,
+      "txHash": "0x07b10306d0ef6e6b46a96d5687a46e494f3a08d8333d15eaf8f40f9eb54ab900",
+      "blockNumber": 31,
+      "effectiveGasPriceWei": 19253140,
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "ModelAudit.revokeRole": {
+      "gasUsed": 29564,
+      "status": 1,
+      "txHash": "0x2b08eb66b6cc3775ccc1eb8cc4c17eaff1ce96eecb92163d47f0d0c274c8faeb",
+      "blockNumber": 32,
+      "effectiveGasPriceWei": 16851444,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "ModelAudit.regrantRole": {
+      "gasUsed": 51506,
+      "status": 1,
+      "txHash": "0x8cfc44659e24c18807fc498e261e812e2f033afdbb8a7ae10129643a3caac220",
+      "blockNumber": 33,
+      "effectiveGasPriceWei": 14749166,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "ModelAudit.renounceRole": {
+      "gasUsed": 25050,
+      "status": 1,
+      "txHash": "0xccc15ec146fc4f0b51ccd3a74a55a7a111eb53af07a7006e5785102935f55c6f",
+      "blockNumber": 34,
+      "effectiveGasPriceWei": 12911851,
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "FileRegistry.grantRole": {
+      "gasUsed": 51536,
+      "status": 1,
+      "txHash": "0x9d70d3ad9693ec3bfae2f1b06850a2048a80b67ac9a10e47e4d525080e65e98c",
+      "blockNumber": 35,
+      "effectiveGasPriceWei": 11300565,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "FileRegistry.revokeRole": {
+      "gasUsed": 29660,
+      "status": 1,
+      "txHash": "0x9fb3534d7e449c51984ba29a656b1c6c48d10c48d25e3eea50cf35aacc0f1a82",
+      "blockNumber": 36,
+      "effectiveGasPriceWei": 9892848,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "FileRegistry.regrantRole": {
+      "gasUsed": 51536,
+      "status": 1,
+      "txHash": "0x87f3e5f872471a65f704ed50831b10cfacd20c3003b6796b384c8ae0165d6d76",
+      "blockNumber": 37,
+      "effectiveGasPriceWei": 8658688,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "FileRegistry.renounceRole": {
+      "gasUsed": 25103,
+      "status": 1,
+      "txHash": "0xe46f211ce4092724960da032459a98883646c102aa8e76a43f3e44bbdaf83b1d",
+      "blockNumber": 38,
+      "effectiveGasPriceWei": 7580071,
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "FileRegistry.pause": {
+      "gasUsed": 29896,
+      "status": 1,
+      "txHash": "0x2a2daf4e7c470c6ef4e886e6ed3f5d5fe7f9649dd24ddccee6615893a9586f3e",
+      "blockNumber": 39,
+      "effectiveGasPriceWei": 6634148,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "FileRegistry.unpause": {
+      "gasUsed": 29943,
+      "status": 1,
+      "txHash": "0x74687ba1f8e0283b44debaf855846b57731f0449c39b943356d75e759c9dcf27",
+      "blockNumber": 40,
+      "effectiveGasPriceWei": 5806533,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "StorageDeal.grantRole": {
+      "gasUsed": 51077,
+      "status": 1,
+      "txHash": "0xa73377340a306a28b6c25afab8c13d7bb17beb9c4a4bf2e17639d234f94f55a7",
+      "blockNumber": 41,
+      "effectiveGasPriceWei": 5082166,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "StorageDeal.revokeRole": {
+      "gasUsed": 29179,
+      "status": 1,
+      "txHash": "0x35590675382af571b316cb700a2e3b489e10d43380592d27f091f506cb23c628",
+      "blockNumber": 42,
+      "effectiveGasPriceWei": 4449059,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "StorageDeal.regrantRole": {
+      "gasUsed": 51077,
+      "status": 1,
+      "txHash": "0x3046cf7eb55896d9b17b83e7a047557888a7c303954861c7bce1d5553bb4a5a5",
+      "blockNumber": 43,
+      "effectiveGasPriceWei": 3894009,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "StorageDeal.renounceRole": {
+      "gasUsed": 24621,
+      "status": 1,
+      "txHash": "0x5aa43e6df7b9ddbfa7554bb343c556e8908edf98aedf1203ef4e06a52d1fadd2",
+      "blockNumber": 44,
+      "effectiveGasPriceWei": 3408916,
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "StorageDeal.pause": {
+      "gasUsed": 47063,
+      "status": 1,
+      "txHash": "0x4d1f490448c507e4e4891200d01f502f0bb9e82de2675c3a5d6d50d8709825c7",
+      "blockNumber": 45,
+      "effectiveGasPriceWei": 2983501,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "StorageDeal.unpause": {
+      "gasUsed": 25143,
+      "status": 1,
+      "txHash": "0xa3d23fe8b1c7b853e409c1fbc6cbdc12c33c467074b5f83414f87d867db1188b",
+      "blockNumber": 46,
+      "effectiveGasPriceWei": 2611734,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    "replaceOracle": {
+      "gasUsed": 58356,
+      "status": 1,
+      "txHash": "0x45a6fcbaa4a99eed3696fa3e83adc9f32c402eb1e4e2efa1e704db9f975d2a2a",
+      "blockNumber": 47,
+      "effectiveGasPriceWei": 2285815,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "renounceOracleRole": {
+      "gasUsed": 29312,
+      "status": 1,
+      "txHash": "0xd8c5da3fa885f2a2cc751c2227299fcb50516564ffba13e9c0fac5e40b751957",
+      "blockNumber": 48,
+      "effectiveGasPriceWei": 2001200,
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "replaceVacantOracle": {
+      "gasUsed": 72779,
+      "status": 1,
+      "txHash": "0x568e7ba8cf8371728ae4158dd5d751f1f36ebfc09e1d9bd428200ff6ed385926",
+      "blockNumber": 49,
+      "effectiveGasPriceWei": 1751539,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "revertGrantOracleRole": {
+      "gasUsed": 23360,
+      "status": 0,
+      "txHash": "0xc32203d22ae3944aae3f2d1ee1e2e0bbbd3adcd1f71b4b6f7a89cfd651c6ccf3",
+      "blockNumber": 50,
+      "effectiveGasPriceWei": 1533659,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "auditFile": {
+      "gasUsed": 40092,
+      "status": 1,
+      "txHash": "0x895570600564b3b1fb825c63c662e251d4a39c5f6a67243cb12e293091ff2ba6",
+      "blockNumber": 51,
+      "effectiveGasPriceWei": 1342251,
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    }
+  },
+  "groups": {
+    "deployments": [
+      "ModelAudit",
+      "FileRegistry",
+      "StorageDeal"
+    ],
+    "setup": [
+      "grantRegistryRole",
+      "registerModel"
+    ],
+    "mainScenario": [
+      "registerFile",
+      "createDeal",
+      "acceptDeal",
+      "settleDeal",
+      "withdrawProvider",
+      "auditFile"
+    ],
+    "registerAndCreate": [
+      "registerFile",
+      "createDeal"
+    ],
+    "refundScenario": [
+      "registerFile",
+      "createRefundDeal",
+      "refundExpired",
+      "withdrawOwner"
+    ]
+  },
+  "totals": {
+    "deployments": 3479464,
+    "setup": 122248,
+    "mainScenario": 653818,
+    "registerAndCreate": 489031,
+    "refundScenario": 559459
+  },
+  "n08GasLimit": 450000,
+  "n08Reached": false
+}

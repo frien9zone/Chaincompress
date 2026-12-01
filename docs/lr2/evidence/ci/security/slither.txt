@@ -1,0 +1,25 @@
+
+Detector: timestamp
+StorageDeal.createDeal(bytes32,address,uint128,uint64,uint64) (contracts/StorageDeal.sol#87-116) uses timestamp for comparisons
+	Dangerous comparisons:
+	- provider == address(0) || rate == 0 || term == 0 || acceptBy <= block.timestamp || uint256(acceptBy) + uint256(term) > type()(uint64).max (contracts/StorageDeal.sol#96-97)
+StorageDeal.acceptDeal(uint256) (contracts/StorageDeal.sol#120-130) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deal.acceptBy (contracts/StorageDeal.sol#124)
+StorageDeal.settleDeal(uint256) (contracts/StorageDeal.sol#134-142) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deal.endsAt (contracts/StorageDeal.sol#137)
+StorageDeal.refundExpired(uint256) (contracts/StorageDeal.sol#146-154) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= deal.acceptBy (contracts/StorageDeal.sol#149)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: low-level-calls
+Low level call in StorageDeal.withdraw() (contracts/StorageDeal.sol#157-165):
+	- (success,None) = address(msg.sender).call{value: amount}() (contracts/StorageDeal.sol#162)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (10 contracts with 102 detectors), 5 result(s) found
+'forge clean' running (wd: D:\Blockchain\Chaincompress)
+'forge config --json' running
+'forge build --build-info --skip ./tests/** ./script/** --force' running (wd: D:\Blockchain\Chaincompress)
+Slither pipeline exit: 0

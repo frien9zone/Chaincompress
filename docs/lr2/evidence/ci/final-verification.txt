@@ -1,0 +1,4 @@
+Workflow: verified 4 action pins, 3 diagnostic uploads and local summary samples.
+Logs verified: 61 Solidity tests in each Forge test/coverage run, 9 oracle tests, 17 policy tests.
+Thresholds: 156/156 lines and 35/35 branches. Slither: 5 reviewed findings and successful process.
+Linux: 49 oracle wheels and 47 security wheels verified. Documentation links resolved.

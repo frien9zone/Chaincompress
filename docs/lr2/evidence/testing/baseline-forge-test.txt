@@ -1,0 +1,42 @@
+No files changed, compilation skipped
+
+Ran 1 test for tests/ChainCompressIntegration.t.sol:ChainCompressIntegrationTest
+[PASS] testPausedSystemStillAllowsHistoricalAuditSettlementRefundAndWithdrawal() (gas: 837159)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.50ms (740.10µs CPU time)
+
+Ran 1 test for tests/FoundrySmoke.t.sol:FoundrySmokeTest
+[PASS] testOpenZeppelinAccessControl() (gas: 273598)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.24ms (1.12ms CPU time)
+
+Ran 4 tests for tests/ModelAudit.t.sol:ModelAuditTest
+[PASS] testAdminOnlyAndUnknownModelHandling() (gas: 82753)
+[PASS] testOnlyRegistryCanAuditAnInactiveKnownModel() (gas: 99504)
+[PASS] testRegistersAndChangesModelStatus() (gas: 77858)
+[PASS] testRejectsDuplicateModelAndZeroInput() (gas: 66339)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 663.30µs (321.90µs CPU time)
+
+Ran 9 tests for tests/FileRegistry.t.sol:FileRegistryTest
+[PASS] testEnforcesOracleAndAuditorRolesAndAuditableFields() (gas: 323083)
+[PASS] testPausesAndReinstallsOracleAfterSelfRenunciation() (gas: 347977)
+[PASS] testRejectsDuplicateRequestAndKeepsOriginalRecord() (gas: 304576)
+[PASS] testRejectsInactiveAndUnknownModelVersions() (gas: 81265)
+[PASS] testRejectsLowMeasuredSsimDespiteHighPrediction() (gas: 45816)
+[PASS] testReplacesOracleAtomicallyAndBlocksGenericRoleChanges() (gas: 361258)
+[PASS] testStoresFullRecordWhenMeasuredSsimEqualsThreshold() (gas: 305449)
+[PASS] testValidatesMetadataAndSsimRanges() (gas: 196982)
+[PASS] testValidatesSupportedCidForms() (gas: 694822)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.05ms (2.48ms CPU time)
+
+Ran 9 tests for tests/StorageDeal.t.sol:StorageDealTest
+[PASS] testAcceptsOnlyDesignatedProviderAtDeadlineAndOnlyOnce() (gas: 253335)
+[PASS] testCreatesEscrowWithMeasuredSizeAndExactTerms() (gas: 257131)
+[PASS] testOnlyRegisteredFileOwnerMayCreateDeal() (gas: 61038)
+[PASS] testRefundsOnlyExpiredUnacceptedDealToOwner() (gas: 278457)
+[PASS] testRejectsInvalidTermsIncludingTimeOverflow() (gas: 192445)
+[PASS] testRejectsNonexistentDealsForEveryTransition() (gas: 27658)
+[PASS] testRejectsUnderpaymentOverpaymentAndChecksWidePrice() (gas: 142370)
+[PASS] testSettlesOnceAtEndAndPaysProviderViaCredit() (gas: 315076)
+[PASS] testWithdrawalRevertPreservesCreditAndEscrowBalance() (gas: 368114)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 4.24ms (3.38ms CPU time)
+
+Ran 5 test suites in 38.16ms (15.69ms CPU time): 24 tests passed, 0 failed, 0 skipped (24 total tests)
