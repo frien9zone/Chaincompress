@@ -1,0 +1,7 @@
+Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.acceptDeal(uint256)
+Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.settleDeal(uint256)
+Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.refundExpired(uint256)
+Reviewed: Low/Medium timestamp — contracts/StorageDeal.sol StorageDeal.createDeal(bytes32,address,uint128,uint64,uint64)
+Reviewed: Informational/High low-level-calls — contracts/StorageDeal.sol StorageDeal.withdraw()
+Slither totals: 0 High, 0 Medium, 4 Low, 1 Informational, 0 Optimization
+PASS: no blocking Slither findings.

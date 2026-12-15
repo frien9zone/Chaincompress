@@ -102,3 +102,15 @@ python -m oracle.gas_demo --stage after-opt2 --evidence-dir "$run_dir"
 ### GitHub Actions
 
 [Workflow CI](.github/workflows/ci.yml) запускає Solidity-тести, перевірку 85 % рядків і гілок, Slither і два набори Python-тестів на `push`, `pull_request` та вручну. У першому запуску на гілці `lab2-blockchain` пройшли всі три jobs. [Запуск GitHub Actions](https://github.com/frien9zone/Chaincompress/actions/runs/46710886280), [відтворення й докази](docs/lr2/ci-cd.md).
+
+### Розгортання в Sepolia
+
+У Sepolia (chain ID `11155111`) пройшли всі 11 транзакцій розгортання й демонстрації. Etherscan підтвердив Exact Match для трьох контрактів.
+
+| Контракт | Верифікована адреса |
+|---|---|
+| `ModelAudit` | [`0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044`](https://sepolia.etherscan.io/address/0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044#code) |
+| `FileRegistry` | [`0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656`](https://sepolia.etherscan.io/address/0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656#code) |
+| `StorageDeal` | [`0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA`](https://sepolia.etherscan.io/address/0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA#code) |
+
+Угода № 1 завершена, провайдер отримав виплату, аудит записано. Справжній JPEG з локального IPFS пройшов звірку SHA-256, підмінену копію відхилено. `registerFile + createDeal` потребували 1 758 990 gas у Sepolia і 444 714 gas у репетиції Anvil. Ціль N08 у 450 000 gas досягнуто в Anvil, у Sepolia її перевищено. [Результати та відтворення](docs/lr2/sepolia-deployment.md) · [Налаштування гаманців](docs/lr2/sepolia-setup.ru.md)

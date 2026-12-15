@@ -1,0 +1,4 @@
+Kubo 0.36.0 offline on http://127.0.0.1:52465, gateway http://127.0.0.1:52466, PID 27924
+anvil/v1.3.1 chain 31337 on http://127.0.0.1:52464, PID 10920
+Anvil stopped (PID 10920)
+Kubo stopped (PID 27924)

@@ -1,0 +1,641 @@
+{
+  "chainId": 11155111,
+  "source": {
+    "commit": "58088fd0bb816b7da34d4469259a583494c9c3e9",
+    "sha256": {
+      "foundry.toml": "e7f2259629d4cde1c8630c03a7baf2319fcc5eb5f1a31e3f294c68d79f71f059",
+      "remappings.txt": "d8d78efc303b3d32915aff6e35ed9c36fbd6bdd5787c54613d87a68996004acb",
+      "contracts/ModelAudit.sol": "0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f",
+      "contracts/FileRegistry.sol": "db561c945a871de6c2832d7b3f9de741b1e0fc2ee30c5b5d01998f0140e7b5fa",
+      "contracts/StorageDeal.sol": "72d560c19f15e35851d19f519db1cc72af2ff9db394335a5a1b4264bfdc77e72",
+      "oracle/fixtures/original.png": "c3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+      "oracle/fixtures/compressed.jpg": "6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+      "oracle/fixtures/compression.json": "f17eeeacd6cd3e32a796a92e4ef56a439f3a66800a5c0c032f5ff1f60c6de34e",
+      "oracle/fixtures/stub-model.json": "560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f",
+      "oracle/fixtures/tampered.jpg": "5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd"
+    }
+  },
+  "deployments": {
+    "ModelAudit": {
+      "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+      "constructorArgs": [
+        "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b"
+      ],
+      "constructorArgsEncoded": "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b",
+      "runtimeSha256": "6ebe7550365a3cddbecd9d3c18c1e5000e0c9fa29d83b4330441b8a585875378",
+      "explorer": "https://sepolia.etherscan.io/address/0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044"
+    },
+    "FileRegistry": {
+      "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+      "constructorArgs": [
+        "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+        "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "0x6415BEC1225c0e9930eD1B200fB74293b60706d6",
+        "0xf01de89a6228eA615D66DC5325Df090A532f5a6e"
+      ],
+      "constructorArgsEncoded": "0x00000000000000000000000063875cf531cadf2f7fd1b2d23b61bedebde6e044000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b0000000000000000000000006415bec1225c0e9930ed1b200fb74293b60706d6000000000000000000000000f01de89a6228ea615d66dc5325df090a532f5a6e",
+      "runtimeSha256": "92db31938d77f1ba174447d3dc6012858661a65a1a1eb07df4a0b47c7922c9aa",
+      "explorer": "https://sepolia.etherscan.io/address/0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656"
+    },
+    "StorageDeal": {
+      "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+      "constructorArgs": [
+        "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+        "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b"
+      ],
+      "constructorArgsEncoded": "0x0000000000000000000000008d367f71024ed7d8fc4072570b062bfcb9eb2656000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b",
+      "runtimeSha256": "3ae1b6fda156ec4a19654b38bcb088f536ad037715e72d9f6a880a97325f8954",
+      "explorer": "https://sepolia.etherscan.io/address/0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA"
+    }
+  },
+  "roles": {
+    "admin": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+    "oracle": "0x6415BEC1225c0e9930eD1B200fB74293b60706d6",
+    "auditor": "0xf01de89a6228eA615D66DC5325Df090A532f5a6e",
+    "owner": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+    "provider": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8"
+  },
+  "transactions": {
+    "deploy.ModelAudit": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 8808559,
+        "logs": [
+          {
+            "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0x6204f3fced33ee66d8f3c706b5874a28bef57a115abc1a0609f2652c9dff3586",
+            "blockNumber": 12252794,
+            "blockTimestamp": "0x6b0f3ef8",
+            "transactionHash": "0xe610e77b3196c0deb81e15a9630b7c88c13c3b2aa311e0701a91debe9b00ec29",
+            "transactionIndex": 15,
+            "logIndex": 12,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000004000000000000000000000000000000000000000000004000000000000000010000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000010800000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000100000000000020000000000000000000000000000000000002000000000000000000000000000000",
+        "transactionHash": "0xe610e77b3196c0deb81e15a9630b7c88c13c3b2aa311e0701a91debe9b00ec29",
+        "transactionIndex": 15,
+        "blockHash": "0x6204f3fced33ee66d8f3c706b5874a28bef57a115abc1a0609f2652c9dff3586",
+        "blockNumber": 12252794,
+        "gasUsed": 3571818,
+        "effectiveGasPrice": 100000008,
+        "from": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "to": null,
+        "contractAddress": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044"
+      },
+      "anvilGasUsed": 537132,
+      "feeWei": 357181828574544,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xe610e77b3196c0deb81e15a9630b7c88c13c3b2aa311e0701a91debe9b00ec29"
+    },
+    "deploy.FileRegistry": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 11980331,
+        "logs": [
+          {
+            "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0xac9f4c6dc7c30bbb3da3e88d1e7762f3b57d7ea6d4c6e045532bb8bdc80077f3",
+            "blockNumber": 12252796,
+            "blockTimestamp": "0x6b0f3f10",
+            "transactionHash": "0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926",
+            "transactionIndex": 2,
+            "logIndex": 7,
+            "removed": false
+          },
+          {
+            "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1",
+              "0x0000000000000000000000006415bec1225c0e9930ed1b200fb74293b60706d6",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0xac9f4c6dc7c30bbb3da3e88d1e7762f3b57d7ea6d4c6e045532bb8bdc80077f3",
+            "blockNumber": 12252796,
+            "blockTimestamp": "0x6b0f3f10",
+            "transactionHash": "0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926",
+            "transactionIndex": 2,
+            "logIndex": 8,
+            "removed": false
+          },
+          {
+            "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0x59a1c48e5837ad7a7f3dcedcbe129bf3249ec4fbf651fd4f5e2600ead39fe2f5",
+              "0x000000000000000000000000f01de89a6228ea615d66dc5325df090a532f5a6e",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0xac9f4c6dc7c30bbb3da3e88d1e7762f3b57d7ea6d4c6e045532bb8bdc80077f3",
+            "blockNumber": 12252796,
+            "blockTimestamp": "0x6b0f3f10",
+            "transactionHash": "0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926",
+            "transactionIndex": 2,
+            "logIndex": 9,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000004000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000008000000000000800000000000000000000000000000000000000008040000000000000000000000000000000000000021000000000000000010900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002008000004000000000000000000800000010000000000000000000001000000000000000200000000000000000000000000000000040000200000110000000000020000000000000000000000000000000400000000000000000000000000000000000",
+        "transactionHash": "0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926",
+        "transactionIndex": 2,
+        "blockHash": "0xac9f4c6dc7c30bbb3da3e88d1e7762f3b57d7ea6d4c6e045532bb8bdc80077f3",
+        "blockNumber": 12252796,
+        "gasUsed": 11474054,
+        "effectiveGasPrice": 100000008,
+        "from": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "to": null,
+        "contractAddress": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656"
+      },
+      "anvilGasUsed": 1672838,
+      "feeWei": 1147405491792432,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926"
+    },
+    "deploy.StorageDeal": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 15518550,
+        "logs": [
+          {
+            "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0xad25730228760eaa438af02a219b5ca305289a636b7ccef96d26cf77ad2889e8",
+            "blockNumber": 12252798,
+            "blockTimestamp": "0x6b0f3f34",
+            "transactionHash": "0x9c6f0578cb31b50518890307df4b9625b079762139f5f78febc00a1eb4a46c38",
+            "transactionIndex": 32,
+            "logIndex": 32,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000004000000000000000000000000000000000000000000004000000000000000000000000000000002000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000010800000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000200000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000100000000000020000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x9c6f0578cb31b50518890307df4b9625b079762139f5f78febc00a1eb4a46c38",
+        "transactionIndex": 32,
+        "blockHash": "0xad25730228760eaa438af02a219b5ca305289a636b7ccef96d26cf77ad2889e8",
+        "blockNumber": 12252798,
+        "gasUsed": 8597820,
+        "effectiveGasPrice": 100000008,
+        "from": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "to": null,
+        "contractAddress": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA"
+      },
+      "anvilGasUsed": 1250040,
+      "feeWei": 859782068782560,
+      "etherscan": "https://sepolia.etherscan.io/tx/0x9c6f0578cb31b50518890307df4b9625b079762139f5f78febc00a1eb4a46c38"
+    },
+    "grantRegistryRole": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 521456,
+        "logs": [
+          {
+            "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+            "topics": [
+              "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+              "0xc2979137d1774e40fe2638d355bf7a7b092be4c67f242aad1655e1e27f9df9cc",
+              "0x0000000000000000000000008d367f71024ed7d8fc4072570b062bfcb9eb2656",
+              "0x000000000000000000000000ba4390484c1b9522a9d63d0c06d935d414e1c59b"
+            ],
+            "data": "0x",
+            "blockHash": "0x7ae329a9e141f1f6363b1baf4989fb1e13bbede3f8e93ac132a1d1ede347b355",
+            "blockNumber": 12252800,
+            "blockTimestamp": "0x6b0f3f4c",
+            "transactionHash": "0x48092c0efb90e18783aef1540de0cdcf9effbae606d8ab86a87b94ffb76995bf",
+            "transactionIndex": 9,
+            "logIndex": 1,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000004000000000000000000000000000000000000000000004000000000000000010000000000000000000000000000000000000000000000000800000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000010000000800000000000000000000000000000000000000000000000000000000000000002002000000000000000020000000000000000000000000000080000000000000000000000000001000000000000010000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000002000000000000000000000000000000",
+        "transactionHash": "0x48092c0efb90e18783aef1540de0cdcf9effbae606d8ab86a87b94ffb76995bf",
+        "transactionIndex": 9,
+        "blockHash": "0x7ae329a9e141f1f6363b1baf4989fb1e13bbede3f8e93ac132a1d1ede347b355",
+        "blockNumber": 12252800,
+        "gasUsed": 133526,
+        "effectiveGasPrice": 100000008,
+        "from": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "to": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 51506,
+      "feeWei": 13352601068208,
+      "etherscan": "https://sepolia.etherscan.io/tx/0x48092c0efb90e18783aef1540de0cdcf9effbae606d8ab86a87b94ffb76995bf"
+    },
+    "registerModel": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 31015310,
+        "logs": [
+          {
+            "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+            "topics": [
+              "0xfb551c53dc1c2745ddd0da59d5dcbbca1d9c567d8361e275f3087e6ad3de4321",
+              "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6"
+            ],
+            "data": "0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f",
+            "blockHash": "0x0a0b79ae2bdb9b2ed61c799ac052d5f9f87548375185c2ae20e71460776ad376",
+            "blockNumber": 12253342,
+            "blockTimestamp": "0x6b0f5b54",
+            "transactionHash": "0xab75a1922964c8f4b52e74925817b5c85fc746be39028b896ab92c5a15eb4214",
+            "transactionIndex": 76,
+            "logIndex": 381,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000100000000000000000000010000000000000000000000000000000000002000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000004000000000000000000000000002000000000000000000000000000000",
+        "transactionHash": "0xab75a1922964c8f4b52e74925817b5c85fc746be39028b896ab92c5a15eb4214",
+        "transactionIndex": 76,
+        "blockHash": "0x0a0b79ae2bdb9b2ed61c799ac052d5f9f87548375185c2ae20e71460776ad376",
+        "blockNumber": 12253342,
+        "gasUsed": 240782,
+        "effectiveGasPrice": 100000008,
+        "from": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b",
+        "to": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 70742,
+      "feeWei": 24078201926256,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xab75a1922964c8f4b52e74925817b5c85fc746be39028b896ab92c5a15eb4214"
+    },
+    "registerFile": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 4052031,
+        "logs": [
+          {
+            "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+            "topics": [
+              "0x63c70a4518c0087861ac9a3e40f749118c8b5bf3ad6ca3a4c5a00111fc93e557",
+              "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+              "0x00000000000000000000000090b9fa3f38f9496837ae95a691fd09915bacc17f",
+              "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6"
+            ],
+            "data": "0x",
+            "blockHash": "0x7ebb5e02b4c7f58bb0b65d3ea6268f89073cf7b450228de9f433a5004af0bc5c",
+            "blockNumber": 12253345,
+            "blockTimestamp": "0x6b0f5b78",
+            "transactionHash": "0xd31a3525b7db1db1a6df82efddae67e9ecf2cc1c92ff9bde1dfad77855d31732",
+            "transactionIndex": 30,
+            "logIndex": 39,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000100000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000400000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000940000000000000000000000000000000000000008000000000000000000000000800000000000000000200000000800000000040000000004000004000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0xd31a3525b7db1db1a6df82efddae67e9ecf2cc1c92ff9bde1dfad77855d31732",
+        "transactionIndex": 30,
+        "blockHash": "0x7ebb5e02b4c7f58bb0b65d3ea6268f89073cf7b450228de9f433a5004af0bc5c",
+        "blockNumber": 12253345,
+        "gasUsed": 1042639,
+        "effectiveGasPrice": 100000008,
+        "from": "0x6415BEC1225c0e9930eD1B200fB74293b60706d6",
+        "to": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 256671,
+      "feeWei": 104263908341112,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xd31a3525b7db1db1a6df82efddae67e9ecf2cc1c92ff9bde1dfad77855d31732"
+    },
+    "createDeal": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 19185024,
+        "logs": [
+          {
+            "address": "0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000090b9fa3f38f9496837ae95a691fd09915bacc17f",
+              "0x00000000000000000000000050a35e48999fb8cc0c9b1035d0c7bed410a908ea"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000004825fd42c00",
+            "blockHash": "0x22230b46b31d0c6648c170eae20af6825bf36abf0ab79135eed0cee50fb30719",
+            "blockNumber": 12253348,
+            "blockTimestamp": "0x6b0f5ba8",
+            "transactionHash": "0x5ccea9ab2a7dc8919aa3a378e271e9fc3f637794a09b7c20e02104993bf17d58",
+            "transactionIndex": 25,
+            "logIndex": 21,
+            "removed": false
+          },
+          {
+            "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+            "topics": [
+              "0x5a4ce595673076f9db3e1dd4508c933b73405a2a25db45e8e988a0c92af00ac1",
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+              "0x000000000000000000000000e97d1a85dd83ac5c867148830cd2316ec6f144a8"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000004825fd42c00",
+            "blockHash": "0x22230b46b31d0c6648c170eae20af6825bf36abf0ab79135eed0cee50fb30719",
+            "blockNumber": 12253348,
+            "blockTimestamp": "0x6b0f5ba8",
+            "transactionHash": "0x5ccea9ab2a7dc8919aa3a378e271e9fc3f637794a09b7c20e02104993bf17d58",
+            "transactionIndex": 25,
+            "logIndex": 22,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000020000000000000000000000000000000000000000000002000000000000000000000000000000000000040400002000080000000000000008000000000000000000040000000000000000000000000000002000002000000000000000000000000000000000000010000000000000000000000000000000000000400000000000000000040200000000200000000000000000000000000140000000000000000000000000000000000000000000000002000000000008400000000000000000000000000000800002000040400000000000004000000000000000000000000000000000000000000200000000",
+        "transactionHash": "0x5ccea9ab2a7dc8919aa3a378e271e9fc3f637794a09b7c20e02104993bf17d58",
+        "transactionIndex": 25,
+        "blockHash": "0x22230b46b31d0c6648c170eae20af6825bf36abf0ab79135eed0cee50fb30719",
+        "blockNumber": 12253348,
+        "gasUsed": 716351,
+        "effectiveGasPrice": 100000008,
+        "from": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+        "to": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 188043,
+      "feeWei": 71635105730808,
+      "etherscan": "https://sepolia.etherscan.io/tx/0x5ccea9ab2a7dc8919aa3a378e271e9fc3f637794a09b7c20e02104993bf17d58"
+    },
+    "acceptDeal": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 1594753,
+        "logs": [
+          {
+            "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+            "topics": [
+              "0x7feae1955305a27926646411c6bd5dea4d224ec44f8cce1e3118a517c216386d",
+              "0x0000000000000000000000000000000000000000000000000000000000000001"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000006b0f5c44",
+            "blockHash": "0x1ba3bc3c626602ccf18a84097e66976e8c857c427801a386165bac091f3dafc3",
+            "blockNumber": 12253351,
+            "blockTimestamp": "0x6b0f5bcc",
+            "transactionHash": "0x4bb6ac37058d0627a8e671c2e7d5858f9fbef6f6548ed7d668600e923f2c3cfc",
+            "transactionIndex": 19,
+            "logIndex": 11,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000040000000000000000000000000000000000000000000002000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000800001000000000000000000000000000000000000000000400000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x4bb6ac37058d0627a8e671c2e7d5858f9fbef6f6548ed7d668600e923f2c3cfc",
+        "transactionIndex": 19,
+        "blockHash": "0x1ba3bc3c626602ccf18a84097e66976e8c857c427801a386165bac091f3dafc3",
+        "blockNumber": 12253351,
+        "gasUsed": 46577,
+        "effectiveGasPrice": 100000008,
+        "from": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+        "to": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 38177,
+      "feeWei": 4657700372616,
+      "etherscan": "https://sepolia.etherscan.io/tx/0x4bb6ac37058d0627a8e671c2e7d5858f9fbef6f6548ed7d668600e923f2c3cfc"
+    },
+    "settleDeal": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 2957878,
+        "logs": [
+          {
+            "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+            "topics": [
+              "0x928d6152ac2a52f4a65094c6b49004af42ed6f4203d75ee883b97f53fbd6b8f2",
+              "0x0000000000000000000000000000000000000000000000000000000000000001"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000004825fd42c00",
+            "blockHash": "0xd6dca4d502c1443b9849d2c480ae538645fd12a98f0329dd611ca4f0b88001de",
+            "blockNumber": 12253361,
+            "blockTimestamp": "0x6b0f5c50",
+            "transactionHash": "0xd59a0bdcc99f42c39506b6a9b4054d44e0d0c27787fb6ac39cd1f4583af730bd",
+            "transactionIndex": 20,
+            "logIndex": 10,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000010000000001000000000000000000000000000000000000000000000000400000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000040000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0xd59a0bdcc99f42c39506b6a9b4054d44e0d0c27787fb6ac39cd1f4583af730bd",
+        "transactionIndex": 20,
+        "blockHash": "0xd6dca4d502c1443b9849d2c480ae538645fd12a98f0329dd611ca4f0b88001de",
+        "blockNumber": 12253361,
+        "gasUsed": 146310,
+        "effectiveGasPrice": 100000009,
+        "from": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+        "to": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 57090,
+      "feeWei": 14631001316790,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xd59a0bdcc99f42c39506b6a9b4054d44e0d0c27787fb6ac39cd1f4583af730bd"
+    },
+    "withdraw": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 44279729,
+        "logs": [
+          {
+            "address": "0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000050a35e48999fb8cc0c9b1035d0c7bed410a908ea",
+              "0x000000000000000000000000e97d1a85dd83ac5c867148830cd2316ec6f144a8"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000004825fd42c00",
+            "blockHash": "0x1ef2feeff0a5e8f706c5f00130e0af31ea5ac5298163eaa5abd5229b82212b2e",
+            "blockNumber": 12253363,
+            "blockTimestamp": "0x6b0f5c68",
+            "transactionHash": "0x9c71237bce7977399232fb7fda7fef18084a907a35ad98ddba7212b780f5ff00",
+            "transactionIndex": 144,
+            "logIndex": 488,
+            "removed": false
+          },
+          {
+            "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+            "topics": [
+              "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+              "0x000000000000000000000000e97d1a85dd83ac5c867148830cd2316ec6f144a8"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000004825fd42c00",
+            "blockHash": "0x1ef2feeff0a5e8f706c5f00130e0af31ea5ac5298163eaa5abd5229b82212b2e",
+            "blockNumber": 12253363,
+            "blockTimestamp": "0x6b0f5c68",
+            "transactionHash": "0x9c71237bce7977399232fb7fda7fef18084a907a35ad98ddba7212b780f5ff00",
+            "transactionIndex": 144,
+            "logIndex": 489,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000020000000000000000000000000000000000000000000002000000000000000000000000000000000000000000002000080000000000000008000000000000000000400000000000000000000000000000002000002000000000000000000000000000040000000010000000000000000000000000000000000000400000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000002000000000008000000000000000000000000000000000002000000400000000000000000000000000000000000000000000000000000000200000000",
+        "transactionHash": "0x9c71237bce7977399232fb7fda7fef18084a907a35ad98ddba7212b780f5ff00",
+        "transactionIndex": 144,
+        "blockHash": "0x1ef2feeff0a5e8f706c5f00130e0af31ea5ac5298163eaa5abd5229b82212b2e",
+        "blockNumber": 12253363,
+        "gasUsed": 40536,
+        "effectiveGasPrice": 100000009,
+        "from": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+        "to": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 32370,
+      "feeWei": 4053600364824,
+      "etherscan": "https://sepolia.etherscan.io/tx/0x9c71237bce7977399232fb7fda7fef18084a907a35ad98ddba7212b780f5ff00"
+    },
+    "auditFile": {
+      "receipt": {
+        "type": 2,
+        "status": 1,
+        "cumulativeGasUsed": 7688120,
+        "logs": [
+          {
+            "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+            "topics": [
+              "0xc132fb48af6a0b3f4104a5077c059da1f91aea0e7bb7290bfffa3ba111262b71",
+              "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+              "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+              "0x000000000000000000000000f01de89a6228ea615d66dc5325df090a532f5a6e"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000000000267cb3129b6440e8edb43e6fb73b59c9b58d8ea2e0e2389cfca70a324659804771e2",
+            "blockHash": "0x60168a1494027bc42a38f63f9cd21919cd6b59da29ed9e4f94350fff4cd84358",
+            "blockNumber": 12253393,
+            "blockTimestamp": "0x6b0f5dd0",
+            "transactionHash": "0xa8f1578a0e09e3c7a2621d3c67cd9ffb5b7354a7c119688300eebfb01d840d1b",
+            "transactionIndex": 32,
+            "logIndex": 132,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000400000000000000000000000400000000000000000000000000000000000800000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000002000000000000000000000008000004000000000000000000100000000000000000000000000000000000000000000200000000000000000000800000000000000000000000000000000000040000000004000000000000000000000000002000000000000000000000000000000",
+        "transactionHash": "0xa8f1578a0e09e3c7a2621d3c67cd9ffb5b7354a7c119688300eebfb01d840d1b",
+        "transactionIndex": 32,
+        "blockHash": "0x60168a1494027bc42a38f63f9cd21919cd6b59da29ed9e4f94350fff4cd84358",
+        "blockNumber": 12253393,
+        "gasUsed": 34580,
+        "effectiveGasPrice": 100000008,
+        "from": "0xf01de89a6228eA615D66DC5325Df090A532f5a6e",
+        "to": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+        "contractAddress": null
+      },
+      "anvilGasUsed": 40092,
+      "feeWei": 3458000276640,
+      "etherscan": "https://sepolia.etherscan.io/tx/0xa8f1578a0e09e3c7a2621d3c67cd9ffb5b7354a7c119688300eebfb01d840d1b"
+    }
+  },
+  "seed": {
+    "artifactSha256": "0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f",
+    "modelActive": true,
+    "measuredSsim": 0.9852129556065742,
+    "predictionSource": "deterministic-stub",
+    "prepared": {
+      "requestId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+      "owner": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+      "originalHash": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+      "compressedHash": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+      "sizeBytes": 4958,
+      "codec": 0,
+      "quality": 85,
+      "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+      "minSsim": 9500,
+      "actualSsim": 9852,
+      "predictedSsim": 9700,
+      "predictedSizeBytes": 5000,
+      "modelInputHash": "0x4a19c3e6d325de2d03c302e3b271086e45358c7adf76d461d66cb1db3fabffe3"
+    }
+  },
+  "demo": {
+    "record": {
+      "requestId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+      "owner": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+      "originalHash": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+      "compressedHash": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+      "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+      "sizeBytes": 4958,
+      "codec": 0,
+      "quality": 85,
+      "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+      "minSsim": 9500,
+      "actualSsim": 9852,
+      "predictedSsim": 9700,
+      "predictedSizeBytes": 5000,
+      "modelInputHash": "0x4a19c3e6d325de2d03c302e3b271086e45358c7adf76d461d66cb1db3fabffe3"
+    },
+    "integrity": {
+      "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+      "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+      "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+      "measuredSsim": 0.9852129556065742,
+      "genuine": {
+        "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+        "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+        "source": "ipfs",
+        "expectedSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+        "actualSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+        "expectedSizeBytes": 4958,
+        "actualSizeBytes": 4958,
+        "accepted": true
+      },
+      "tampered": {
+        "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+        "cid": "bafkreidnloentfe5cx56h462jg3vhezt36eqncg5kio7ko7wo56vkme63a",
+        "source": "received-file",
+        "expectedSha256": "0x6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+        "actualSha256": "0x5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd",
+        "expectedSizeBytes": 4958,
+        "actualSizeBytes": 4906,
+        "accepted": false
+      }
+    },
+    "auditEvent": {
+      "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+      "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+      "auditor": "0xf01de89a6228eA615D66DC5325Df090A532f5a6e",
+      "score": 9852,
+      "evidenceHash": "0xb3129b6440e8edb43e6fb73b59c9b58d8ea2e0e2389cfca70a324659804771e2"
+    },
+    "deal": {
+      "dealId": 1,
+      "owner": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+      "provider": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+      "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+      "rate": 1000000000,
+      "amount": 4958000000000,
+      "term": 120,
+      "acceptBy": 1796169492,
+      "endsAt": 1796168772,
+      "status": 2
+    },
+    "acceptedAt": 1796168652,
+    "settledAt": 1796168784,
+    "creditBeforeWithdrawal": 4958000000000,
+    "creditAfterWithdrawal": 0,
+    "totalCostWei": 2609457508546790
+  },
+  "n08": {
+    "gasUsed": 1758990,
+    "target": 450000,
+    "passed": false
+  }
+}

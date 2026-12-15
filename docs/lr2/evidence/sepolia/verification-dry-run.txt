@@ -1,0 +1,4 @@
+error: invalid value '2' for '--etherscan-api-version <API_VERSION>': Invalid API Version
+
+For more information, try '--help'.
+Exit code: 2

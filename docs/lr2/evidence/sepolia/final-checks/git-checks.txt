@@ -1,0 +1,28 @@
+git diff --check
+warning: in the working copy of 'docs/lr2/PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'oracle/local_demo.py', LF will be replaced by CRLF the next time Git touches it
+Exit: 0
+git status --short
+ M README.md
+ M docs/lr2/PLAN.md
+ M oracle/local_demo.py
+?? docs/lr2/evidence/sepolia/
+?? docs/lr2/figures/gas/sepolia-vs-anvil.png
+?? docs/lr2/sepolia-deployment.md
+?? docs/lr2/sepolia-setup.ru.md
+?? labs/
+?? oracle/demo_chain.py
+?? oracle/demo_scenario.py
+?? oracle/rehearse_sepolia.py
+?? tests/python/test_demo_chain.py
+Exit: 0
+git diff --exit-code HEAD -- contracts foundry.toml remappings.txt
+Exit: 0
+git diff --cached --exit-code
+Exit: 0
+Production build provenance verified against 58088fd0bb816b7da34d4469259a583494c9c3e9
+e7f2259629d4cde1c8630c03a7baf2319fcc5eb5f1a31e3f294c68d79f71f059  foundry.toml
+d8d78efc303b3d32915aff6e35ed9c36fbd6bdd5787c54613d87a68996004acb  remappings.txt
+0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f  contracts/ModelAudit.sol
+db561c945a871de6c2832d7b3f9de741b1e0fc2ee30c5b5d01998f0140e7b5fa  contracts/FileRegistry.sol
+72d560c19f15e35851d19f519db1cc72af2ff9db394335a5a1b4264bfdc77e72  contracts/StorageDeal.sol

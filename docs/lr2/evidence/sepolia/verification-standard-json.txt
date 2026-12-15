@@ -1,0 +1,9 @@
+Exit code: 0
+{
+  "evmVersion": "prague",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "viaIR": false
+}

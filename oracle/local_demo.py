@@ -98,7 +98,7 @@ def _integrity_cli(config_path, file_id, ipfs_endpoint, tampered_path=None):
     return headline, {"exitCode": expected_exit, **json.loads(payload)}
 
 
-def run(evidence_dir, *, exercise=None, genesis_timestamp=None):
+def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
     ipfs = shutil.which("ipfs")
     anvil = shutil.which("anvil")
     if not ipfs or not anvil:
@@ -136,6 +136,13 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None):
             _command([ipfs, "shutdown"], env=ipfs_env, timeout=6)
 
     with ExitStack() as stack:
+        if lifecycle:
+            evidence_dir.mkdir(parents=True, exist_ok=True)
+
+            def save_node_log():
+                (evidence_dir / "nodes.log").write_text("\n".join(notes) + "\n", encoding="utf-8", newline="\n")
+
+            stack.callback(save_node_log)
         kubo_log = run_dir / "kubo.log"
         kubo_process = _start(stack, [ipfs, "daemon", "--offline"], kubo_log, ipfs_env, note, "Kubo", stop_kubo)
         if _ready(kubo_process, kubo.peer_id, "Kubo", kubo_log) != peer_id:
@@ -149,7 +156,7 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None):
         anvil_log = run_dir / "anvil.log"
         anvil_args = [
             anvil, "--host", "127.0.0.1", "--port", str(rpc_port), "--chain-id", str(ANVIL_CHAIN_ID),
-            "--hardfork", "prague", "--accounts", "6" if exercise else "4", "--quiet",
+            "--hardfork", "prague", "--accounts", "6" if exercise or lifecycle else "4", "--quiet",
         ]
         if genesis_timestamp is not None:
             anvil_args.extend(("--timestamp", str(genesis_timestamp), "--block-base-fee-per-gas", "1000000000"))
@@ -160,6 +167,8 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None):
             if "error" in response:
                 raise DemoError(f"Could not fix the Anvil block timestamp interval: {response['error']}")
         note(f"{chain.web3.client_version} chain {ANVIL_CHAIN_ID} on {endpoint}, PID {anvil_process.pid}")
+        if lifecycle:
+            return lifecycle(run_dir, evidence_dir, chain, ipfs_endpoint)
         deployment, receipts = deploy(chain, StubModel.load(model_path), config_path)
         for name, address in deployment["contracts"].items():
             note(f"Deployed {name}: {address}")

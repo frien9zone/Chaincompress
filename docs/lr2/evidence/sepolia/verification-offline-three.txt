@@ -1,0 +1,7 @@
+Forge --show-standard-json-input with the three Anvil constructor encodings. No explorer submission.
+ModelAudit exit=0
+ModelAudit confirmed Prague optimizer=200 viaIR=false
+FileRegistry exit=0
+FileRegistry confirmed Prague optimizer=200 viaIR=false
+StorageDeal exit=0
+StorageDeal confirmed Prague optimizer=200 viaIR=false

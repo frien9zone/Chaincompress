@@ -1,0 +1,23 @@
+test_api_endpoint_requires_https_without_embedded_login (test_demo_chain.DemoChainTest.test_api_endpoint_requires_https_without_embedded_login) ... ok
+test_chain_guard_rejects_incorrect_genesis_at_sepolia_id (test_demo_chain.DemoChainTest.test_chain_guard_rejects_incorrect_genesis_at_sepolia_id) ... ok
+test_chain_guard_rejects_mainnet_before_reading_sepolia_genesis (test_demo_chain.DemoChainTest.test_chain_guard_rejects_mainnet_before_reading_sepolia_genesis) ... ok
+test_cli_writes_need_broadcast_and_sepolia_rejects_anvil_clock (test_demo_chain.DemoChainTest.test_cli_writes_need_broadcast_and_sepolia_rejects_anvil_clock) ... ok
+test_estimate_has_twenty_percent_headroom_and_zero_is_invalid (test_demo_chain.DemoChainTest.test_estimate_has_twenty_percent_headroom_and_zero_is_invalid) ... ok
+test_sepolia_send_is_disabled_without_explicit_broadcast (test_demo_chain.DemoChainTest.test_sepolia_send_is_disabled_without_explicit_broadcast) ... ok
+test_type_two_signing_and_hash_checkpoint_before_broadcast (test_demo_chain.DemoChainTest.test_type_two_signing_and_hash_checkpoint_before_broadcast) ... ok
+test_withdrawal_decodes_only_the_declared_contract_event (test_demo_chain.DemoChainTest.test_withdrawal_decodes_only_the_declared_contract_event) ... ok
+test_handles_unavailable_ipfs (test_oracle.OracleTest.test_handles_unavailable_ipfs) ... ok
+test_integrity_accepts_exact_bytes (test_oracle.OracleTest.test_integrity_accepts_exact_bytes) ... ok
+test_integrity_rejects_modified_file_and_incorrect_size (test_oracle.OracleTest.test_integrity_rejects_modified_file_and_incorrect_size) ... ok
+test_measures_ssim_and_keeps_stub_prediction_separate (test_oracle.OracleTest.test_measures_ssim_and_keeps_stub_prediction_separate) ... ok
+test_model_input_canonical_vector (test_oracle.OracleTest.test_model_input_canonical_vector) ... ok
+test_rejects_invalid_compression_metadata (test_oracle.OracleTest.test_rejects_invalid_compression_metadata) ... ok
+test_rejects_mismatched_compressed_format (test_oracle.OracleTest.test_rejects_mismatched_compressed_format) ... ok
+test_requires_literal_loopback_for_local_rpc (test_oracle.OracleTest.test_requires_literal_loopback_for_local_rpc) ... ok
+test_sha256_known_vector (test_oracle.OracleTest.test_sha256_known_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.390s
+
+OK
+Exit: 0

@@ -1,0 +1,261 @@
+{
+  "checkedUtc": "2026-12-02T00:00:53+00:00",
+  "chainId": 11155111,
+  "referenceBlock": 12253427,
+  "sourceCommit": "58088fd0bb816b7da34d4469259a583494c9c3e9",
+  "runtimeBytecode": {
+    "ModelAudit": {
+      "address": "0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044",
+      "runtimeBytes": 2099,
+      "sha256": "6ebe7550365a3cddbecd9d3c18c1e5000e0c9fa29d83b4330441b8a585875378"
+    },
+    "FileRegistry": {
+      "address": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+      "runtimeBytes": 6987,
+      "sha256": "92db31938d77f1ba174447d3dc6012858661a65a1a1eb07df4a0b47c7922c9aa"
+    },
+    "StorageDeal": {
+      "address": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+      "runtimeBytes": 5275,
+      "sha256": "3ae1b6fda156ec4a19654b38bcb088f536ad037715e72d9f6a880a97325f8954"
+    }
+  },
+  "explorerVerification": {
+    "ModelAudit": {
+      "status": "Source Code Verified - Exact Match",
+      "url": "https://sepolia.etherscan.io/address/0x63875cf531cAdF2F7fd1B2d23b61BEDEbde6e044#code"
+    },
+    "FileRegistry": {
+      "status": "Source Code Verified - Exact Match",
+      "url": "https://sepolia.etherscan.io/address/0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656#code"
+    },
+    "StorageDeal": {
+      "status": "Source Code Verified - Exact Match",
+      "url": "https://sepolia.etherscan.io/address/0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA#code"
+    }
+  },
+  "rolesVerified": true,
+  "receipts": {
+    "deploy.ModelAudit": {
+      "status": 1,
+      "txHash": "0xe610e77b3196c0deb81e15a9630b7c88c13c3b2aa311e0701a91debe9b00ec29",
+      "block": 12252794,
+      "gasUsed": 3571818,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 357181828574544,
+      "valueWei": 0,
+      "senderNonce": 4,
+      "logCount": 1
+    },
+    "deploy.FileRegistry": {
+      "status": 1,
+      "txHash": "0xb33f595eadef9b1b0e053e946a057c02dbbb1796241c2423b4e93acb61969926",
+      "block": 12252796,
+      "gasUsed": 11474054,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 1147405491792432,
+      "valueWei": 0,
+      "senderNonce": 5,
+      "logCount": 3
+    },
+    "deploy.StorageDeal": {
+      "status": 1,
+      "txHash": "0x9c6f0578cb31b50518890307df4b9625b079762139f5f78febc00a1eb4a46c38",
+      "block": 12252798,
+      "gasUsed": 8597820,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 859782068782560,
+      "valueWei": 0,
+      "senderNonce": 6,
+      "logCount": 1
+    },
+    "grantRegistryRole": {
+      "status": 1,
+      "txHash": "0x48092c0efb90e18783aef1540de0cdcf9effbae606d8ab86a87b94ffb76995bf",
+      "block": 12252800,
+      "gasUsed": 133526,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 13352601068208,
+      "valueWei": 0,
+      "senderNonce": 7,
+      "logCount": 1
+    },
+    "registerModel": {
+      "status": 1,
+      "txHash": "0xab75a1922964c8f4b52e74925817b5c85fc746be39028b896ab92c5a15eb4214",
+      "block": 12253342,
+      "gasUsed": 240782,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 24078201926256,
+      "valueWei": 0,
+      "senderNonce": 8,
+      "logCount": 1
+    },
+    "registerFile": {
+      "status": 1,
+      "txHash": "0xd31a3525b7db1db1a6df82efddae67e9ecf2cc1c92ff9bde1dfad77855d31732",
+      "block": 12253345,
+      "gasUsed": 1042639,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 104263908341112,
+      "valueWei": 0,
+      "senderNonce": 0,
+      "logCount": 1
+    },
+    "createDeal": {
+      "status": 1,
+      "txHash": "0x5ccea9ab2a7dc8919aa3a378e271e9fc3f637794a09b7c20e02104993bf17d58",
+      "block": 12253348,
+      "gasUsed": 716351,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 71635105730808,
+      "valueWei": 4958000000000,
+      "senderNonce": 0,
+      "logCount": 2
+    },
+    "acceptDeal": {
+      "status": 1,
+      "txHash": "0x4bb6ac37058d0627a8e671c2e7d5858f9fbef6f6548ed7d668600e923f2c3cfc",
+      "block": 12253351,
+      "gasUsed": 46577,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 4657700372616,
+      "valueWei": 0,
+      "senderNonce": 0,
+      "logCount": 1
+    },
+    "settleDeal": {
+      "status": 1,
+      "txHash": "0xd59a0bdcc99f42c39506b6a9b4054d44e0d0c27787fb6ac39cd1f4583af730bd",
+      "block": 12253361,
+      "gasUsed": 146310,
+      "effectiveGasPriceWei": 100000009,
+      "feeWei": 14631001316790,
+      "valueWei": 0,
+      "senderNonce": 1,
+      "logCount": 1
+    },
+    "withdraw": {
+      "status": 1,
+      "txHash": "0x9c71237bce7977399232fb7fda7fef18084a907a35ad98ddba7212b780f5ff00",
+      "block": 12253363,
+      "gasUsed": 40536,
+      "effectiveGasPriceWei": 100000009,
+      "feeWei": 4053600364824,
+      "valueWei": 0,
+      "senderNonce": 1,
+      "logCount": 2
+    },
+    "auditFile": {
+      "status": 1,
+      "txHash": "0xa8f1578a0e09e3c7a2621d3c67cd9ffb5b7354a7c119688300eebfb01d840d1b",
+      "block": 12253393,
+      "gasUsed": 34580,
+      "effectiveGasPriceWei": 100000008,
+      "feeWei": 3458000276640,
+      "valueWei": 0,
+      "senderNonce": 0,
+      "logCount": 1
+    }
+  },
+  "events": {
+    "grantRegistryRole": {
+      "event": "RoleGranted",
+      "args": {
+        "role": "0xc2979137d1774e40fe2638d355bf7a7b092be4c67f242aad1655e1e27f9df9cc",
+        "account": "0x8d367f71024eD7d8Fc4072570B062bFcb9Eb2656",
+        "sender": "0xBA4390484C1B9522A9d63D0C06D935D414e1c59b"
+      }
+    },
+    "registerModel": {
+      "event": "ModelRegistered",
+      "args": {
+        "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+        "artifactHash": "0x560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f"
+      }
+    },
+    "registerFile": {
+      "event": "FileRegistered",
+      "args": {
+        "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+        "owner": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+        "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6"
+      }
+    },
+    "createDeal": {
+      "event": "DealCreated",
+      "args": {
+        "dealId": 1,
+        "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+        "provider": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+        "amount": 4958000000000
+      }
+    },
+    "acceptDeal": {
+      "event": "DealAccepted",
+      "args": {
+        "dealId": 1,
+        "endsAt": 1796168772
+      }
+    },
+    "settleDeal": {
+      "event": "DealSettled",
+      "args": {
+        "dealId": 1,
+        "amount": 4958000000000
+      }
+    },
+    "withdraw": {
+      "event": "Withdrawal",
+      "args": {
+        "account": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+        "amount": 4958000000000
+      }
+    },
+    "auditFile": {
+      "event": "QualityAudited",
+      "args": {
+        "fileId": "0xd9d8db783348b36f32a38603a8eb5e4500e445955edf2f09b6265eb6f25bd9f3",
+        "modelId": "0xe39170fb0fcdb3a1b26ea6b5aed243f2ae35a73d6094d3fab984f659368fb9f6",
+        "auditor": "0xf01de89a6228eA615D66DC5325Df090A532f5a6e",
+        "score": 9852,
+        "evidenceHash": "0xb3129b6440e8edb43e6fb73b59c9b58d8ea2e0e2389cfca70a324659804771e2"
+      }
+    }
+  },
+  "eip7708Transfers": {
+    "createDeal": {
+      "emitter": "0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE",
+      "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "logIndex": 21,
+      "from": "0x90B9FA3f38F9496837ae95A691Fd09915bacc17f",
+      "to": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+      "amountWei": 4958000000000,
+      "warningWithOriginalDecoder": "MismatchedABI"
+    },
+    "withdraw": {
+      "emitter": "0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE",
+      "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "logIndex": 488,
+      "from": "0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA",
+      "to": "0xe97D1A85DD83ac5C867148830Cd2316ec6F144A8",
+      "amountWei": 4958000000000,
+      "warningWithOriginalDecoder": "MismatchedABI"
+    }
+  },
+  "fileCheckedAgainstIpfsAndSha256": true,
+  "recursivePin": true,
+  "dealStatus": 2,
+  "acceptedAt": 1796168652,
+  "endsAt": 1796168772,
+  "settledAt": 1796168784,
+  "creditWeiAfterSettlement": 4958000000000,
+  "creditWeiAfterWithdrawal": 0,
+  "allFeesWei": 2604499508546790,
+  "storageFeeWei": 4958000000000,
+  "n08": {
+    "gasUsed": 1758990,
+    "target": 450000,
+    "passed": false
+  }
+}

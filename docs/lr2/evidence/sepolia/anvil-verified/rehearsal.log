@@ -1,0 +1,9 @@
+deploy --network anvil: exit 0
+seed --network anvil: exit 0
+demo --network anvil --wait 0: exit 2
+Error: Storage term ends at 1796150431. Resume with the same demo command.
+demo --network anvil --warp-anvil: exit 0
+deploy --network anvil --wait 0: exit 0
+seed --network anvil --wait 0: exit 0
+demo --network anvil --wait 0: exit 0
+preflight --network anvil --reference docs\lr2\evidence\sepolia\anvil-verified\transactions.json: exit 0

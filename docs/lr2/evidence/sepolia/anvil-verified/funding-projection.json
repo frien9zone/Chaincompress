@@ -1,0 +1,47 @@
+{
+  "network": "anvil",
+  "chainId": 31337,
+  "genesisHash": "0x53baec3aa5e8152e3dd02268593c313218e4dd5fea544a9fda419e8577c2aef7",
+  "source": {
+    "commit": "58088fd0bb816b7da34d4469259a583494c9c3e9",
+    "sha256": {
+      "foundry.toml": "e7f2259629d4cde1c8630c03a7baf2319fcc5eb5f1a31e3f294c68d79f71f059",
+      "remappings.txt": "d8d78efc303b3d32915aff6e35ed9c36fbd6bdd5787c54613d87a68996004acb",
+      "contracts/ModelAudit.sol": "0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f",
+      "contracts/FileRegistry.sol": "db561c945a871de6c2832d7b3f9de741b1e0fc2ee30c5b5d01998f0140e7b5fa",
+      "contracts/StorageDeal.sol": "72d560c19f15e35851d19f519db1cc72af2ff9db394335a5a1b4264bfdc77e72",
+      "oracle/fixtures/original.png": "c3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+      "oracle/fixtures/compressed.jpg": "6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+      "oracle/fixtures/compression.json": "f17eeeacd6cd3e32a796a92e4ef56a439f3a66800a5c0c032f5ff1f60c6de34e",
+      "oracle/fixtures/stub-model.json": "560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f",
+      "oracle/fixtures/tampered.jpg": "5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd"
+    }
+  },
+  "accounts": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "oracle": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "auditor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "provider": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "balancesWei": {
+    "0x90F79bf6EB2c4f870365E785982E1f101E93b906": 9999999865173548742983,
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8": 9999999838143628792768,
+    "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65": 9999999973473704703726,
+    "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC": 9999999986391548825812,
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 9999996577615218581660
+  },
+  "projectedRequiredWeiByAddress": {
+    "0x90F79bf6EB2c4f870365E785982E1f101E93b906": 1475758000000000,
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8": 1540030000000000,
+    "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65": 481985000000000,
+    "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC": 240985000000000,
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 21493560000000000
+  },
+  "actualFirstDeployEstimate": 537132,
+  "currentBaseFeeWei": 239430589,
+  "feeCapWeiPerGas": 5000000000,
+  "spendCapWei": 30000000000000000,
+  "usingAnvilReference": true,
+  "ready": true
+}

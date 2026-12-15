@@ -1,0 +1,7 @@
+Error: error sending request for url (https://binaries.soliditylang.org/bin/list.txt)
+
+Context:
+- Error #0: client error (Connect)
+- Error #1: tcp connect error
+- Error #2: Сделана попытка доступа к сокету методом, запрещенным правами доступа. (os error 10013)
+Exit code: 1
