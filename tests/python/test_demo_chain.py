@@ -1,6 +1,7 @@
 import unittest
 import warnings
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from eth_account import Account
@@ -56,6 +57,38 @@ class DemoChainTest(unittest.TestCase):
         with self.assertRaisesRegex(DemoError, "explicit --broadcast"):
             chain._send("deploy.ModelAudit", {})
         chain.web3.eth.send_raw_transaction.assert_not_called()
+
+    def test_read_only_journal_accepts_new_checkout_and_preserves_deployment_commit(self):
+        chain = self.sepolia()
+        chain.check_network = Mock(return_value="genesis")
+        hashes = {"contracts/ModelAudit.sol": "unchanged"}
+        deployment = {"commit": "a" * 40, "sha256": hashes}
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            args = ({"admin": "owner"}, 500_000_000, 30_000_000_000_000_000)
+            chain.configure(path, deployment, *args)
+            snapshot = path.read_bytes()
+            chain.configure(path, {"sha256": hashes}, *args, read_only=True)
+            self.assertEqual(chain.config["source"], deployment)
+            self.assertEqual(path.read_bytes(), snapshot)
+            with self.assertRaisesRegex(DemoError, "different roles, source"):
+                chain.configure(path, {**deployment, "commit": "b" * 40}, *args)
+            with self.assertRaisesRegex(DemoError, "different roles, source"):
+                chain.configure(path, {"sha256": {"contracts/ModelAudit.sol": "modified"}}, *args, read_only=True)
+            self.assertEqual(path.read_bytes(), snapshot)
+        chain.web3.eth.send_raw_transaction.assert_not_called()
+
+    def test_read_only_journal_does_not_create_new_state(self):
+        chain = self.sepolia()
+        chain.check_network = Mock(return_value="genesis")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            with self.assertRaisesRegex(DemoError, "Run deploy first"):
+                chain.configure(path, {"sha256": {}}, {}, 500_000_000, 30_000_000_000_000_000, read_only=True)
+            chain.broadcast = True
+            with self.assertRaisesRegex(DemoError, "cannot broadcast"):
+                chain.configure(path, {"sha256": {}}, {}, 500_000_000, 30_000_000_000_000_000, read_only=True)
+            self.assertFalse(path.exists())
 
     def test_type_two_signing_and_hash_checkpoint_before_broadcast(self):
         chain = self.sepolia(broadcast=True)

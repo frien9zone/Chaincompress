@@ -6,8 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .common import ROOT, json_text, read_json, run_cli, save_json
-from .demo_chain import require
+from .common import ROOT, json_text, read_json, require, run_cli, save_json
 from .demo_scenario import ESTIMATE_STEPS
 from .local_demo import run
 

@@ -19,6 +19,11 @@ class DemoError(Exception):
     """A local demonstration operation failed."""
 
 
+def require(condition, message):
+    if not condition:
+        raise DemoError(message)
+
+
 def loopback_port(endpoint):
     if not isinstance(endpoint, str):
         raise DemoError("Endpoint must be a URL string")

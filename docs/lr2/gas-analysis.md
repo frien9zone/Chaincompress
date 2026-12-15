@@ -49,7 +49,7 @@ return FileRecord({
 });
 ```
 
-`registerFile` зменшився з 300 910 до 256 671 gas, економія 44 239 gas (14,70 %). Читання реєстру під час `createDeal` подешевшало на 4 091 gas, `auditFile` — на 12 gas. Розгортання `FileRegistry` подешевшало на 12 450 gas, runtime-байткод зменшився з 7 046 до 6 987 байтів. Компромісом є явне збирання кортежу в `getFile`. Пройшов 61 тест. Покриття врахованих елементів і п’ять зауважень Slither збереглися. [Патч](evidence/gas/optimization-diffs/01-compact-file-record.patch), [розкладка до](evidence/gas/before-FileRegistry-storageLayout.json), [розкладка після](evidence/gas/after-opt1-FileRegistry-storageLayout.json), [покриття](evidence/gas/opt1-coverage.txt), [Slither](evidence/gas/slither-opt1.json).
+`registerFile` зменшився з 300 910 до 256 671 gas, економія 44 239 gas (14,70 %). Читання реєстру під час `createDeal` подешевшало на 4 091 gas, `auditFile` — на 12 gas. Розгортання `FileRegistry` подешевшало на 12 450 gas, runtime-байткод зменшився з 7 046 до 6 987 байтів. Компромісом є явне збирання кортежу в `getFile`. Пройшов 61 тест. Покриття врахованих елементів і п’ять зауважень Slither збереглися. [Патч](evidence/gas/optimization-diffs/01-compact-file-record.patch), [розкладка до](evidence/gas/before-FileRegistry-storageLayout.json), [розкладка після](evidence/gas/after-opt1-FileRegistry-storageLayout.json), [покриття (архів)](evidence/archived-materials.md), [Slither](evidence/gas/slither-opt1.json).
 
 ## Оптимізація 2. Внутрішній запис угоди
 
@@ -172,7 +172,7 @@ return Deal({
 | --- | --- | --- |
 | Форматування й компіляція | `forge fmt`, `forge fmt --check` і `forge build` пройшли. Наявні примітки стилю Forge збережено. | [Збірка](evidence/gas/forge-build.txt), [форматування](evidence/gas/forge-fmt-check.txt) |
 | Solidity | 61 із 61, без пропусків або помилок. Окремо пройшли 5 fuzz-тестів по 1 000 генерацій і 5 інваріантів по 128 послідовностей глибиною 64. | [Тести](evidence/gas/forge-test.txt), [fuzz](evidence/gas/fuzz-tests.txt), [інваріанти](evidence/gas/invariant-tests.txt), [звіт газу Forge](evidence/gas/forge-gas-report.txt) |
-| Покриття | Враховані рядки трьох контрактів: 156/156. Враховані гілки: 35/35. Forge використовував інструментацію та повідомив про обмеження прив’язки AST. | [Лог](evidence/gas/coverage.txt), [LCOV](evidence/gas/lcov.info) |
+| Покриття | Враховані рядки трьох контрактів: 156/156. Враховані гілки: 35/35. Forge використовував інструментацію та повідомив про обмеження прив’язки AST. | [Лог (архів)](evidence/archived-materials.md), [LCOV](evidence/gas/lcov.info) |
 | Slither | По 4 Low і 1 Informational після кожної оптимізації, як на етапі 6. Збігаються детектори, функції, Impact і Confidence. | [Етап 6](evidence/security/slither-before.json), [після 1](evidence/gas/slither-opt1.json), [після 2](evidence/gas/slither-after.json), [звірка](evidence/gas/evidence-verification.txt) |
 | Python і сумісність оракула | 9 із 9 тестів. Початковий `oracle.local_demo` пройшов окремо на фінальній збірці. Повний сценарій та повернення пройшли в кожній точці порівняння. | [Python](evidence/gas/python-tests.txt), [повтор демонстрації](evidence/gas/oracle-demo.txt), [фінальний сценарій](evidence/gas/demo-after-opt2.txt) |
 

@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 /.chaincompress-local/
+/labs/*.docx
+*.key
+*.pem
+*.keystore
 
 # Python і Jupyter
 .venv/

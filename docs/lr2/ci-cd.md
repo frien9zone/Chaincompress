@@ -58,8 +58,8 @@ Slither запускається в тій самій області, що на 
 | Перевірка | Результат | Доказ |
 | --- | --- | --- |
 | Forge 1.3.1 | Формат, збірка, обидва звіти покриття й звіт газу пройшли. 61 тест із 61, без помилок і пропусків. | [Forge](evidence/ci/solidity) |
-| Пороги | `ModelAudit` 24/24 рядків і 5/5 гілок, `FileRegistry` 77/77 і 16/16, `StorageDeal` 55/55 і 14/14. Разом 156/156 і 35/35. Обидва пороги виконано. Forge зберіг відомі попередження прив’язок AST. | [Результат](evidence/ci/solidity/coverage-check.txt), [LCOV](evidence/ci/solidity/lcov.info) |
-| Slither | 4 Low щодо дедлайнів і 1 Informational щодо виплати. Усі збігаються з базою. Блокувальних зауважень немає. | [JSON](evidence/ci/security/slither.json), [політика](evidence/ci/security/slither-check.txt) |
+| Пороги | `ModelAudit` 24/24 рядків і 5/5 гілок, `FileRegistry` 77/77 і 16/16, `StorageDeal` 55/55 і 14/14. Разом 156/156 і 35/35. Обидва пороги виконано. Forge зберіг відомі попередження прив’язок AST. | [Результат](evidence/ci/solidity/coverage-check.txt), [LCOV (архів)](evidence/archived-materials.md) |
+| Slither | 4 Low щодо дедлайнів і 1 Informational щодо виплати. Усі збігаються з базою. Блокувальних зауважень немає. | [JSON (архів)](evidence/archived-materials.md), [політика](evidence/ci/security/slither-check.txt) |
 | Python 3.12.16 | Пройшли 9 тестів оракула і 17 тестів правил CI. Окремо підтверджено коди помилок, наприклад для нестачі рядків або гілок, неповного LCOV, нового Low, High, Medium та невдалого аналізатора. | [Тести оракула](evidence/ci/python/python-oracle.txt), [тести правил](evidence/ci/python/python-ci.txt) |
 | Workflow та встановлення | actionlint 1.7.7 не виявив помилок. Під час чистого встановлення на Windows Git Bash одержано очікувані SHA двох Solidity-бібліотек. Bash перевірено окремо. | [actionlint](evidence/ci/actionlint.txt), [встановлення](evidence/ci/clean-dependency-install.txt), [перевірка Bash](evidence/ci/bash-validation.txt) |
 | Збереження стану | SHA-256 трьох контрактів, `foundry.toml`, ноутбука, початкового звіту газу та трьох DOCX збігаються з етапом 7. | [Хеші](evidence/ci/protected-files.txt), [Git](evidence/ci/git-checks.txt) |

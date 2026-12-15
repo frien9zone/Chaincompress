@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from web3 import Web3
@@ -98,24 +98,16 @@ def _integrity_cli(config_path, file_id, ipfs_endpoint, tampered_path=None):
     return headline, {"exitCode": expected_exit, **json.loads(payload)}
 
 
-def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
+@contextmanager
+def _local_nodes(run_dir, note, *, accounts, genesis_timestamp):
     ipfs = shutil.which("ipfs")
     anvil = shutil.which("anvil")
     if not ipfs or not anvil:
         raise DemoError("ipfs and anvil must be available on PATH")
-    LOCAL_STATE.mkdir(exist_ok=True)
-    run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=LOCAL_STATE))
-    evidence_dir = evidence_dir or run_dir / "evidence"
     rpc_port, api_port, gateway_port = _ports()
     endpoint = f"http://127.0.0.1:{rpc_port}"
     ipfs_endpoint = f"http://127.0.0.1:{api_port}"
     ipfs_env = {**os.environ, "IPFS_PATH": str(run_dir / "ipfs")}
-    notes = []
-
-    def note(message):
-        notes.append(message)
-        print(message, flush=True)
-
     _command([ipfs, "init", "--profile=server"], env=ipfs_env)
     for key, value in (
         ("Addresses.API", f"/ip4/127.0.0.1/tcp/{api_port}"),
@@ -127,8 +119,6 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
     peer_id = _command([ipfs, "config", "Identity.PeerID"], env=ipfs_env)
     kubo = Kubo(ipfs_endpoint, timeout=2)
     chain = LocalChain(endpoint)
-    config_path = run_dir / "deployment.json"
-    model_path = FIXTURES / "stub-model.json"
     kubo_owned = False
 
     def stop_kubo():
@@ -136,13 +126,6 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
             _command([ipfs, "shutdown"], env=ipfs_env, timeout=6)
 
     with ExitStack() as stack:
-        if lifecycle:
-            evidence_dir.mkdir(parents=True, exist_ok=True)
-
-            def save_node_log():
-                (evidence_dir / "nodes.log").write_text("\n".join(notes) + "\n", encoding="utf-8", newline="\n")
-
-            stack.callback(save_node_log)
         kubo_log = run_dir / "kubo.log"
         kubo_process = _start(stack, [ipfs, "daemon", "--offline"], kubo_log, ipfs_env, note, "Kubo", stop_kubo)
         if _ready(kubo_process, kubo.peer_id, "Kubo", kubo_log) != peer_id:
@@ -156,7 +139,7 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
         anvil_log = run_dir / "anvil.log"
         anvil_args = [
             anvil, "--host", "127.0.0.1", "--port", str(rpc_port), "--chain-id", str(ANVIL_CHAIN_ID),
-            "--hardfork", "prague", "--accounts", "6" if exercise or lifecycle else "4", "--quiet",
+            "--hardfork", "prague", "--accounts", str(accounts), "--quiet",
         ]
         if genesis_timestamp is not None:
             anvil_args.extend(("--timestamp", str(genesis_timestamp), "--block-base-fee-per-gas", "1000000000"))
@@ -167,78 +150,109 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
             if "error" in response:
                 raise DemoError(f"Could not fix the Anvil block timestamp interval: {response['error']}")
         note(f"{chain.web3.client_version} chain {ANVIL_CHAIN_ID} on {endpoint}, PID {anvil_process.pid}")
-        if lifecycle:
-            return lifecycle(run_dir, evidence_dir, chain, ipfs_endpoint)
-        deployment, receipts = deploy(chain, StubModel.load(model_path), config_path)
-        for name, address in deployment["contracts"].items():
-            note(f"Deployed {name}: {address}")
-        note(f"Registered stub model: {deployment['modelId']} artifact SHA-256 {deployment['modelArtifactHash']}")
+        yield chain, kubo, ipfs_endpoint, gateway_port
 
-        inputs = (FIXTURES / "original.png", FIXTURES / "compressed.jpg", FIXTURES / "compression.json", model_path)
-        result = register(chain, kubo, *inputs)
-        if result["status"] != "registered":
-            raise DemoError("Expected a new registration on the fresh Anvil chain")
-        record = result["record"]
-        file_id = record["requestId"]
-        receipts["registerFile"] = result["receipt"]
-        note(f"FileRegistry.registerFile status=1 tx={Web3.to_hex(result['receipt']['transactionHash'])}")
-        note(f"fileId={Web3.to_hex(file_id)} CID={record['cid']} pinned={kubo.is_pinned(record['cid'])}")
-        note(f"original SHA-256={record['originalHash'].hex()} compressed SHA-256={record['compressedHash'].hex()}")
-        note(f"Measured SSIM={result['measuredSsim']:.12f}, actualSsim={record['actualSsim']}, sizeBytes={record['sizeBytes']}")
-        note(f"Stub predictions predictedSsim={record['predictedSsim']}, predictedSizeBytes={record['predictedSizeBytes']}")
 
-        block_before = chain.web3.eth.block_number
-        retry = register(chain, kubo, *inputs, request_id=file_id)
-        if retry["status"] != "already_registered" or retry["receipt"] is not None:
-            raise DemoError("Repeated requestId unexpectedly produced a registration transaction")
-        note("Repeated requestId: existing record verified, no second transaction")
+def _run_local_demo(run_dir, evidence_dir, chain, kubo, ipfs_endpoint, gateway_port, note, exercise):
+    config_path = run_dir / "deployment.json"
+    model_path = FIXTURES / "stub-model.json"
+    deployment, receipts = deploy(chain, StubModel.load(model_path), config_path)
+    for name, address in deployment["contracts"].items():
+        note(f"Deployed {name}: {address}")
+    note(f"Registered stub model: {deployment['modelId']} artifact SHA-256 {deployment['modelArtifactHash']}")
 
-        accepted_text, genuine = _integrity_cli(config_path, file_id, ipfs_endpoint)
-        rejected_text, tampered = _integrity_cli(config_path, file_id, ipfs_endpoint, FIXTURES / "tampered.jpg")
-        note(f"{accepted_text} (exit 0) SHA-256={genuine['actualSha256']}")
-        note(f"{rejected_text} (exit 1) SHA-256={tampered['actualSha256']}")
+    inputs = (FIXTURES / "original.png", FIXTURES / "compressed.jpg", FIXTURES / "compression.json", model_path)
+    result = register(chain, kubo, *inputs)
+    if result["status"] != "registered":
+        raise DemoError("Expected a new registration on the fresh Anvil chain")
+    record = result["record"]
+    file_id = record["requestId"]
+    receipts["registerFile"] = result["receipt"]
+    note(f"FileRegistry.registerFile status=1 tx={Web3.to_hex(result['receipt']['transactionHash'])}")
+    note(f"fileId={Web3.to_hex(file_id)} CID={record['cid']} pinned={kubo.is_pinned(record['cid'])}")
+    note(f"original SHA-256={record['originalHash'].hex()} compressed SHA-256={record['compressedHash'].hex()}")
+    note(f"Measured SSIM={result['measuredSsim']:.12f}, actualSsim={record['actualSsim']}, sizeBytes={record['sizeBytes']}")
+    note(f"Stub predictions predictedSsim={record['predictedSsim']}, predictedSizeBytes={record['predictedSizeBytes']}")
 
-        registry = chain.contract("FileRegistry")
-        if not (
-            genuine["accepted"] is True and tampered["accepted"] is False
-            and genuine["fileId"] == tampered["fileId"] == Web3.to_hex(file_id)
-            and genuine["expectedSha256"] == tampered["expectedSha256"] == Web3.to_hex(record["compressedHash"])
-            and genuine["cid"] == tampered["cid"] == record["cid"]
-            and chain.web3.eth.block_number == block_before and read_file(registry, file_id) == record
-        ):
-            raise DemoError("Integrity scenarios or on-chain immutability verification failed")
+    block_before = chain.web3.eth.block_number
+    retry = register(chain, kubo, *inputs, request_id=file_id)
+    if retry["status"] != "already_registered" or retry["receipt"] is not None:
+        raise DemoError("Repeated requestId unexpectedly produced a registration transaction")
+    note("Repeated requestId: existing record verified, no second transaction")
 
-        exercise_result = exercise(chain, record, receipts, note) if exercise else None
-        audit_evidence = {
-            "fileId": file_id, "modelId": record["modelId"], "compressedHash": record["compressedHash"],
-            "measuredSsim": result["measuredSsim"], "score": record["actualSsim"],
-            "genuineAccepted": True, "tamperedAccepted": False,
-        }
-        audit_path = run_dir / "audit-evidence.json"
-        save_json(audit_path, audit_evidence)
-        evidence_hash = digest(read_payload(audit_path))
-        auditor = deployment["accounts"]["auditor"]
-        receipt = chain.transact(registry.functions.auditFile(file_id, record["actualSsim"], evidence_hash), auditor)
-        event = chain.contract("ModelAudit").events.QualityAudited().process_receipt(receipt)
-        expected_audit = {
-            "fileId": file_id, "modelId": record["modelId"], "auditor": auditor,
-            "score": record["actualSsim"], "evidenceHash": evidence_hash,
-        }
-        if len(event) != 1 or event[0]["args"] != expected_audit:
-            raise DemoError("Audit receipt does not contain the expected QualityAudited event")
-        receipts["auditFile"] = receipt
-        note(f"ModelAudit.QualityAudited status=1 tx={Web3.to_hex(receipt['transactionHash'])}")
+    accepted_text, genuine = _integrity_cli(config_path, file_id, ipfs_endpoint)
+    rejected_text, tampered = _integrity_cli(config_path, file_id, ipfs_endpoint, FIXTURES / "tampered.jpg")
+    note(f"{accepted_text} (exit 0) SHA-256={genuine['actualSha256']}")
+    note(f"{rejected_text} (exit 1) SHA-256={tampered['actualSha256']}")
+
+    registry = chain.contract("FileRegistry")
+    if not (
+        genuine["accepted"] is True and tampered["accepted"] is False
+        and genuine["fileId"] == tampered["fileId"] == Web3.to_hex(file_id)
+        and genuine["expectedSha256"] == tampered["expectedSha256"] == Web3.to_hex(record["compressedHash"])
+        and genuine["cid"] == tampered["cid"] == record["cid"]
+        and chain.web3.eth.block_number == block_before and read_file(registry, file_id) == record
+    ):
+        raise DemoError("Integrity scenarios or on-chain immutability verification failed")
+
+    exercise_result = exercise(chain, record, receipts, note) if exercise else None
+    audit_evidence = {
+        "fileId": file_id, "modelId": record["modelId"], "compressedHash": record["compressedHash"],
+        "measuredSsim": result["measuredSsim"], "score": record["actualSsim"],
+        "genuineAccepted": True, "tamperedAccepted": False,
+    }
+    audit_path = run_dir / "audit-evidence.json"
+    save_json(audit_path, audit_evidence)
+    evidence_hash = digest(read_payload(audit_path))
+    auditor = deployment["accounts"]["auditor"]
+    receipt = chain.transact(registry.functions.auditFile(file_id, record["actualSsim"], evidence_hash), auditor)
+    event = chain.contract("ModelAudit").events.QualityAudited().process_receipt(receipt)
+    expected_audit = {
+        "fileId": file_id, "modelId": record["modelId"], "auditor": auditor,
+        "score": record["actualSsim"], "evidenceHash": evidence_hash,
+    }
+    if len(event) != 1 or event[0]["args"] != expected_audit:
+        raise DemoError("Audit receipt does not contain the expected QualityAudited event")
+    receipts["auditFile"] = receipt
+    note(f"ModelAudit.QualityAudited status=1 tx={Web3.to_hex(receipt['transactionHash'])}")
 
     save_json(evidence_dir / "deployment.json", deployment)
     save_json(evidence_dir / "receipts.json", receipts)
     save_json(evidence_dir / "file-record.json", record)
     save_json(evidence_dir / "integrity-results.json", {
-        "kuboVersion": version, "ipfsApi": ipfs_endpoint, "gateway": f"http://127.0.0.1:{gateway_port}",
+        "kuboVersion": KUBO_VERSION, "ipfsApi": ipfs_endpoint, "gateway": f"http://127.0.0.1:{gateway_port}",
         "measuredSsim": result["measuredSsim"], "predictionSource": result["predictionSource"],
         "genuine": genuine, "tampered": tampered, "repeatedRegistration": retry["status"],
         "auditEvent": expected_audit,
     })
     shutil.copyfile(audit_path, evidence_dir / "audit-evidence.json")
+    return deployment, result, receipts, exercise_result
+
+
+def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
+    LOCAL_STATE.mkdir(exist_ok=True)
+    run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=LOCAL_STATE))
+    evidence_dir = evidence_dir or run_dir / "evidence"
+    notes = []
+
+    def note(message):
+        notes.append(message)
+        print(message, flush=True)
+
+    if lifecycle:
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        accounts = 6 if exercise or lifecycle else 4
+        with _local_nodes(run_dir, note, accounts=accounts, genesis_timestamp=genesis_timestamp) as nodes:
+            chain, kubo, ipfs_endpoint, gateway_port = nodes
+            if lifecycle:
+                return lifecycle(run_dir, evidence_dir, chain, ipfs_endpoint)
+            result = _run_local_demo(run_dir, evidence_dir, chain, kubo, ipfs_endpoint, gateway_port, note, exercise)
+    finally:
+        if lifecycle:
+            (evidence_dir / "nodes.log").write_text("\n".join(notes) + "\n", encoding="utf-8", newline="\n")
+
+    kubo_log = run_dir / "kubo.log"
     kubo_lines = kubo_log.read_text(encoding="utf-8", errors="replace").splitlines()
     selected = tuple(line for line in kubo_lines if line.startswith((
         "Kubo version:", "Swarm not listening", "RPC API server listening", "Gateway server listening",
@@ -247,7 +261,7 @@ def run(evidence_dir, *, exercise=None, genesis_timestamp=None, lifecycle=None):
     (evidence_dir / "kubo.log").write_text("\n".join(selected) + "\n", encoding="utf-8", newline="\n")
     (evidence_dir / "demo.log").write_text("\n".join(notes) + "\n", encoding="utf-8", newline="\n")
     print(f"Evidence saved to {evidence_dir}")
-    return deployment, result, receipts, exercise_result
+    return result
 
 
 def main():

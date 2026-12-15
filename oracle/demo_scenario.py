@@ -8,11 +8,11 @@ from pathlib import Path
 
 from web3 import Web3
 
-from .common import FIXTURES, LOCAL_STATE, ROOT, DemoError, digest, json_text, read_json, read_payload, run_cli
+from .common import FIXTURES, LOCAL_STATE, ROOT, DemoError, digest, json_text, read_json, read_payload, require, run_cli
 from .demo_chain import (
-    CHAIN_IDS, NAMES, PRIORITY_FEE, ROLES, RPC_ERRORS, DemoChain, accounts_for, gas_limit, locked_state, require,
+    CHAIN_IDS, PRIORITY_FEE, ROLES, RPC_ERRORS, DemoChain, accounts_for, gas_limit, locked_state,
 )
-from .deploy_local import DEFAULT_RPC, load_artifact
+from .deploy_local import DEFAULT_RPC, NAMES, assert_deployment, constructor, deployment_steps, grant_registry_role, load_artifact
 from .images import CompressionOptions, StubModel
 from .ipfs import Kubo
 from .oracle_stub import DEFAULT_IPFS_API, prepare_metadata, register
@@ -34,12 +34,14 @@ ESTIMATE_STEPS = (
 EXPLORER = "https://sepolia.etherscan.io"
 
 
-def source_identity():
-    tracked = subprocess.run(
-        ["git", "diff", "--quiet", "HEAD", "--", "contracts", "foundry.toml", "remappings.txt"], cwd=ROOT, check=False,
-    )
-    require(tracked.returncode == 0, "Production sources and build configuration must match the source commit")
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+def source_identity(*, read_only=False):
+    identity = {}
+    if not read_only:
+        tracked = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", "contracts", "foundry.toml", "remappings.txt"], cwd=ROOT, check=False,
+        )
+        require(tracked.returncode == 0, "Production sources and build configuration must match the source commit")
+        identity["commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     files = ("foundry.toml", "remappings.txt", *(f"contracts/{name}.sol" for name in NAMES),
              *(path.relative_to(ROOT).as_posix() for path in FIXTURE_PATHS), "oracle/fixtures/tampered.jpg")
     for name in NAMES:
@@ -58,31 +60,8 @@ def source_identity():
             source = ROOT / resolved_path
             require(source.is_file() and Web3.to_hex(Web3.keccak(source.read_bytes())) == info["keccak256"],
                     f"{name}: stale build source {path}. Run forge build.")
-    return {"commit": head, "sha256": {file: digest((ROOT / file).read_bytes()).hex() for file in files}}
-
-
-def constructor(chain, name, args):
-    artifact = load_artifact(name)
-    abi = artifact["abi"]
-    factory = chain.web3.eth.contract(abi=abi, bytecode=artifact["bytecode"]["object"])
-    types = [item["type"] for entry in abi if entry["type"] == "constructor" for item in entry["inputs"]]
-    return factory.constructor(*args), Web3.to_hex(chain.web3.codec.encode(types, args))
-
-
-def assert_deployment(chain, accounts):
-    audit, registry, storage = (chain.contract(name) for name in NAMES)
-    for contract in (audit, registry, storage):
-        require(chain.call(contract.functions.hasRole(chain.call(contract.functions.DEFAULT_ADMIN_ROLE()), accounts["admin"])),
-                "Administrator does not match the deployed role")
-    require(chain.call(registry.functions.modelAudit()) == audit.address, "FileRegistry points to another ModelAudit")
-    require(chain.call(storage.functions.fileRegistry()) == registry.address, "StorageDeal points to another FileRegistry")
-    require(chain.call(audit.functions.hasRole(chain.call(audit.functions.REGISTRY_ROLE()), registry.address)),
-            "FileRegistry does not have REGISTRY_ROLE")
-    require(chain.call(registry.functions.oracle()) == accounts["oracle"]
-            and chain.call(registry.functions.hasRole(chain.call(registry.functions.ORACLE_ROLE()), accounts["oracle"])),
-            "Oracle does not match the configured role")
-    require(chain.call(registry.functions.hasRole(chain.call(registry.functions.AUDITOR_ROLE()), accounts["auditor"])),
-            "Auditor does not match the deployed role")
+    identity["sha256"] = {file: digest((ROOT / file).read_bytes()).hex() for file in files}
+    return identity
 
 
 def runtime_hash(name, runtime):
@@ -101,14 +80,9 @@ def runtime_hash(name, runtime):
 def deploy(chain):
     config = chain.config
     accounts, addresses = config["accounts"], config["contracts"]
-    admin, oracle, auditor = (accounts[name] for name in ("admin", "oracle", "auditor"))
+    admin = accounts["admin"]
     deployments = config.setdefault("deployments", {})
-    for name, args in (
-        ("ModelAudit", lambda: (admin,)),
-        ("FileRegistry", lambda: (addresses["ModelAudit"], admin, oracle, auditor)),
-        ("StorageDeal", lambda: (addresses["FileRegistry"], admin)),
-    ):
-        args = args()
+    for name, args in deployment_steps(accounts, addresses):
         call, encoded = constructor(chain, name, args)
         receipt = chain.transact(call, admin, label=f"deploy.{name}")
         address = receipt["contractAddress"]
@@ -122,9 +96,7 @@ def deploy(chain):
         deployments[name] = deployment
         addresses[name] = address
         chain.save()
-    audit = chain.contract("ModelAudit")
-    registry_role = chain.call(audit.functions.REGISTRY_ROLE())
-    chain.transact(audit.functions.grantRole(registry_role, addresses["FileRegistry"]), admin, label="grantRegistryRole")
+    chain.transact(grant_registry_role(chain), admin, label="grantRegistryRole")
     assert_deployment(chain, accounts)
     return {"rolesVerified": True, "deployments": deployments}
 
@@ -348,6 +320,8 @@ def main():
     if args.network == "sepolia" and args.state_dir is not None:
         require(args.state_dir.resolve() == (LOCAL_STATE / "sepolia").resolve(),
                 "Use the fixed .chaincompress-local/sepolia state directory for Sepolia")
+    require(args.command != "verify-plan" or args.network == "sepolia",
+            "Explorer verification plans require a verified Sepolia RPC")
     require(0 < args.rate_wei_per_byte < 2**128 and 0 < args.term <= 3600 and args.accept_window > 0 and args.wait >= 0,
             "Invalid demo rate, storage term, acceptance window or wait time")
     confirmations = args.confirmations if args.confirmations is not None else (1 if args.network == "anvil" else 2)
@@ -362,6 +336,11 @@ def main():
                                args.rate_wei_per_byte, args.term)
             print(json_text(result))
             return 0 if result["ready"] else 2
+        if args.command == "verify-plan":
+            chain.configure(args.state_dir.resolve() / "state.json", source_identity(read_only=True), accounts,
+                            args.max_fee_wei, args.spend_cap_wei, read_only=True)
+            print(json_text(verification_plan(chain)))
+            return 0
         with locked_state(args.state_dir) as path:
             if args.command != "deploy":
                 require(path.is_file(), "Run deploy first in this state directory")
@@ -370,11 +349,9 @@ def main():
                 result = deploy(chain)
             elif args.command == "seed":
                 result = seed(chain)
-            elif args.command == "demo":
+            else:
                 result = main_scenario(chain, Kubo(args.ipfs_api), args.rate_wei_per_byte, args.term,
                                        args.accept_window, args.wait, args.warp_anvil)
-            else:
-                result = verification_plan(chain)
         print(json_text(result))
         return 0
     except RPC_ERRORS:

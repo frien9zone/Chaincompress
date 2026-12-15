@@ -9,13 +9,14 @@ from requests.exceptions import RequestException
 from web3 import Web3
 from web3.exceptions import Web3Exception
 
-from .common import FIXTURES, LOCAL_STATE, ROOT, DemoError, json_text, loopback_port, read_json, run_cli, save_json
+from .common import FIXTURES, LOCAL_STATE, ROOT, DemoError, json_text, loopback_port, read_json, require, run_cli, save_json
 from .images import StubModel
 
 
 ANVIL_CHAIN_ID = 31337
 DEFAULT_RPC = "http://127.0.0.1:18545"
 DEFAULT_CONFIG = LOCAL_STATE / "deployment.json"
+NAMES = ("ModelAudit", "FileRegistry", "StorageDeal")
 
 
 def load_artifact(name):
@@ -23,6 +24,43 @@ def load_artifact(name):
     if not path.is_file():
         raise DemoError(f"Missing artifact for {name}. Run forge build first")
     return read_json(path)
+
+
+def deployment_steps(accounts, addresses):
+    admin = accounts["admin"]
+    yield "ModelAudit", (admin,)
+    yield "FileRegistry", (addresses["ModelAudit"], admin, accounts["oracle"], accounts["auditor"])
+    yield "StorageDeal", (addresses["FileRegistry"], admin)
+
+
+def constructor(chain, name, args):
+    artifact = load_artifact(name)
+    abi = artifact["abi"]
+    factory = chain.web3.eth.contract(abi=abi, bytecode=artifact["bytecode"]["object"])
+    types = [item["type"] for entry in abi if entry["type"] == "constructor" for item in entry["inputs"]]
+    return factory.constructor(*args), Web3.to_hex(chain.web3.codec.encode(types, args))
+
+
+def grant_registry_role(chain):
+    audit = chain.contract("ModelAudit")
+    role = chain.call(audit.functions.REGISTRY_ROLE())
+    return audit.functions.grantRole(role, chain.config["contracts"]["FileRegistry"])
+
+
+def assert_deployment(chain, accounts):
+    audit, registry, storage = (chain.contract(name) for name in NAMES)
+    for contract in (audit, registry, storage):
+        require(chain.call(contract.functions.hasRole(chain.call(contract.functions.DEFAULT_ADMIN_ROLE()), accounts["admin"])),
+                "Administrator does not match the deployed role")
+    require(chain.call(registry.functions.modelAudit()) == audit.address, "FileRegistry points to another ModelAudit")
+    require(chain.call(storage.functions.fileRegistry()) == registry.address, "StorageDeal points to another FileRegistry")
+    require(chain.call(audit.functions.hasRole(chain.call(audit.functions.REGISTRY_ROLE()), registry.address)),
+            "FileRegistry does not have REGISTRY_ROLE")
+    require(chain.call(registry.functions.oracle()) == accounts["oracle"]
+            and chain.call(registry.functions.hasRole(chain.call(registry.functions.ORACLE_ROLE()), accounts["oracle"])),
+            "Oracle does not match the configured role")
+    require(chain.call(registry.functions.hasRole(chain.call(registry.functions.AUDITOR_ROLE()), accounts["auditor"])),
+            "Auditor does not match the deployed role")
 
 
 class LocalChain:
@@ -99,49 +137,31 @@ def deploy(chain, model, config_path):
     accounts = chain.web3.eth.accounts
     if len(accounts) < 4:
         raise DemoError("Use Anvil with at least four demonstration accounts")
-    admin, oracle, auditor, owner = accounts[:4]
+    roles = dict(zip(("admin", "oracle", "auditor", "owner"), accounts[:4], strict=True))
+    admin = roles["admin"]
 
     receipts = {}
     addresses = {}
-    for name, constructor_args in (
-        ("ModelAudit", lambda: (admin,)),
-        ("FileRegistry", lambda: (addresses["ModelAudit"], admin, oracle, auditor)),
-        ("StorageDeal", lambda: (addresses["FileRegistry"], admin)),
-    ):
-        artifact = load_artifact(name)
-        factory = chain.web3.eth.contract(abi=artifact["abi"], bytecode=artifact["bytecode"]["object"])
-        receipt = chain.transact(factory.constructor(*constructor_args()), admin)
+    for name, args in deployment_steps(roles, addresses):
+        call, _ = constructor(chain, name, args)
+        receipt = chain.transact(call, admin)
         addresses[name] = receipt["contractAddress"]
         receipts[name] = receipt
 
     config = {
         "chainId": ANVIL_CHAIN_ID, "rpcUrl": chain.endpoint, "genesisHash": genesis_hash,
-        "contracts": addresses, "accounts": {"admin": admin, "oracle": oracle, "auditor": auditor, "owner": owner},
+        "contracts": addresses, "accounts": roles,
         "modelId": Web3.to_hex(model.model_id), "modelArtifactHash": Web3.to_hex(model.artifact_hash),
     }
     chain.config = config
+    receipts["grantRegistryRole"] = chain.transact(grant_registry_role(chain), admin)
     audit = chain.contract("ModelAudit")
-    registry = chain.contract("FileRegistry")
-    storage = chain.contract("StorageDeal")
-    role = chain.call(audit.functions.REGISTRY_ROLE())
-    receipts["grantRegistryRole"] = chain.transact(audit.functions.grantRole(role, registry.address), admin)
     receipts["registerModel"] = chain.transact(
         audit.functions.registerModel(model.model_id, model.artifact_hash), admin,
     )
     saved_hash, active = chain.call(audit.functions.getModel(model.model_id))
-    administrators_match = all(
-        chain.call(contract.functions.hasRole(chain.call(contract.functions.DEFAULT_ADMIN_ROLE()), admin))
-        for contract in (audit, registry, storage)
-    )
-    if not (
-        administrators_match and saved_hash == model.artifact_hash and active
-        and chain.call(audit.functions.hasRole(role, registry.address))
-        and chain.call(registry.functions.oracle()) == oracle
-        and chain.call(registry.functions.hasRole(chain.call(registry.functions.AUDITOR_ROLE()), auditor))
-        and chain.call(registry.functions.modelAudit()) == audit.address
-        and chain.call(storage.functions.fileRegistry()) == registry.address
-    ):
-        raise DemoError("Deployed addresses, roles or the demonstration model do not match")
+    require(saved_hash == model.artifact_hash and active, "The registered model is not the active demo artifact")
+    assert_deployment(chain, roles)
     save_json(config_path, config)
     return config, receipts
 

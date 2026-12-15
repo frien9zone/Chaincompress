@@ -7,7 +7,6 @@ import time
 import warnings
 from contextlib import contextmanager
 from getpass import GetPassWarning, getpass
-from pathlib import Path
 from urllib.parse import urlsplit
 
 from eth_account import Account
@@ -17,22 +16,16 @@ from web3 import Web3
 from web3.contract.contract import ContractConstructor
 from web3.exceptions import TransactionNotFound, Web3Exception
 
-from .common import LOCAL_STATE, DemoError, read_json, save_json
+from .common import LOCAL_STATE, DemoError, read_json, require, save_json
 from .deploy_local import ANVIL_CHAIN_ID, LocalChain, load_artifact
 
 
 SEPOLIA_CHAIN_ID = 11155111
 SEPOLIA_GENESIS = "0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9"
 CHAIN_IDS = {"anvil": ANVIL_CHAIN_ID, "sepolia": SEPOLIA_CHAIN_ID}
-NAMES = ("ModelAudit", "FileRegistry", "StorageDeal")
 ROLES = ("admin", "oracle", "auditor", "owner", "provider")
 PRIORITY_FEE = 100_000_000
 RPC_ERRORS = (Web3Exception, RequestException, ValueError)
-
-
-def require(condition, message):
-    if not condition:
-        raise DemoError(message)
 
 
 def public_endpoint(endpoint):
@@ -110,15 +103,24 @@ class DemoChain:
         except RPC_ERRORS:
             raise DemoError(f"Unable to read {function.fn_name}. Check the contract state and RPC.") from None
 
-    def configure(self, path, source, accounts, fee_cap, spend_cap):
+    def configure(self, path, source, accounts, fee_cap, spend_cap, *, read_only=False):
+        require(not read_only or not self.broadcast, "Read-only journal inspection cannot broadcast")
         require(fee_cap > PRIORITY_FEE and spend_cap > 0, "Invalid fee or spending caps")
         identity = {
             "network": self.network, "chainId": self.chain_id, "genesisHash": self.check_network(),
             "source": source, "accounts": accounts, "feeCapWeiPerGas": fee_cap, "spendCapWei": spend_cap,
         }
         self.path = path
+        if read_only:
+            require(path.is_file(), "Run deploy first in this state directory")
         if path.exists():
             saved = read_json(path)
+            if read_only:
+                # The deployment commit remains in the journal. Only its inputs must match for read-only inspection.
+                deployment_commit = saved.get("source", {}).get("commit")
+                require(isinstance(deployment_commit, str) and re.fullmatch(r"[a-f0-9]{40}", deployment_commit),
+                        "The journal does not contain a valid deployment commit")
+                identity["source"] = {**source, "commit": deployment_commit}
             require(all(saved.get(field) == value for field, value in identity.items()),
                     "The state journal has different roles, source, network or fee limits")
             self.config = saved

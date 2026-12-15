@@ -75,7 +75,7 @@ Slither зібрав Foundry-проєкт через `forge build --build-info` 
 | --- | --- | --- |
 | `forge fmt --check` та `forge build` | Код `0` в обох команд. Forge повторив наявні примітки стилю про назви `immutable`. Компіляцію production-контрактів з підтвердженими параметрами окремо виконав Slither. | [Форматування](evidence/security/forge-fmt-check.txt), [збірка](evidence/security/build.txt) |
 | `forge test -vv` | 61 пройшов, 0 упало, 0 пропущено. 50 звичайних, 5 fuzz по 256 генерацій, 5 stateful-інваріантів по 128 послідовностей глибиною 64 і 1 smoke. | [Тести Forge](evidence/security/forge-test.txt) |
-| `forge coverage` та `forge coverage --report lcov` | 61 тест пройшов у кожному запуску. У трьох production-контрактах враховано 155/155 рядків і 35/35 гілок. | [Покриття](evidence/security/coverage.txt), [журнал LCOV](evidence/security/coverage-lcov.txt), [LCOV](evidence/security/lcov.info) |
+| `forge coverage` та `forge coverage --report lcov` | 61 тест пройшов у кожному запуску. У трьох production-контрактах враховано 155/155 рядків і 35/35 гілок. | [Покриття (архів)](evidence/archived-materials.md), [журнал LCOV (архів)](evidence/archived-materials.md), [LCOV](evidence/security/lcov.info) |
 | `forge test --gas-report` | Код `0`, 61 тест пройшов. Звіт збережено окремо від початкової бази вимірів. | [Повторний звіт газу](evidence/security/forge-gas-report.txt) |
 | `python -m unittest discover -s tests/python -v` | 9 пройшло в наявному середовищі оракула, 0 помилок і пропусків. | [Python-тести](evidence/security/python-tests.txt) |
 | `git diff --check` та `git status --short` | Обидві команди завершилися з кодом `0`. | [Перевірка Git](evidence/security/git-checks.txt) |
