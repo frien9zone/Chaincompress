@@ -1,0 +1,5 @@
+{
+  "administrator_update_succeeded": true,
+  "chain_registered_hash_unchanged": true,
+  "note": "SQLite administrator can also recompute metadata; independent chain record remains unchanged."
+}

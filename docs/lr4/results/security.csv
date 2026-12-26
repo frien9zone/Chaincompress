@@ -1,0 +1,41 @@
+test,repeat,passed,details
+forged_signature,0,True,401
+invalid_image,0,True,422
+replay,0,True,200
+tampering,0,True,"{'expectedSha256': '0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392', 'actualSha256': '0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16', 'expectedSizeBytes': 1966, 'actualSizeBytes': 1967, 'accepted': False}"
+unauthorized_oracle,0,True,07b6c71e2c7f4cf388fdb1e9f4ac4936eb9cb62751a0ee633ebd9f300afeb981
+rejected_transaction,0,True,37432de78960f9413549f3464fc526d5c4d2763363d65a0ec6f69db2bf5b1895
+oracle_unavailable,0,True,"(503, 201)"
+ipfs_unavailable,0,True,"(503, 201)"
+forged_signature,1,True,401
+invalid_image,1,True,422
+replay,1,True,200
+tampering,1,True,"{'expectedSha256': '0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392', 'actualSha256': '0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16', 'expectedSizeBytes': 1966, 'actualSizeBytes': 1967, 'accepted': False}"
+unauthorized_oracle,1,True,74b18914ea07c5c0e60aa592b461480010b661eb6e5873eab44ba29d17b5202c
+rejected_transaction,1,True,59d60ed644341ce0c9fd722da3db43acfa16578b4934546ae32e549072172ac6
+oracle_unavailable,1,True,"(503, 201)"
+ipfs_unavailable,1,True,"(503, 201)"
+forged_signature,2,True,401
+invalid_image,2,True,422
+replay,2,True,200
+tampering,2,True,"{'expectedSha256': '0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392', 'actualSha256': '0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16', 'expectedSizeBytes': 1966, 'actualSizeBytes': 1967, 'accepted': False}"
+unauthorized_oracle,2,True,704e77cae232276ea8a87cacb075f5a82cbcb54918487d089ffbec4d7bd427b7
+rejected_transaction,2,True,2d525b098f7fbd83e056ec0934264ed22951d2f325ca5b03b2e04e3c74f181d2
+oracle_unavailable,2,True,"(503, 201)"
+ipfs_unavailable,2,True,"(503, 201)"
+forged_signature,3,True,401
+invalid_image,3,True,422
+replay,3,True,200
+tampering,3,True,"{'expectedSha256': '0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392', 'actualSha256': '0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16', 'expectedSizeBytes': 1966, 'actualSizeBytes': 1967, 'accepted': False}"
+unauthorized_oracle,3,True,69cf5a174802d0a6354b51a4573b6237373bc0657a12293ce355ba0aa6c85f73
+rejected_transaction,3,True,74df45b3a37732fd1d0f517ef4bdf197a3080abd0e17bcdaae19c76a2123de25
+oracle_unavailable,3,True,"(503, 201)"
+ipfs_unavailable,3,True,"(503, 201)"
+forged_signature,4,True,401
+invalid_image,4,True,422
+replay,4,True,200
+tampering,4,True,"{'expectedSha256': '0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392', 'actualSha256': '0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16', 'expectedSizeBytes': 1966, 'actualSizeBytes': 1967, 'accepted': False}"
+unauthorized_oracle,4,True,91a085cb8d7826bcff9d6eed74a59bcc764d8f76d5a29048b6c9936428c31e16
+rejected_transaction,4,True,63f1e026f85edb26a4892e29d0983b6a9926ecca63c08ff8605d224fd14d270a
+oracle_unavailable,4,True,"(503, 201)"
+ipfs_unavailable,4,True,"(503, 201)"

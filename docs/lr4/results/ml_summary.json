@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "csv_sha256": "d7673c6c3e614c8ce614883d7e4ff9c6a94c9347f09d01155aefe89586501e3e",
+    "rows": 24000,
+    "sources": {
+      "train": 70,
+      "validation": 15,
+      "test": 15
+    },
+    "test_patches": 300,
+    "sklearn": "1.10.0",
+    "python": "3.12.16",
+    "bootstrap_runs": 2000,
+    "ridge": {
+      "sha256": "497fe47ae62d8979fd8e6afeec182c216904c71f0d3cb93ea52a4b3d54b69d67",
+      "warnings": []
+    },
+    "hgb": {
+      "sha256": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+      "warnings": []
+    }
+  },
+  "regression": {
+    "ridge": {
+      "ssim": {
+        "mae": 0.015609843105215356,
+        "rmse": 0.023823830130530528,
+        "r2": 0.43509297984805195
+      },
+      "size_bytes": {
+        "mae": 1761.436991191618,
+        "rmse": 2160.175115650136,
+        "r2": 0.8186166529965555
+      }
+    },
+    "hgb": {
+      "ssim": {
+        "mae": 0.012745782954453671,
+        "rmse": 0.020999466428579115,
+        "r2": 0.5610952063891543
+      },
+      "size_bytes": {
+        "mae": 660.7661135393955,
+        "rmse": 968.1825127122465,
+        "r2": 0.963563725765553
+      }
+    }
+  },
+  "methods": {
+    "ridge": {
+      "accepted": 300,
+      "total": 300,
+      "accept_rate": 1.0,
+      "mean_bytes": 4912.246666666667,
+      "mean_ssim": 0.9691916762749023,
+      "median_attempts": 1.0,
+      "mean_attempts": 1.4433333333333334
+    },
+    "hgb": {
+      "accepted": 300,
+      "total": 300,
+      "accept_rate": 1.0,
+      "mean_bytes": 4983.656666666667,
+      "mean_ssim": 0.9694130198018541,
+      "median_attempts": 1.0,
+      "mean_attempts": 1.42
+    },
+    "jpeg85": {
+      "accepted": 261,
+      "total": 300,
+      "accept_rate": 0.87,
+      "mean_bytes": 7518.467432950191,
+      "mean_ssim": 0.9775324222874172,
+      "median_attempts": 1.0,
+      "mean_attempts": 1.0
+    },
+    "oracle": {
+      "accepted": 300,
+      "total": 300,
+      "accept_rate": 1.0,
+      "mean_bytes": 4300.376666666667,
+      "mean_ssim": 0.9630198059831065,
+      "median_attempts": 12.0,
+      "mean_attempts": 12.0
+    }
+  },
+  "paired": {
+    "hgb_vs_jpeg_saving_pct": {
+      "value": 41.476721431774635,
+      "ci95": [
+        38.203289263879086,
+        44.6309277289747
+      ],
+      "resamples": 2000
+    },
+    "hgb_minus_ridge_mae_ssim": {
+      "value": -0.0028640601507616843,
+      "ci95": [
+        -0.004753933811694409,
+        -0.0009501014946990595
+      ],
+      "resamples": 2000
+    },
+    "hgb_minus_ridge_mae_bytes": {
+      "value": -1100.6708776522225,
+      "ci95": [
+        -1221.5275463340556,
+        -954.4147433765727
+      ],
+      "resamples": 2000
+    },
+    "common_patches": 261
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "chain_id": 11155111,
+  "addresses": {
+    "ModelAudit": "0x6a0F25c35f40b9C843d60D857Cbc7eBB496ab8D3",
+    "FileRegistry": "0xd238EfB913C1c4030658419971527cE58127269C",
+    "StorageDeal": "0x4B3797096B74897B0695bdB0C3C7089c86c47a70"
+  },
+  "model_hash": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+  "estimated_spend_ceiling_wei": 3385788048842992,
+  "actual_gas_cost_wei": 3272229896597949,
+  "scope": "Five registerFile/createDeal pairs; gas price and test ETH only; synthetic fixture, no public IPFS pin; roles held by same test wallet; no Mainnet."
+}

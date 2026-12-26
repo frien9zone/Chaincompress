@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "20dd31fd84d777bc1cf5d6b7654a3f569c0aec74458ae094122ad1d0489900fc",
+  "threads": 1,
+  "affinity": 9,
+  "jpeg": "6.2",
+  "webp": "1.6.0",
+  "avif": "1.4.2"
+}

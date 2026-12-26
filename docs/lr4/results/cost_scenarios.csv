@@ -1,0 +1,4 @@
+network,assumed_gwei,assumed_l1_data_fee_eth,gas_units,eth_per_operation,eth_per_30000_operations,usd_per_operation_at_assumed_2000,usd_per_month_at_assumed_2000
+Ethereum L1 low,10.0,0.0,429367.5,0.004293675,128.81025,8.58735,257620.5
+Ethereum L1 high,50.0,0.0,429367.5,0.021468375,644.0512500000001,42.93675,1288102.5000000002
+L2 illustrative,0.1,2e-05,429367.5,6.293675000000001e-05,1.8881025000000002,0.12587350000000003,3776.2050000000004

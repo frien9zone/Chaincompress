@@ -1,0 +1,29 @@
+test_hash_verification_rejects_another_artifact (test_model_oracle.ModelOracleTest.test_hash_verification_rejects_another_artifact) ... ok
+test_pinning_retry_and_lost_rpc_response_recover_without_second_send (test_model_oracle.ModelOracleTest.test_pinning_retry_and_lost_rpc_response_recover_without_second_send) ... ok
+test_real_model_baseline_uses_the_same_features_codec_and_ssim (test_model_oracle.ModelOracleTest.test_real_model_baseline_uses_the_same_features_codec_and_ssim) ... ok
+test_rejects_undersized_upload_and_exact_score_below_threshold (test_model_oracle.ModelOracleTest.test_rejects_undersized_upload_and_exact_score_below_threshold) ... ok
+test_unreachable_quality_is_replayed_without_encoding_or_transaction (test_model_oracle.ModelOracleTest.test_unreachable_quality_is_replayed_without_encoding_or_transaction) ... ok
+test_artifact_round_trip_and_hash_mismatch (test_models.ModelTest.test_artifact_round_trip_and_hash_mismatch) ... ok
+test_candidate_order_prioritizes_predicted_qualifiers_then_quality (test_models.ModelTest.test_candidate_order_prioritizes_predicted_qualifiers_then_quality) ... ok
+test_exhausted_threshold_refuses_and_counts_every_encoding (test_models.ModelTest.test_exhausted_threshold_refuses_and_counts_every_encoding) ... ok
+test_group_bootstrap_resamples_entire_originals (test_models.ModelTest.test_group_bootstrap_resamples_entire_originals) ... ok
+test_real_compression_returns_decodable_bytes (test_models.ModelTest.test_real_compression_returns_decodable_bytes) ... ok
+test_real_ssim_controls_acceptance_after_failed_prediction (test_models.ModelTest.test_real_ssim_controls_acceptance_after_failed_prediction) ... ok
+test_training_reads_only_train_and_validation_and_scales_only_train (test_models.ModelTest.test_training_reads_only_train_and_validation_and_scales_only_train) ... ok
+test_failed_branch_reverts_and_restores_the_journal (test_paired_gas.PairedGasTests.test_failed_branch_reverts_and_restores_the_journal) ... ok
+test_receipt_calldata_breakdown_and_floor (test_paired_gas.PairedGasTests.test_receipt_calldata_breakdown_and_floor) ... ok
+test_selects_first_coordinate_per_test_source_ignoring_codec_and_ssim (test_paired_gas.PairedGasTests.test_selects_first_coordinate_per_test_source_ignoring_codec_and_ssim) ... ok
+test_summary_excludes_unqualified_rows_and_non_sample_controls (test_paired_gas.PairedGasTests.test_summary_excludes_unqualified_rows_and_non_sample_controls) ... ok
+test_features_use_only_allowed_fields_and_one_hot_codec (test_prepare_data.PrepareDataTest.test_features_use_only_allowed_fields_and_one_hot_codec) ... ok
+test_lab1_source_split_counts (test_prepare_data.PrepareDataTest.test_lab1_source_split_counts) ... ok
+test_measures_all_codecs_with_real_pillow_encoders (test_prepare_data.PrepareDataTest.test_measures_all_codecs_with_real_pillow_encoders) ... ok
+test_rejects_duplicate_and_incomplete_encoding_grid (test_prepare_data.PrepareDataTest.test_rejects_duplicate_and_incomplete_encoding_grid) ... ok
+test_rejects_missing_nonfinite_and_out_of_range_values (test_prepare_data.PrepareDataTest.test_rejects_missing_nonfinite_and_out_of_range_values) ... ok
+test_rejects_source_in_wrong_split_and_cross_split_pixel_duplicate (test_prepare_data.PrepareDataTest.test_rejects_source_in_wrong_split_and_cross_split_pixel_duplicate) ... ok
+test_reuses_csv_and_reproduces_exports_without_reading_images (test_prepare_data.PrepareDataTest.test_reuses_csv_and_reproduces_exports_without_reading_images) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.628s
+
+OK
+Frozen on Validation: ridge. 2 target fits; see /tmp/tmpv8gce4uw/selection.json

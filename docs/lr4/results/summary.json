@@ -1,0 +1,36 @@
+{
+  "n03_median_ape_pct": 8.321229831342599,
+  "preview_p95_s": 0.041287999699971975,
+  "preview_p50_s": 0.01630287849997095,
+  "preview_accepted": 300,
+  "local_pair_gas_mean": 429367.5,
+  "local_pair_gas_max": 444330,
+  "local_full_gas_mean": 597096.5,
+  "local_main_mean_s": 0.06752781887496434,
+  "local_full_mean_s": 0.14956595012503723,
+  "central_mean_s": 0.0039918190000491245,
+  "chain_write_mean_s": 0.04989282699992255,
+  "local_register_median_s": 0.0189292049999494,
+  "local_create_median_s": 0.01268978049995435,
+  "load_total": 1550,
+  "load_registered": 22,
+  "busy": 1528,
+  "security_passed": 40,
+  "security_total": 40,
+  "sepolia": {
+    "createDeal": {
+      "n": 5,
+      "median_s": 11.733809819000044,
+      "min_s": 11.693618388000004,
+      "max_s": 11.830607152000084,
+      "mean_gas": 638003.0
+    },
+    "registerFile": {
+      "n": 5,
+      "median_s": 11.681158341000128,
+      "min_s": 10.687018942999885,
+      "max_s": 23.33060811599989,
+      "mean_gas": 1042267.0
+    }
+  }
+}

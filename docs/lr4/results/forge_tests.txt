@@ -1,0 +1,206 @@
+No files changed, compilation skipped
+
+Ran 1 test for tests/FoundrySmoke.t.sol:FoundrySmokeTest
+[PASS] testOpenZeppelinAccessControl() (gas: 273598)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.31ms (426.48µs CPU time)
+
+Ran 9 tests for tests/ModelAudit.t.sol:ModelAuditTest
+[PASS] testAdminOnlyAndUnknownModelHandling() (gas: 82775)
+[PASS] testAuditsActiveVersionAtMaximumScoreWithoutChangingIt() (gas: 105263)
+[PASS] testOnlyRegistryCanAuditAnInactiveKnownModel() (gas: 99526)
+[PASS] testRegistersAndChangesModelStatus() (gas: 77813)
+[PASS] testRejectsDuplicateModelAndZeroInput() (gas: 66383)
+[PASS] testRejectsEmptyEvidenceForOtherwiseValidAudit() (gas: 94226)
+[PASS] testRejectsMissingAuditIdentity() (gas: 100395)
+[PASS] testRejectsZeroAdministratorAtDeployment() (gas: 36236)
+[PASS] testRevokedRegistryCannotAppendHistory() (gas: 83974)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 1.98ms (782.42µs CPU time)
+
+Ran 9 tests for tests/FileRegistry.t.sol:FileRegistryTest
+[PASS] testEnforcesOracleAndAuditorRolesAndAuditableFields() (gas: 278826)
+[PASS] testPausesAndReinstallsOracleAfterSelfRenunciation() (gas: 303738)
+[PASS] testRejectsDuplicateRequestAndKeepsOriginalRecord() (gas: 260240)
+[PASS] testRejectsInactiveAndUnknownModelVersions() (gas: 81253)
+[PASS] testRejectsLowMeasuredSsimDespiteHighPrediction() (gas: 45804)
+[PASS] testReplacesOracleAtomicallyAndBlocksGenericRoleChanges() (gas: 317019)
+[PASS] testStoresFullRecordWhenMeasuredSsimEqualsThreshold() (gas: 261119)
+[PASS] testValidatesMetadataAndSsimRanges() (gas: 196904)
+[PASS] testValidatesSupportedCidForms() (gas: 606126)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.25ms (2.36ms CPU time)
+
+Ran 9 tests for tests/FileRegistry.t.sol:FileRegistryExtendedTest
+[PASS] testAcceptsAllowedCodecAndQualityCombinations() (gas: 2807238)
+[PASS] testAcceptsZeroAndMaximumSsimAtTheirExactThresholds() (gas: 494817)
+[PASS] testGrantedAuditorCanAuditWithoutChangingMetadata() (gas: 313180)
+[PASS] testOnlyAuditorAdministratorCanGrantOrRevokeOrdinaryRoles() (gas: 33228)
+[PASS] testPauseAdministrationAndEvents() (gas: 272067)
+[PASS] testRejectsInvalidDeploymentConfiguration() (gas: 163946)
+[PASS] testRejectsWrongCidV1CodecAndDigestHeader() (gas: 45952)
+[PASS] testRenouncingAnOrdinaryRolePreservesTheCurrentOracle() (gas: 259508)
+[PASS] testRevokedAuditorCannotSubmitAudit() (gas: 272300)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.65ms (2.74ms CPU time)
+
+Ran 9 tests for tests/StorageDeal.t.sol:StorageDealTest
+[PASS] testAcceptsOnlyDesignatedProviderAtDeadlineAndOnlyOnce() (gas: 204949)
+[PASS] testCreatesEscrowWithMeasuredSizeAndExactTerms() (gas: 208518)
+[PASS] testOnlyRegisteredFileOwnerMayCreateDeal() (gas: 56941)
+[PASS] testRefundsOnlyExpiredUnacceptedDealToOwner() (gas: 229814)
+[PASS] testRejectsInvalidTermsIncludingTimeOverflow() (gas: 171990)
+[PASS] testRejectsNonexistentDealsForEveryTransition() (gas: 27636)
+[PASS] testRejectsUnderpaymentOverpaymentAndChecksWidePrice() (gas: 130097)
+[PASS] testSettlesOnceAtEndAndPaysProviderViaCredit() (gas: 266370)
+[PASS] testWithdrawalRevertPreservesCreditAndEscrowBalance() (gas: 319643)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 9.96ms (9.64ms CPU time)
+
+Ran 8 tests for tests/StorageDeal.t.sol:StorageDealExtendedTest
+[PASS] testAcceptsLargestRepresentableEndTimestamp() (gas: 223439)
+[PASS] testPauseEventsAndUnpauseRestoresCreatingAndAccepting() (gas: 348410)
+[PASS] testRejectsInvalidDeploymentConfiguration() (gas: 127097)
+[PASS] testSettlementsAccumulateCreditAndLeavePendingEscrowLocked() (gas: 510621)
+[PASS] testTerminalDealsCannotBeAcceptedOrSwitchedToOtherTerminalState() (gas: 394273)
+[PASS] testTwoExpiredOffersAccumulateOneOwnerCredit() (gas: 349205)
+[PASS] testUncreditedAccountCannotWithdrawAnotherAccountsCredit() (gas: 235720)
+[PASS] testWithdrawalGuardRejectsNestedCallAndPaysCreditOnce() (gas: 433295)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 10.82ms (9.68ms CPU time)
+
+Ran 5 tests for tests/ChainCompressIntegration.t.sol:ChainCompressIntegrationTest
+[PASS] testAuditRequiresTheInterContractRoleAndCanResumeAfterRegrant() (gas: 300039)
+[PASS] testIndependentOwnersAndProvidersKeepPaymentsIsolated() (gas: 841053)
+[PASS] testOracleRotationKeepsEarlierRecordAndDealUsable() (gas: 708405)
+[PASS] testOwnerCanUseExistingFileAfterModelDeactivation() (gas: 500630)
+[PASS] testPausedSystemStillAllowsHistoricalAuditSettlementRefundAndWithdrawal() (gas: 704298)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 127.75ms (2.71ms CPU time)
+
+Ran 5 tests for tests/ChainCompressFuzz.t.sol:ChainCompressFuzzTest
+[PASS] testFuzz_AcceptanceAndSettlementRespectTimeBounds(uint64,uint64,uint64) (runs: 256, μ: 450403, ~: 450571)
+[PASS] testFuzz_AcceptsMeasuredSsimAtOrAboveThreshold(uint16,uint16,uint16) (runs: 256, μ: 258572, ~: 258558)
+[PASS] testFuzz_CreditEqualsEscrowAndCannotBeWithdrawnTwice(uint64,uint128,bool) (runs: 256, μ: 471576, ~: 468003)
+[PASS] testFuzz_ExactPriceAcrossFullSizeAndRateWidths(uint64,uint128) (runs: 256, μ: 453808, ~: 453801)
+[PASS] testFuzz_RejectsMeasuredSsimBelowThresholdEvenWithHigherPrediction(uint16,uint16) (runs: 256, μ: 51107, ~: 51233)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 14.83s (476.43ms CPU time)
+
+Ran 6 tests for tests/invariant/ChainCompressInvariant.t.sol:ChainCompressInvariantTest
+[PASS] invariant_DealStatesAndTerminalOutcomesMatchLedger() (runs: 256, calls: 128000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| ChainCompressHandler | acceptDeal    | 14100 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | advanceTime   | 14143 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | closeDeal     | 14050 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | createDeal    | 14182 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | register      | 14265 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryFile     | 14352 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryTerminal | 14298 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | rotateOracle  | 14381 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | withdraw      | 14229 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] invariant_MetadataRemainsEqualToOriginalSubmission() (runs: 256, calls: 128000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| ChainCompressHandler | acceptDeal    | 13982 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | advanceTime   | 14252 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | closeDeal     | 14287 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | createDeal    | 14307 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | register      | 14302 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryFile     | 14307 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryTerminal | 14082 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | rotateOracle  | 14323 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | withdraw      | 14158 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] invariant_OnlyTheCurrentOracleHasTheRole() (runs: 256, calls: 128000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| ChainCompressHandler | acceptDeal    | 14140 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | advanceTime   | 14191 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | closeDeal     | 14521 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | createDeal    | 14361 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | register      | 14197 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryFile     | 14180 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryTerminal | 14161 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | rotateOracle  | 14207 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | withdraw      | 14042 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] invariant_RegisteredFilesMeetMeasuredThreshold() (runs: 256, calls: 128000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| ChainCompressHandler | acceptDeal    | 14222 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | advanceTime   | 14188 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | closeDeal     | 14358 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | createDeal    | 14261 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | register      | 14359 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryFile     | 14152 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryTerminal | 14201 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | rotateOracle  | 14146 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | withdraw      | 14113 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] invariant_SolventWithExactAccountCredits() (runs: 256, calls: 128000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| ChainCompressHandler | acceptDeal    | 14199 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | advanceTime   | 14227 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | closeDeal     | 14195 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | createDeal    | 14273 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | register      | 14312 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryFile     | 14130 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | retryTerminal | 14310 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | rotateOracle  | 14191 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| ChainCompressHandler | withdraw      | 14163 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] testHandlerMutatesStateAndRejectsDuplicateOperations() (gas: 762747)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 181.45s (409.18s CPU time)
+
+Ran 9 test suites in 181.47s (196.43s CPU time): 61 tests passed, 0 failed, 0 skipped (61 total tests)

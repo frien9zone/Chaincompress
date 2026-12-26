@@ -1,0 +1,30 @@
+test_concurrent_replays_cannot_enter_the_oracle (test_api.ApiTest.test_concurrent_replays_cannot_enter_the_oracle) ... ok
+test_cors_preflight_allows_only_configured_origins (test_api.ApiTest.test_cors_preflight_allows_only_configured_origins) ... ok
+test_damaged_image_is_rejected_before_oracle (test_api.ApiTest.test_damaged_image_is_rejected_before_oracle) ... ok
+test_forged_and_expired_signatures_are_rejected (test_api.ApiTest.test_forged_and_expired_signatures_are_rejected) ... ok
+test_fresh_signature_can_fill_comparison_in_an_older_request (test_api.ApiTest.test_fresh_signature_can_fill_comparison_in_an_older_request) ... ok
+test_health_and_active_hgb_are_from_configured_dependencies (test_api.ApiTest.test_health_and_active_hgb_are_from_configured_dependencies) ... ok
+test_jpeg_failure_keeps_measurements_without_quoting_comparable_savings (test_api.ApiTest.test_jpeg_failure_keeps_measurements_without_quoting_comparable_savings) ... ok
+test_large_http_body_and_payload_are_rejected (test_api.ApiTest.test_large_http_body_and_payload_are_rejected) ... ok
+test_metadata_download_and_integrity_use_registered_cid_and_hash (test_api.ApiTest.test_metadata_download_and_integrity_use_registered_cid_and_hash) ... ok
+test_multiple_frames_are_rejected_before_registration (test_api.ApiTest.test_multiple_frames_are_rejected_before_registration) ... ok
+test_openapi_and_swagger (test_api.ApiTest.test_openapi_and_swagger) ... ok
+test_replay_is_read_only_after_reopening_journal_and_nonce_is_bound (test_api.ApiTest.test_replay_is_read_only_after_reopening_journal_and_nonce_is_bound) ... ok
+test_signature_binds_file_threshold_and_domain (test_api.ApiTest.test_signature_binds_file_threshold_and_domain) ... ok
+test_signed_image_returns_real_oracle_fields_and_status_route (test_api.ApiTest.test_signed_image_returns_real_oracle_fields_and_status_route) ... ok
+test_temporary_failure_recovers_only_with_fresh_authorization (test_api.ApiTest.test_temporary_failure_recovers_only_with_fresh_authorization) ... ok
+test_threshold_out_of_range_is_rejected (test_api.ApiTest.test_threshold_out_of_range_is_rejected) ... ok
+test_unknown_records_and_event_window (test_api.ApiTest.test_unknown_records_and_event_window) ... ok
+test_unreachable_quality_returns_attempts_and_persists_status (test_api.ApiTest.test_unreachable_quality_returns_attempts_and_persists_status) ... ok
+test_wrong_dimensions_and_unsupported_format (test_api.ApiTest.test_wrong_dimensions_and_unsupported_format) ... ok
+test_real_wallet_hgb_ipfs_file_registry_and_audit (test_live_api.LiveApiTest.test_real_wallet_hgb_ipfs_file_registry_and_audit) ... Local state: /workspace/scratch/d4127afd1aba/lr4_work/Chaincompress/.chaincompress-local/api-pimj48am
+Kubo 0.36.0 offline on http://127.0.0.1:43827, gateway http://127.0.0.1:51227, PID 272
+anvil/v1.3.1 chain 31337 on http://127.0.0.1:58011, PID 283
+Anvil stopped (PID 283)
+Kubo stopped (PID 272)
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.291s
+
+OK

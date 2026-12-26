@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> chaincompress-web@1.0.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 171 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.61 kB │ gzip:  0.33 kB
+dist/assets/index-6X_Jjj3S.css             12.27 kB │ gzip:  3.40 kB
+dist/assets/rolldown-runtime-DRW34idl.js    0.29 kB │ gzip:  0.23 kB
+dist/assets/ethereum-BrZB52dH.js          258.64 kB │ gzip: 95.33 kB
+dist/assets/index-C2gsy41l.js             287.65 kB │ gzip: 85.42 kB
+
+✓ built in 186ms

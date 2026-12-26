@@ -1,0 +1,19 @@
+{
+  "hgb": {
+    "model_id": "18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7",
+    "hash": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+    "active": true
+  },
+  "ridge": {
+    "model_id": "41559d9028b2e91bda2d09abb87f3e0856a27c8183a0ba2060efb73299433c30",
+    "hash": "497fe47ae62d8979fd8e6afeec182c216904c71f0d3cb93ea52a4b3d54b69d67",
+    "active": true,
+    "seconds": 0.019339259999924252,
+    "gas": 70742,
+    "tx_hash": "c344fa4bbf51b045c17ea6035cf32ff9d476dfd28ece6a9bc58c86ee5beaed8a",
+    "status": 1,
+    "block": 131
+  },
+  "chain_id": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+}

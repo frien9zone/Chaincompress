@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> chaincompress-web@1.0.0 test
+> node --test
+
+✔ SSIM input scales exactly and contract values render as ratios (23.744107ms)
+✔ total storage payable and time arithmetic stay exact above JS safe integers (0.385676ms)
+✔ deal action visibility follows real ownership, timing and pause rules (0.808597ms)
+✔ request ID agrees with the actual oracle record (2.640424ms)
+✔ EIP-712 uses the API domain and the exact upload bytes (102.9307ms)
+✔ wallet guard blocks wrong chain and changed active account (1.200086ms)
+✔ wallet setup rejects public RPC and mismatched registry (1.335054ms)
+✔ wallet refusal becomes a Ukrainian message and a failed preflight never sends (0.509721ms)
+✔ oracle_busy retries the same signature and parameters after confirming no entry (2.279074ms)
+✔ lost response checks the original ID and does not resubmit a registered file (0.480337ms)
+✔ event polling paginates without chasing new blocks and notifications are user scoped (0.326137ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.891549

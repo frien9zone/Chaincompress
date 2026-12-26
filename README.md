@@ -113,3 +113,27 @@ python -m oracle.rehearse_sepolia --evidence-dir "$run_dir/evidence"
 | `StorageDeal` | [`0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA`](https://sepolia.etherscan.io/address/0x50A35E48999FB8cC0c9B1035d0c7Bed410A908EA#code) |
 
 [Квитанції, результати та межі демонстрації](docs/lr2/sepolia-deployment.md) · [Налаштування гаманців](docs/lr2/sepolia-setup.ru.md) · [Індекс архівних матеріалів](docs/lr2/evidence/archived-materials.md)
+
+## ЛР № 4 — експерименти та аналіз результатів
+
+[План](docs/lr4/PLAN.md) · [Результати та обмеження](docs/lr4/RESULTS.md) · [Сирі вимірювання](docs/lr4/results/) · [17 графіків і докази інтерфейсу](docs/lr4/figures/)
+
+У гілці `lab4` збережено реалізацію ЛР № 1–3; додано відтворювані експерименти. HGB пройшла поріг SSIM ≥ 0,95 на 300/300 тестових фрагментах. На 261 спільному прийнятому прикладі економія сумарних байтів проти JPEG85 — 41,48 % (95 % ДІ 38,20–44,63 %). N08 виконано локально; у Sepolia перевищено. За 1550 одночасних HTTP-запитів у 20 хвилях успішно зареєстровано 22, інші 1528 отримали відповідь про зайнятість. Це обмеження наявного глобального блокування, а не продуктивність консенсусу Ethereum.
+
+### Відтворення в Windows Git Bash
+
+Після налаштування Foundry/Kubo і встановлення залежностей як вище, додайте власний DIV2K CSV (24 000 рядків) та офіційний validation HR ZIP до `data/`; див. імена в коді нижче. CSV та ZIP не публікуються. Запустіть з кореня:
+```bash
+git checkout lab4
+python -m pip install -r backend/requirements.txt
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+forge build
+python experiments/lr4/ml_experiments.py
+python experiments/lr4/image_experiments.py
+python experiments/lr4/network_experiments.py
+python experiments/lr4/figures.py
+```
+Для Linux/WSL використовуйте `source .venv/bin/activate`; інші команди однакові. Скрипти мережевих експериментів запускають окремі тимчасові локальні вузли Anvil/Kubo. Не спрямовуйте їх на Mainnet. Для UI — штатний API і Vite; скрипт `ui_capture.py` є додатковим тестом через тестовий EIP-1193 bridge і потребує Chromium/Playwright.
+
+Sepolia: `experiments/lr4/sepolia.py` тільки за явним дозволом; див. параметри скрипта. Зберігайте лише тестовий ключ та RPC у локальному середовищі, не в Git. Публікуються квитанції та адреси, не приватні ключі. Повторний запуск потребує test ETH; існуючі квитанції достатні для перевірки звіту.
