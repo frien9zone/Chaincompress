@@ -1,0 +1,149 @@
+{
+  "transport": "HTTP/1.1 on loopback with Uvicorn",
+  "openapi": "3.1.0",
+  "input": "oracle/fixtures/original.png (synthetic, 192\u00d7192)",
+  "health": {
+    "server": true,
+    "blockchain": true,
+    "ipfs": true,
+    "oracle": true,
+    "chainId": 31337,
+    "oracleAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "kuboVersion": "0.36.0",
+    "ready": true
+  },
+  "registrationHttpStatus": 201,
+  "result": {
+    "requestId": "0xc9d0f597438085cd67f417deeb457d5ca6759e123edf5326253f94aaa8252a82",
+    "owner": "0x80d1d6eD0c0224ceFb5458116A9baA2039ce20F6",
+    "status": "registered",
+    "originalSizeBytes": 2922,
+    "minSsim": 0.95,
+    "codec": "WebP",
+    "quality": 55,
+    "encodings": 1,
+    "predictedSsim": 0.9546661458382463,
+    "measuredSsim": 0.9875978239803408,
+    "predictedSizeBytes": 752.2704931902496,
+    "sizeBytes": 1966,
+    "savedBytesVsOriginal": 956,
+    "modelVersion": "lr3-hgb-v1",
+    "modelId": "0x18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7",
+    "artifactSha256": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+    "validationErrorQ95": {
+      "ssim": 0.0444659716061154,
+      "size_bytes": 1991.8454985983215,
+      "ssim_overestimate": 0.03772487174173162
+    },
+    "decision": {
+      "scope": "request",
+      "effectivePredictionThreshold": 0.95,
+      "predictedQualifiers": 12,
+      "configurationsPredicted": 12,
+      "selectedRank": 1,
+      "selectedPassedPredictedThreshold": true,
+      "jpeg85PredictedSsim": 0.972972394353562,
+      "jpeg85PredictedBytes": 3109.7681171239765,
+      "rule": "Try predicted qualifiers by size, then the rest by predicted SSIM. Verify measured SSIM."
+    },
+    "jpeg85Comparison": {
+      "sizeBytes": 4958,
+      "measuredSsim": 0.9852129556065741,
+      "meetsThreshold": true,
+      "encodings": 1,
+      "referenceRateWeiPerByte": "1000000000",
+      "hgbStorageFeeWei": "1966000000000",
+      "jpeg85StorageFeeWei": "4958000000000",
+      "savedBytesWithHgb": 2992,
+      "savedStorageFeeWeiWithHgb": "2992000000000"
+    },
+    "cid": "bafkreievxltlbbnll2iva35cjv3x54lo3k4rnin7bzjzpzfpuazhmbcdsi",
+    "originalSha256": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+    "compressedSha256": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392",
+    "modelInputHash": "0x2cfd65a4a5b76df05e9ad83653dc3e06af89073f65a2ec36e51a677332ef04ec",
+    "fileId": "0xc9d0f597438085cd67f417deeb457d5ca6759e123edf5326253f94aaa8252a82",
+    "transactionHash": "0xa8479771c81fce95bcaa3d1a1d9e138c78d37154aa5c642b4ba7dac3c92279ad",
+    "transactionStatus": 1
+  },
+  "record": {
+    "requestId": "0xc9d0f597438085cd67f417deeb457d5ca6759e123edf5326253f94aaa8252a82",
+    "owner": "0x80d1d6eD0c0224ceFb5458116A9baA2039ce20F6",
+    "originalHash": "0xc3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+    "compressedHash": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392",
+    "cid": "bafkreievxltlbbnll2iva35cjv3x54lo3k4rnin7bzjzpzfpuazhmbcdsi",
+    "sizeBytes": 1966,
+    "codec": 1,
+    "quality": 55,
+    "modelId": "0x18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7",
+    "minSsim": 9500,
+    "actualSsim": 9875,
+    "predictedSsim": 9546,
+    "predictedSizeBytes": 752,
+    "modelInputHash": "0x2cfd65a4a5b76df05e9ad83653dc3e06af89073f65a2ec36e51a677332ef04ec"
+  },
+  "concurrentHttpStatuses": [
+    201,
+    503
+  ],
+  "registrationBlocksForConcurrentSubmissions": 1,
+  "repeatHttpStatus": 200,
+  "newBlocksForRepeatAndRejection": 0,
+  "rejectedHttpStatus": 422,
+  "rejected": {
+    "requestId": "0xa3c6960eaafac4af1c6f655bdf025a696316673c5444682f32d79e3d3680f591",
+    "owner": "0x80d1d6eD0c0224ceFb5458116A9baA2039ce20F6",
+    "status": "rejected",
+    "originalSizeBytes": 2922,
+    "minSsim": 1.0,
+    "error": {
+      "code": "threshold_unreachable",
+      "message": "SSIM 1.0000 was not reached after 12 encodings"
+    },
+    "encodings": 12
+  },
+  "downloadMediaType": "image/webp",
+  "genuine": {
+    "expectedSha256": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392",
+    "actualSha256": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392",
+    "expectedSizeBytes": 1966,
+    "actualSizeBytes": 1966,
+    "accepted": true
+  },
+  "changed": {
+    "expectedSha256": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392",
+    "actualSha256": "0xec235c2b3a2a483ac6a7e70d7a6bc797020040139fce70ed428dc7a291e14b16",
+    "expectedSizeBytes": 1966,
+    "actualSizeBytes": 1967,
+    "accepted": false
+  },
+  "events": [
+    {
+      "event": "FileRegistered",
+      "contract": "FileRegistry",
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "args": {
+        "fileId": "0xc9d0f597438085cd67f417deeb457d5ca6759e123edf5326253f94aaa8252a82",
+        "owner": "0x80d1d6eD0c0224ceFb5458116A9baA2039ce20F6",
+        "modelId": "0x18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7"
+      },
+      "blockNumber": 6,
+      "logIndex": 0,
+      "transactionHash": "0xa8479771c81fce95bcaa3d1a1d9e138c78d37154aa5c642b4ba7dac3c92279ad"
+    },
+    {
+      "event": "QualityAudited",
+      "contract": "ModelAudit",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "args": {
+        "fileId": "0xc9d0f597438085cd67f417deeb457d5ca6759e123edf5326253f94aaa8252a82",
+        "modelId": "0x18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7",
+        "auditor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "score": 9875,
+        "evidenceHash": "0x95bae6b085ab5e91506fa24d777ef16edab916a1bf0e5397e4afa03276044392"
+      },
+      "blockNumber": 7,
+      "logIndex": 0,
+      "transactionHash": "0x4c06c0763dda90e58632ca04b99eae85c9b449cc91139a460ea5a53523dac548"
+    }
+  ]
+}

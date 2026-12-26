@@ -12,6 +12,10 @@ class KuboError(DemoError):
     """An IPFS RPC operation failed."""
 
 
+class KuboUnavailable(KuboError):
+    """Kubo could not complete an operation due to a temporary connection or server error."""
+
+
 class Kubo:
     def __init__(self, endpoint, timeout=5):
         self.port = loopback_port(endpoint)
@@ -32,10 +36,11 @@ class Kubo:
                 raise KuboError(f"Kubo {command} response exceeds {limit} bytes")
             if response.status != 200:
                 explanation = payload.decode("utf-8", errors="replace")[:300].strip()
-                raise KuboError(f"Kubo {command} HTTP {response.status}: {explanation}")
+                error = KuboUnavailable if response.status in (429, 502, 503, 504) else KuboError
+                raise error(f"Kubo {command} HTTP {response.status}: {explanation}")
             return payload
         except (OSError, http.client.HTTPException) as exc:
-            raise KuboError(f"Kubo unavailable or timed out on 127.0.0.1:{self.port} ({command}): {exc}") from exc
+            raise KuboUnavailable(f"Kubo unavailable or timed out on 127.0.0.1:{self.port} ({command}): {exc}") from exc
         finally:
             conn.close()
 

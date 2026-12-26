@@ -1,6 +1,12 @@
 *.sol text eol=lf
 script/*.sh text eol=lf
 
+# Keep the frozen LR3 experiment hashes stable across checkouts.
+docs/lr3/results/data-manifest.json text eol=lf
+docs/lr3/results/selection.json text eol=lf
+ml/artifacts/SHA256SUMS text eol=lf
+ml/artifacts/*.joblib binary
+
 # Preserve unified diff context and blank lines at the end of verbatim tool logs.
 docs/lr2/evidence/gas/optimization-diffs/*.patch whitespace=-blank-at-eol,-blank-at-eof
 docs/lr2/evidence/ci/solidity/forge-build.txt whitespace=-blank-at-eof

@@ -28,6 +28,10 @@ PRIORITY_FEE = 100_000_000
 RPC_ERRORS = (Web3Exception, RequestException, ValueError)
 
 
+class UnconfirmedTransaction(DemoError):
+    """The journal retains the intent and hash while confirmation is pending."""
+
+
 def public_endpoint(endpoint):
     try:
         url = urlsplit(endpoint or "")
@@ -68,6 +72,7 @@ class DemoChain:
         self.broadcast = broadcast
         self.keystores = keystores
         self.keys = {}
+        self.anvil_signer = None
         self.config = None
         if network == "anvil":
             self.local = LocalChain(endpoint)
@@ -100,8 +105,8 @@ class DemoChain:
     def call(self, function):
         try:
             return function.call()
-        except RPC_ERRORS:
-            raise DemoError(f"Unable to read {function.fn_name}. Check the contract state and RPC.") from None
+        except RPC_ERRORS as exc:
+            raise DemoError(f"Unable to read {function.fn_name}. Check the contract state and RPC.") from exc
 
     def configure(self, path, source, accounts, fee_cap, spend_cap, *, read_only=False):
         require(not read_only or not self.broadcast, "Read-only journal inspection cannot broadcast")
@@ -248,13 +253,16 @@ class DemoChain:
         require(self.web3.eth.get_transaction_count(sender, "pending") == entry["nonce"],
                 f"{label}: a different pending transaction or nonce blocks safe submission")
         transaction = self._transaction(entry)
+        signer = self.anvil_signer
         if self.network == "anvil":
-            require(sender in self.web3.eth.accounts, "Anvil sender must be a local unlocked account")
+            require(sender in self.web3.eth.accounts, "Anvil sender must be a local test account")
+        if self.network == "anvil" and (signer is None or signer.address != sender):
             self.check_network()
             received_hash = self.web3.eth.send_transaction(transaction)
         else:
             transaction.pop("from")
-            signed = Account.sign_transaction(transaction, self._key(sender))
+            signed = (signer.sign_transaction(transaction) if self.network == "anvil"
+                      else Account.sign_transaction(transaction, self._key(sender)))
             tx_hash = Web3.to_hex(signed.hash)
             require(entry.get("txHash", tx_hash) == tx_hash, "A new signature would change the saved transaction")
             entry["txHash"] = tx_hash
@@ -284,8 +292,8 @@ class DemoChain:
             else:
                 self._check_transaction(entry, transaction)
             receipt = self._confirm(entry["txHash"])
-        except RPC_ERRORS:
-            raise DemoError(f"{label}: RPC did not confirm the transaction. Reuse this journal to resume.") from None
+        except RPC_ERRORS as exc:
+            raise DemoError(f"{label}: RPC did not confirm the transaction. Reuse this journal to resume.") from exc
         entry["receipt"] = receipt
         self.save()
         require(receipt["status"] == 1, f"{label}: transaction reverted: {entry['txHash']}")
@@ -305,7 +313,7 @@ class DemoChain:
                         f"Non-canonical receipt for {tx_hash}. Recheck this journal before continuing.")
                 return receipt
             time.sleep(2)
-        raise DemoError(f"Waiting for {self.confirmations} confirmations of {tx_hash}. Resume with the same state.")
+        raise UnconfirmedTransaction(f"Waiting for {self.confirmations} confirmations of {tx_hash}. Resume with the same state.")
 
 
 def gas_limit(estimate):

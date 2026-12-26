@@ -1,0 +1,1564 @@
+{
+  "network": "anvil",
+  "chainId": 31337,
+  "hardfork": "prague",
+  "kuboVersion": "0.36.0",
+  "selectionRule": "First recorded Test crop per source in coordinate order (patch_y, patch_x); sources sorted numerically.",
+  "measurementsSha256": "d7673c6c3e614c8ce614883d7e4ff9c6a94c9347f09d01155aefe89586501e3e",
+  "archiveSha256": "20dd31fd84d777bc1cf5d6b7654a3f569c0aec74458ae094122ad1d0489900fc",
+  "baseline": {
+    "hash": "0xc7c28e5fa582346b47d484ced030a2190e55533862da1850246e15d72f8a02cb",
+    "stateRoot": "0xd7015f9a3f2366d33bad22f146004870a259bdf8e659f1c41b7a3b45682d0905",
+    "number": 5,
+    "timestamp": 1800000005,
+    "baseFeePerGas": 605990114
+  },
+  "accounts": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "oracle": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "auditor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "provider": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "deployment": {
+    "ModelAudit": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "constructorArgs": [
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      ],
+      "constructorArgsEncoded": "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "runtimeSha256": "6ebe7550365a3cddbecd9d3c18c1e5000e0c9fa29d83b4330441b8a585875378"
+    },
+    "FileRegistry": {
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "constructorArgs": [
+        "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      ],
+      "constructorArgsEncoded": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb9226600000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "runtimeSha256": "1cc91c8400382a5ff73ae7418e6062f3a2e3ab4281a9b59ecaef9a02e88ec251"
+    },
+    "StorageDeal": {
+      "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "constructorArgs": [
+        "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      ],
+      "constructorArgsEncoded": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "runtimeSha256": "63e4bfd9e87449446c9c8587a71820ffe15ef2395f2e7afa482924fb0dae1b43"
+    }
+  },
+  "source": {
+    "commit": "d8263ab438369da5d780fb00dc0fb8372e5532c7",
+    "sha256": {
+      "foundry.toml": "e7f2259629d4cde1c8630c03a7baf2319fcc5eb5f1a31e3f294c68d79f71f059",
+      "remappings.txt": "d8d78efc303b3d32915aff6e35ed9c36fbd6bdd5787c54613d87a68996004acb",
+      "contracts/ModelAudit.sol": "0a604bafb8f6bd5d2f403ba8b03021d2b29b6adaf514b27f129861cc812d4a5f",
+      "contracts/FileRegistry.sol": "db561c945a871de6c2832d7b3f9de741b1e0fc2ee30c5b5d01998f0140e7b5fa",
+      "contracts/StorageDeal.sol": "72d560c19f15e35851d19f519db1cc72af2ff9db394335a5a1b4264bfdc77e72",
+      "oracle/fixtures/original.png": "c3dc2351a023db126010e9ed472ecf20f69d926ad4a88eb86a2d92c94e47602d",
+      "oracle/fixtures/compressed.jpg": "6d5b88d9949d15fbe3f3da49b7539333df890688dd521df53bf6777d55309ed8",
+      "oracle/fixtures/compression.json": "f17eeeacd6cd3e32a796a92e4ef56a439f3a66800a5c0c032f5ff1f60c6de34e",
+      "oracle/fixtures/stub-model.json": "560c9c8b2cd09c744b1889b9f391d459ad8851c7b1f2482e77b348c9021fb92f",
+      "oracle/fixtures/tampered.jpg": "5864b680f1a5b57749120c824a29ca9dbe001cfeb48efaac9be02dbc505c4ddd"
+    },
+    "hgbArtifactSha256": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29"
+  },
+  "modelId": "0x18f40184cf717f412031137caf0bece0db21c15000190eef72ccfa64859883e7",
+  "modelVersion": "lr3-hgb-v1",
+  "artifactSha256": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+  "rateWeiPerByte": 1000000000,
+  "termSeconds": 120,
+  "minSsim": 9500,
+  "acceptWindowSeconds": 900,
+  "n08GasLimit": 450000,
+  "branchRestoresVerified": 28,
+  "rows": [
+    {
+      "sourceId": 809,
+      "patchId": "0809_0_0",
+      "x": 0,
+      "y": 0,
+      "pixelSha256": "9e0d843254c8e92a229600a36f0bd067685d79a6bd39b0facacc9d37bb581afb",
+      "inSample": true,
+      "originalSha256": "0x2e16e2fe6df7065649789b2d56654b884ff94e11b3d8e7b93712f3a9cbd4746f",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 2846,
+          "ssim": 0.9670539481510283,
+          "codec": 1,
+          "quality": 85,
+          "storageWei": 2846000000000,
+          "registerFileGas": 256207,
+          "createDealGas": 188043,
+          "totalGas": 444250,
+          "cid": "bafkreianbw2y5au4nqcytecgrmu5w23ndslqfwicvpogxuq5rwttsgywmi",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x2b957732a6d39e2077e7eeb8047e8a162b0ca420bcfeaf145eb1e10fcbecea63",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256207,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229791
+            },
+            "createDeal": {
+              "hash": "0xe806193b93bb82a50c93f9eec01b1763beaabb18cae820dfde6032f870543117",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 5067,
+          "ssim": 0.9797394970724158,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 5067000000000,
+          "registerFileGas": 256527,
+          "createDealGas": 188043,
+          "totalGas": 444570,
+          "cid": "bafkreicar2wq6m4rmw5ikfuhp7xtrxp3jkcxulkzv6rsdir5rrh6byz3ly",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x3697749c5100f4f520251c6e3cd740612bce247669b98050103ec03d509fd6a9",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256527,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 230123
+            },
+            "createDeal": {
+              "hash": "0x82bffa1eeb54b894e5e3a14280caec1ca3e6fc40954296d9a97106ffaba291f8",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -2221,
+        "ssim": -0.012685548921387513,
+        "storageWei": -2221000000000,
+        "registerFileGas": -320,
+        "createDealGas": 0,
+        "totalGas": -320
+      }
+    },
+    {
+      "sourceId": 813,
+      "patchId": "0813_768_0",
+      "x": 768,
+      "y": 0,
+      "pixelSha256": "31fdd7d9428e990bf095c0176ddf84c219c1a14866c1480cda151ec5a1dbd7bf",
+      "inSample": true,
+      "originalSha256": "0x8e804e189c5778305f48ab1c1b71f2900e29e057dac080d58c99192866cb265b",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 1970,
+          "ssim": 0.9534011766956381,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 1970000000000,
+          "registerFileGas": 256525,
+          "createDealGas": 188031,
+          "totalGas": 444556,
+          "cid": "bafkreicexly5kl2g4tnyjl3wordrqotunsvralhp2rsg2d4igw6txv5hz4",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x818b0eff969224244b54685f5ca81ada7a6a7e735b7889ecf5fad5ef2ea8d18a",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256525,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 230121
+            },
+            "createDeal": {
+              "hash": "0xed2ec5824d9c358d7f81e3b3cb4387cd5fa15e52193d22fc85324de591ce2017",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188031,
+              "calldataZeroBytes": 101,
+              "calldataNonzeroBytes": 63,
+              "calldataFloorGas": 24530,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 6108,
+          "ssim": 0.9805773812822943,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 6108000000000,
+          "registerFileGas": 256353,
+          "createDealGas": 188043,
+          "totalGas": 444396,
+          "cid": "bafkreifaahskueo34cemtchw6d72abdmky5r3tfzhflg6i5vwmhoimuurm",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x319c3fd72f602292babb30f48823845d7ebccbb3fc523b83c51067f56ec12d5a",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256353,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229949
+            },
+            "createDeal": {
+              "hash": "0x3905474f6d5f1e3d5b5daf601caf1a60051f7b4dda9167a1a2d550275ab55f35",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -4138,
+        "ssim": -0.02717620458665626,
+        "storageWei": -4138000000000,
+        "registerFileGas": 172,
+        "createDealGas": -12,
+        "totalGas": 160
+      }
+    },
+    {
+      "sourceId": 814,
+      "patchId": "0814_1344_0",
+      "x": 1344,
+      "y": 0,
+      "pixelSha256": "ed5d980cc691f411d0bf6c47765961a0284666ff1560aaf86501e547f4ee5fc3",
+      "inSample": true,
+      "originalSha256": "0xad7132a1e4582b99b3ffc92d6ce76573e7ef5331176423eb3fdf6fbc82cea5de",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 182,
+          "ssim": 0.995315121370438,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 182000000000,
+          "registerFileGas": 256557,
+          "createDealGas": 188043,
+          "totalGas": 444600,
+          "cid": "bafkreifslzw6mct2t7zm7aa5ehd3wn52b4x5zhfz7pveco5akbkuerldeu",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xed2449d640e6f290ba37a2e6f372d81ac29d4ac942c5c3bcf9e2f67cce4cd28e",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256557,
+              "calldataZeroBytes": 324,
+              "calldataNonzeroBytes": 256,
+              "calldataFloorGas": 34480,
+              "executionGasNet": 230165
+            },
+            "createDeal": {
+              "hash": "0x892a8e960d763bb2a53b7ddcde7fe37113f3f30138e58e5cbf1fd07c5fd77c00",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 604,
+          "ssim": 0.9958421320630789,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 604000000000,
+          "registerFileGas": 256119,
+          "createDealGas": 188043,
+          "totalGas": 444162,
+          "cid": "bafkreih7k2hjljyhah3quuutmcar4tn2oj5zyjshkdnxqewoos6zieqtza",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x1768d1fa336561b873da05f9f804f6e4b6b75b54c9572e2873fa1dd8cb59458e",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256119,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229715
+            },
+            "createDeal": {
+              "hash": "0xbb2cc85fec7e31bc95529f122df516ca9780028185da1fe800f1bc61610d810c",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -422,
+        "ssim": -0.000527010692640939,
+        "storageWei": -422000000000,
+        "registerFileGas": 438,
+        "createDealGas": 0,
+        "totalGas": 438
+      }
+    },
+    {
+      "sourceId": 815,
+      "patchId": "0815_768_0",
+      "x": 768,
+      "y": 0,
+      "pixelSha256": "0317eabc239f8c26147bcd931fadd7599afc19319160ec492f308484e3a04753",
+      "inSample": true,
+      "originalSha256": "0xbff2ea3021e6093019384340f661eb48f889e1bd5d0f5b47196d1884dcc8e974",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 2,
+          "sizeBytes": 2435,
+          "ssim": 0.9550657876829779,
+          "codec": 2,
+          "quality": 55,
+          "storageWei": 2435000000000,
+          "registerFileGas": 256331,
+          "createDealGas": 188043,
+          "totalGas": 444374,
+          "cid": "bafkreigx3r3jc45ntjwkzsgd46zbhdfnwykvevcw2v54tx4aszxtn5iqda",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xb66f583fe1565d96096d826d415e4192f3e25c51df6a3d9eabcc562e3149fc85",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256331,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229915
+            },
+            "createDeal": {
+              "hash": "0xec1b9e321578d80de550111cfbe4c97279304d1e690ed1f24b0be9cf9c26f6a7",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 5582,
+          "ssim": 0.9700594660354093,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 5582000000000,
+          "registerFileGas": 256309,
+          "createDealGas": 188043,
+          "totalGas": 444352,
+          "cid": "bafkreifnptquo5plns5c2yynoewtit3xil2toyx2i4rxhuuaqfxloikrtu",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x4611d658898e749f38dc828063c5594e2bc0f7e4e6f07e5298decf182d9d5a47",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256309,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229905
+            },
+            "createDeal": {
+              "hash": "0xdd0369d27b47c830c6a258f2a9d957a4d4e84e52e2cef0eef964ade802b042d7",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -3147,
+        "ssim": -0.014993678352431372,
+        "storageWei": -3147000000000,
+        "registerFileGas": 22,
+        "createDealGas": 0,
+        "totalGas": 22
+      }
+    },
+    {
+      "sourceId": 820,
+      "patchId": "0820_0_0",
+      "x": 0,
+      "y": 0,
+      "pixelSha256": "71b93da984f26848157b341b52b0f48cf30d5e73bb01efddd30b0bdf91b47e2e",
+      "inSample": true,
+      "originalSha256": "0xef88b744c5060d3e6908b3898df9c4ba7a7ec24df61924a6d6911a01f15fee72",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 2786,
+          "ssim": 0.9798967984817287,
+          "codec": 2,
+          "quality": 55,
+          "storageWei": 2786000000000,
+          "registerFileGas": 256243,
+          "createDealGas": 188043,
+          "totalGas": 444286,
+          "cid": "bafkreibvjxifwtvgy36wanhgqasiioukmhpz6wojmgb5y2ssk2ajyzzv5q",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xefbe7ef880cd13be2f0a02fb20cfa64b265c836460f3f832b9718329cebcd99a",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256243,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229827
+            },
+            "createDeal": {
+              "hash": "0xc3156be17e8ed8b820166f0c1f1d56bf4790fc7f00fcc534079612e2c4915532",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 7582,
+          "ssim": 0.9887658999080451,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 7582000000000,
+          "registerFileGas": 256827,
+          "createDealGas": 188043,
+          "totalGas": 444870,
+          "cid": "bafkreid63kamctk37ug6w7rela3lwmq5aw3mn6ed43npjpe53fomzsd3iy",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xbce518478f1b20334fa3a9f500e627dbde69236606ab98b83ffa365b3f16056e",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256827,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 230423
+            },
+            "createDeal": {
+              "hash": "0x0e7efae94c313595795edbfe1c7cbe2c0cd886b4e34c032c3b70ed03b8afe0b0",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -4796,
+        "ssim": -0.008869101426316361,
+        "storageWei": -4796000000000,
+        "registerFileGas": -584,
+        "createDealGas": 0,
+        "totalGas": -584
+      }
+    },
+    {
+      "sourceId": 823,
+      "patchId": "0823_192_0",
+      "x": 192,
+      "y": 0,
+      "pixelSha256": "8736c01bae4d12decbfdd600de9cdafc2dd22a94e093d199c4746c887990ae60",
+      "inSample": true,
+      "originalSha256": "0x314f4d479b1b00cceaf93c4824ce85c47fe978af27cd55df32e60661a6caa641",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 190,
+          "ssim": 0.9944070209485829,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 190000000000,
+          "registerFileGas": 256131,
+          "createDealGas": 188043,
+          "totalGas": 444174,
+          "cid": "bafkreieicm2kukuqhli2hngsemloc7wqqhdejgi4n4ow6pbmmnfa2akbii",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x550bd3ab7e5be15544d2b633e4d2284dccd827809d1dc7bcfbf142211a7dd51b",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256131,
+              "calldataZeroBytes": 325,
+              "calldataNonzeroBytes": 255,
+              "calldataFloorGas": 34450,
+              "executionGasNet": 229751
+            },
+            "createDeal": {
+              "hash": "0x0810aae66bcc2b0c567066fa67ada9e6edf8a176cf3fb244530a4a4ba016c8d0",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 647,
+          "ssim": 0.9945885451307264,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 647000000000,
+          "registerFileGas": 256527,
+          "createDealGas": 188043,
+          "totalGas": 444570,
+          "cid": "bafkreifnxb6lmt6pc656hrd4qeyd5uywxwawahzh67yot5pp5pzkw552ta",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x1b9e753e67d7bdcb52ba6cf0b940f39f8ee24de015ecc417c5345fc2ff2881cc",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256527,
+              "calldataZeroBytes": 324,
+              "calldataNonzeroBytes": 256,
+              "calldataFloorGas": 34480,
+              "executionGasNet": 230135
+            },
+            "createDeal": {
+              "hash": "0x37212c1fc76f22672ac8d1c08e7e33d4e8aff173ec1149f145a50e7e288afa37",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -457,
+        "ssim": -0.00018152418214345545,
+        "storageWei": -457000000000,
+        "registerFileGas": -396,
+        "createDealGas": 0,
+        "totalGas": -396
+      }
+    },
+    {
+      "sourceId": 836,
+      "patchId": "0836_1152_0",
+      "x": 1152,
+      "y": 0,
+      "pixelSha256": "134cfc1a52a45765dc40241339ebfeab02ae269e044170bb3217fd50953023ed",
+      "inSample": true,
+      "originalSha256": "0xceb7c5a626a675043108490e7733c04e30f11933c039860fb52828837ec4e81a",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 170,
+          "ssim": 0.9967036396500203,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 170000000000,
+          "registerFileGas": 256371,
+          "createDealGas": 188043,
+          "totalGas": 444414,
+          "cid": "bafkreiedyasglb3ticiih4s32iac754ckwxsl5zl6v4sysbgnbceb2jqoi",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x35395914defc7a94669d5795115db4197f443ed6057a2f10ee60b7f6fbd00a42",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256371,
+              "calldataZeroBytes": 325,
+              "calldataNonzeroBytes": 255,
+              "calldataFloorGas": 34450,
+              "executionGasNet": 229991
+            },
+            "createDeal": {
+              "hash": "0x0df320bd050e99e5241e300bfc5ec869e43ac99d9932041004784767f0ffbc56",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 608,
+          "ssim": 0.9969050045569059,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 608000000000,
+          "registerFileGas": 256613,
+          "createDealGas": 188031,
+          "totalGas": 444644,
+          "cid": "bafkreiaeinyl4pe5immzto544j73owsiwdu6mlybypxodazx2ksuu3ssz4",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xa08c4c1511cd8d627af7e16fb35796e7cd3b2ad04dd1c45e7f40abcbd322303e",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256613,
+              "calldataZeroBytes": 324,
+              "calldataNonzeroBytes": 256,
+              "calldataFloorGas": 34480,
+              "executionGasNet": 230221
+            },
+            "createDeal": {
+              "hash": "0xb1cb6536fe5065c85b87e3cf9d895a6af453f1e552909e1508abae2a25fac321",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188031,
+              "calldataZeroBytes": 101,
+              "calldataNonzeroBytes": 63,
+              "calldataFloorGas": 24530,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -438,
+        "ssim": -0.00020136490688560382,
+        "storageWei": -438000000000,
+        "registerFileGas": -242,
+        "createDealGas": 12,
+        "totalGas": -230
+      }
+    },
+    {
+      "sourceId": 837,
+      "patchId": "0837_576_0",
+      "x": 576,
+      "y": 0,
+      "pixelSha256": "dfb910172a396aa3f94627537dc8456c1d554379616fa3e72181712ad30a57c0",
+      "inSample": true,
+      "originalSha256": "0xb2e1944558270a7e3cd43a9722d03a9d7091eebce7de91fe0ac8fcca20dcf850",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 4510,
+          "ssim": 0.9674088844205788,
+          "codec": 0,
+          "quality": 70,
+          "storageWei": 4510000000000,
+          "registerFileGas": 255957,
+          "createDealGas": 188043,
+          "totalGas": 444000,
+          "cid": "bafkreidl4kalhthppvlsxlqexrfohqzb5e2lnex2ssebjencdcbwuucmse",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x6da2eceb42154be50d7a36210c6da29b9c74035c6ca3a795e6ba7e19fd459054",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 255957,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229553
+            },
+            "createDeal": {
+              "hash": "0x50ac07e4196d2798591f225efb1307bf76ae1b50101242d7081b57d7bc2b56d8",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 6460,
+          "ssim": 0.981472167045816,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 6460000000000,
+          "registerFileGas": 256255,
+          "createDealGas": 188043,
+          "totalGas": 444298,
+          "cid": "bafkreicyjvqu3a4vsr7rtl2tjnb6otcfmykskqsio2z3aulebcilmg5gyi",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x517e746049518269ecc2e7c23a159687e83384472109d1ca7ee10fe3229bbf75",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256255,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229851
+            },
+            "createDeal": {
+              "hash": "0x5d8b9064d5758b9a4665b3a927e75e6e0991840ca42c5a0b8939ec527b0437c2",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -1950,
+        "ssim": -0.01406328262523715,
+        "storageWei": -1950000000000,
+        "registerFileGas": -298,
+        "createDealGas": 0,
+        "totalGas": -298
+      }
+    },
+    {
+      "sourceId": 842,
+      "patchId": "0842_192_0",
+      "x": 192,
+      "y": 0,
+      "pixelSha256": "50147671cd2af88537a3fe572df48ba0860fea2cd4c22e5d887e4291fb0cd945",
+      "inSample": true,
+      "originalSha256": "0x33b9140f97c267d566e8ecc7f45bca417374c3f9b37d88009a5567fa46028890",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 700,
+          "ssim": 0.985018830949388,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 700000000000,
+          "registerFileGas": 256381,
+          "createDealGas": 188043,
+          "totalGas": 444424,
+          "cid": "bafkreidjmi3s664rpfllbjaasicoxbllqsnnlkomiibwoabbs3zwr4d5o4",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xf856b93363446ca3975210836227ebdf000086383013f97a7fd6520b18ba2f43",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256381,
+              "calldataZeroBytes": 325,
+              "calldataNonzeroBytes": 255,
+              "calldataFloorGas": 34450,
+              "executionGasNet": 230001
+            },
+            "createDeal": {
+              "hash": "0xefbd45a62425d4b0d7e3fe3529ce63eab5c85291b20a44488473b44ad0d16fb6",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 2724,
+          "ssim": 0.9946287550766353,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 2724000000000,
+          "registerFileGas": 256517,
+          "createDealGas": 188031,
+          "totalGas": 444548,
+          "cid": "bafkreie6ytwimc3k7llggaaamgdyurxr54qswtfg4d3afdb6wbxeqerr34",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xa91b7c85073f2f08006089f3b860d70308108670830ce3a86f79ef3f436fa561",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256517,
+              "calldataZeroBytes": 327,
+              "calldataNonzeroBytes": 253,
+              "calldataFloorGas": 34390,
+              "executionGasNet": 230161
+            },
+            "createDeal": {
+              "hash": "0x70289270398b11712ee3712416b0700dd17c5bf46faa20b120628d9f9212a070",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188031,
+              "calldataZeroBytes": 101,
+              "calldataNonzeroBytes": 63,
+              "calldataFloorGas": 24530,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -2024,
+        "ssim": -0.00960992412724726,
+        "storageWei": -2024000000000,
+        "registerFileGas": -136,
+        "createDealGas": 12,
+        "totalGas": -124
+      }
+    },
+    {
+      "sourceId": 848,
+      "patchId": "0848_192_0",
+      "x": 192,
+      "y": 0,
+      "pixelSha256": "b221022e9727895f49099a4cb5c1982fd1c3f3744e787da76fd34de1eb766db9",
+      "inSample": true,
+      "originalSha256": "0x5b47afb07d15a7ffd249c922e3c1d81a1a9cb2e149b2b0a100fadc63fd7bdd87",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 4,
+          "sizeBytes": 10740,
+          "ssim": 0.9702241780420701,
+          "codec": 2,
+          "quality": 85
+        },
+        "jpeg85": {
+          "metThreshold": false,
+          "encodings": 1
+        }
+      },
+      "deltaHgbMinusJpeg85": null
+    },
+    {
+      "sourceId": 854,
+      "patchId": "0854_0_0",
+      "x": 0,
+      "y": 0,
+      "pixelSha256": "a01197dfeda36b982533d00bc49904f00101985ca478d05d07a445f52e3bba1c",
+      "inSample": true,
+      "originalSha256": "0x265fdc1d5e9c972b13a029c923b3a27516ef70d2a1268f5e55d3f3d1176b4182",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 518,
+          "ssim": 0.9826447087176412,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 518000000000,
+          "registerFileGas": 256189,
+          "createDealGas": 188043,
+          "totalGas": 444232,
+          "cid": "bafkreicpidw2wkpgpwpi6dcxrpcqu5mf5scbijwr434uhucyjpxekdh2de",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x8f416ef66d6693365ac8ae4f3946017a8180790bde0833e8c93df8f3cacb3c69",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256189,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229773
+            },
+            "createDeal": {
+              "hash": "0xc92229fc8ed53cc3c03a29b5e9c14c77ddfe64ad6575f8d1cdf955d8253ee78c",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 2099,
+          "ssim": 0.9882266065482855,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 2099000000000,
+          "registerFileGas": 256591,
+          "createDealGas": 188031,
+          "totalGas": 444622,
+          "cid": "bafkreih6qbbpoj4yeizuprgji2qniq66rkup242fo4c42d46pqftjox5fi",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x0a4513b6f5c3124e37c50b873c1a15ff1cd24dd0c2c3439323ced0b4ec0276b7",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256591,
+              "calldataZeroBytes": 325,
+              "calldataNonzeroBytes": 255,
+              "calldataFloorGas": 34450,
+              "executionGasNet": 230211
+            },
+            "createDeal": {
+              "hash": "0x61a48746090b26fcf6357d9c066b7928ff4c8dcc65e58e67571d0b62b49a638d",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188031,
+              "calldataZeroBytes": 101,
+              "calldataNonzeroBytes": 63,
+              "calldataFloorGas": 24530,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -1581,
+        "ssim": -0.005581897830644333,
+        "storageWei": -1581000000000,
+        "registerFileGas": -402,
+        "createDealGas": 12,
+        "totalGas": -390
+      }
+    },
+    {
+      "sourceId": 865,
+      "patchId": "0865_768_0",
+      "x": 768,
+      "y": 0,
+      "pixelSha256": "968e7818cbca3bacff3e5a40c6521c5acd62a02f4229862edd6461722b0fdb2b",
+      "inSample": true,
+      "originalSha256": "0xe8e1a09ed5fae5c3adcbb7d03626e3621579d48b524dedd407809eba05d9205d",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 1636,
+          "ssim": 0.9738818538207483,
+          "codec": 1,
+          "quality": 55,
+          "storageWei": 1636000000000,
+          "registerFileGas": 256391,
+          "createDealGas": 188043,
+          "totalGas": 444434,
+          "cid": "bafkreigtbs3kcdslybz3ttb4j374kl6qurkohd42hv6h4xtv6iozlhmnua",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xaaec24409ef526a542a927527f678057c6b348a1926fc9761bbdf996cd11a316",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256391,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229975
+            },
+            "createDeal": {
+              "hash": "0xffddb4fe30a1fe7c614615bd5ff6094e2b7fbc6abfa2d81855f2e6b9c6044fdf",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 4639,
+          "ssim": 0.9880676697239632,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 4639000000000,
+          "registerFileGas": 256593,
+          "createDealGas": 188043,
+          "totalGas": 444636,
+          "cid": "bafkreihtb2biqfbicvd7g2fn4u33tboa4xci35fuqbl73hkcyyn3ig7vtm",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x04c78c89abe1b84fcc12dee39e5e7b35a148c39b4d8bfc21fc369b40ecf5aefb",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256593,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 230189
+            },
+            "createDeal": {
+              "hash": "0x77c75eff7cb3806dea56a5c2401fbb83f1e63b74414565de7641d4d55b1a3fdc",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -3003,
+        "ssim": -0.014185815903214882,
+        "storageWei": -3003000000000,
+        "registerFileGas": -202,
+        "createDealGas": 0,
+        "totalGas": -202
+      }
+    },
+    {
+      "sourceId": 866,
+      "patchId": "0866_576_0",
+      "x": 576,
+      "y": 0,
+      "pixelSha256": "b3efd557935e2c6b7220450ebf527f300c7874b1c4407037edc601024f8485ad",
+      "inSample": true,
+      "originalSha256": "0x9692fe20b0ce001f7b8318af718660f5af1db2b8cace3827a9cbf8c5b3e0531d",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 1890,
+          "ssim": 0.9767193975978061,
+          "codec": 1,
+          "quality": 70,
+          "storageWei": 1890000000000,
+          "registerFileGas": 256491,
+          "createDealGas": 188043,
+          "totalGas": 444534,
+          "cid": "bafkreiflb7pamo3ssav757gvt6zm3lka7swme4qccchayijwz2yy5xmwwq",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x025768b87133958cd72398b54732a9bb84a0b0a41d280d6891c3c98e3e780084",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256491,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 230087
+            },
+            "createDeal": {
+              "hash": "0x74b3e203fb501e9e6ed1beb5cd7ccaf232930f4184d3201385300ecae28f2b9b",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 5013,
+          "ssim": 0.9924204574169326,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 5013000000000,
+          "registerFileGas": 256313,
+          "createDealGas": 188043,
+          "totalGas": 444356,
+          "cid": "bafkreigwbufvu3xc7qccsfnuthwchrjpzmiaohu4bibbr2wou6swtuowz4",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xfbf16e0d09cceab2df1dc6fe76536e1a97b0dd1791b59899ba919b92dbc7b4b9",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256313,
+              "calldataZeroBytes": 324,
+              "calldataNonzeroBytes": 256,
+              "calldataFloorGas": 34480,
+              "executionGasNet": 229921
+            },
+            "createDeal": {
+              "hash": "0xdc80892cfc218532ec7cf1e6b01aee1276a5d6d5aa87e4cf4fe07a1e393dfa7e",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -3123,
+        "ssim": -0.015701059819126506,
+        "storageWei": -3123000000000,
+        "registerFileGas": 178,
+        "createDealGas": 0,
+        "totalGas": 178
+      }
+    },
+    {
+      "sourceId": 867,
+      "patchId": "0867_0_0",
+      "x": 0,
+      "y": 0,
+      "pixelSha256": "f6318faf6d06298ee50f9639d98325e5769d04fd5faa67f34f50b4cb17203b2e",
+      "inSample": true,
+      "originalSha256": "0x8ef82e67b7b4152043fdc55a685ae27d5a41dcc5e86662ed33b3509447d0168e",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 6960,
+          "ssim": 0.9850505501874692,
+          "codec": 2,
+          "quality": 85,
+          "storageWei": 6960000000000,
+          "registerFileGas": 256267,
+          "createDealGas": 188043,
+          "totalGas": 444310,
+          "cid": "bafkreidzkrac6tfyfov5ziyolflnn5ko6e3kmls3jvgfj5wmsgdi5nruci",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x0101cc363b74ac6d33d03b48e0f145609f541a1d5b5555eabe9b11015fe9bc11",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256267,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229851
+            },
+            "createDeal": {
+              "hash": "0x74dc83183aae624d509906f41732131eb8382898b317e5d364b793ad90d03b0e",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 7330,
+          "ssim": 0.9796501852172418,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 7330000000000,
+          "registerFileGas": 256353,
+          "createDealGas": 188043,
+          "totalGas": 444396,
+          "cid": "bafkreiew2ltmakyrrme2cpxjtjibl3qyrvavvctgwlku4ef247ai7wn6lm",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x9825cb3b93f3d82afb2ce544ca109961bfc282a00c5e9161229282eabbfd1a61",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256353,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229949
+            },
+            "createDeal": {
+              "hash": "0x4b1e105296d29895eeb8d232e8e19b02103b145b4abecdb98cb573e961b64543",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -370,
+        "ssim": 0.005400364970227445,
+        "storageWei": -370000000000,
+        "registerFileGas": -86,
+        "createDealGas": 0,
+        "totalGas": -86
+      }
+    },
+    {
+      "sourceId": 878,
+      "patchId": "0878_960_0",
+      "x": 960,
+      "y": 0,
+      "pixelSha256": "35e4d20f7366e5999a6b6820d0b7a19f233620a94fca15c0168b7e5645824990",
+      "inSample": true,
+      "originalSha256": "0xa74681807fff5f1249bfb52a1d9ffd15f433c9104b5b62cc2a4f2739d06fd63e",
+      "methods": {
+        "hgb": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 4588,
+          "ssim": 0.9698181703132513,
+          "codec": 2,
+          "quality": 70,
+          "storageWei": 4588000000000,
+          "registerFileGas": 256405,
+          "createDealGas": 188043,
+          "totalGas": 444448,
+          "cid": "bafkreicn5x2qxekif5ly434hj4bcyvbnnwa4mzgtn4hevq7irfnccaudum",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0x34f5d1c220323a92c6f18cbc713f25c7b062d9af6e09a543dd81fdab2bb2cc52",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256405,
+              "calldataZeroBytes": 322,
+              "calldataNonzeroBytes": 258,
+              "calldataFloorGas": 34540,
+              "executionGasNet": 229989
+            },
+            "createDeal": {
+              "hash": "0x05577f3b675d453f40a7afae20e864e3409267e828121f6248af13284e80bd96",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        },
+        "jpeg85": {
+          "metThreshold": true,
+          "encodings": 1,
+          "sizeBytes": 8420,
+          "ssim": 0.9769676581480566,
+          "codec": 0,
+          "quality": 85,
+          "storageWei": 8420000000000,
+          "registerFileGas": 256299,
+          "createDealGas": 188043,
+          "totalGas": 444342,
+          "cid": "bafkreigdhvtldlqpdl3eerqfhaigy3qgwfxrcsxc32727w3cbtftq5s7ta",
+          "cidAsciiLength": 59,
+          "n08Pass": true,
+          "dealId": 1,
+          "receipts": {
+            "registerFile": {
+              "hash": "0xb3c08abb45b6c6aad05f09135578262cfbc86ff4328dd02db62d343999cd42df",
+              "block": 6,
+              "timestamp": 1800000006,
+              "status": 1,
+              "gasUsed": 256299,
+              "calldataZeroBytes": 323,
+              "calldataNonzeroBytes": 257,
+              "calldataFloorGas": 34510,
+              "executionGasNet": 229895
+            },
+            "createDeal": {
+              "hash": "0x02096429da92ac988fee27a7e098431617f6e5fd36b7650bb2c6c13ae4247d8d",
+              "block": 7,
+              "timestamp": 1800000007,
+              "status": 1,
+              "gasUsed": 188043,
+              "calldataZeroBytes": 100,
+              "calldataNonzeroBytes": 64,
+              "calldataFloorGas": 24560,
+              "executionGasNet": 165619
+            }
+          }
+        }
+      },
+      "deltaHgbMinusJpeg85": {
+        "sizeBytes": -3832,
+        "ssim": -0.00714948783480529,
+        "storageWei": -3832000000000,
+        "registerFileGas": 106,
+        "createDealGas": 0,
+        "totalGas": 106
+      }
+    }
+  ],
+  "summary": {
+    "sampleCount": 15,
+    "pairCount": 14,
+    "failedSsim": {
+      "hgb": 0,
+      "jpeg85": 1
+    },
+    "n08": {
+      "hgb": {
+        "passes": 14,
+        "maxGas": 444600
+      },
+      "jpeg85": {
+        "passes": 14,
+        "maxGas": 444870
+      }
+    },
+    "metrics": {
+      "sizeBytes": {
+        "hgbMean": 2241.5,
+        "hgbMedian": 1930.0,
+        "jpeg85Mean": 4491.642857142857,
+        "jpeg85Median": 5040.0,
+        "meanDelta": -2250.1428571428573,
+        "medianDelta": -2122.5,
+        "relativeDiffPct": -50.09621042253073
+      },
+      "ssim": {
+        "hgbMean": 0.9773132777848069,
+        "hgbMedian": 0.9783080980397674,
+        "jpeg85Mean": 0.9862793875161291,
+        "jpeg85Median": 0.9881471381361244,
+        "meanDelta": -0.008966109731322105,
+        "medianDelta": -0.00923951277678181,
+        "relativeDiffPct": -0.9090841646708832
+      },
+      "storageWei": {
+        "hgbMean": 2241500000000,
+        "hgbMedian": 1930000000000.0,
+        "jpeg85Mean": 4491642857142.857,
+        "jpeg85Median": 5040000000000.0,
+        "meanDelta": -2250142857142.857,
+        "medianDelta": -2122500000000.0,
+        "relativeDiffPct": -50.09621042253073
+      },
+      "registerFileGas": {
+        "hgbMean": 256317.57142857142,
+        "hgbMedian": 256351.0,
+        "jpeg85Mean": 256442.57142857142,
+        "jpeg85Median": 256435.0,
+        "meanDelta": -125,
+        "medianDelta": -169.0,
+        "relativeDiffPct": -0.04874385688135133
+      },
+      "createDealGas": {
+        "hgbMean": 188042.14285714287,
+        "hgbMedian": 188043.0,
+        "jpeg85Mean": 188040.42857142858,
+        "jpeg85Median": 188043.0,
+        "meanDelta": 1.7142857142857142,
+        "medianDelta": 0.0,
+        "relativeDiffPct": 0.0009116580552966194
+      },
+      "totalGas": {
+        "hgbMean": 444359.71428571426,
+        "hgbMedian": 444394.0,
+        "jpeg85Mean": 444483,
+        "jpeg85Median": 444472.0,
+        "meanDelta": -123.28571428571429,
+        "medianDelta": -163.0,
+        "relativeDiffPct": -0.02773687953998562
+      }
+    }
+  }
+}

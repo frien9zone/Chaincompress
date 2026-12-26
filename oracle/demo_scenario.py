@@ -155,7 +155,7 @@ def wait_until(chain, timestamp, wait_seconds, warp_anvil):
 def main_scenario(chain, kubo, rate, term, accept_window, wait_seconds, warp_anvil):
     config, ledger = chain.config, chain.config["transactions"]
     accounts = config["accounts"]
-    owner, provider, auditor = (accounts[name] for name in ("owner", "provider", "auditor"))
+    owner = accounts["owner"]
     assert_deployment(chain, accounts)
     require("seed" in config, "Run seed before demo")
     if "registerFile" in ledger:
@@ -171,27 +171,40 @@ def main_scenario(chain, kubo, rate, term, accept_window, wait_seconds, warp_anv
     require(genuine["accepted"] and not changed["accepted"], "Expected genuine bytes accepted and changed bytes rejected")
     require(genuine["expectedSha256"] == changed["expectedSha256"] == record["compressedHash"]
             and genuine["actualSha256"] != changed["actualSha256"], "Unexpected integrity result")
+    return complete_deal(chain, reg, genuine, changed, rate, term, accept_window, wait_seconds, warp_anvil)
+
+
+def complete_deal(chain, reg, genuine, changed, rate, term, accept_window, wait_seconds, warp_anvil, *, scope=""):
+    config, ledger = chain.config, chain.config["transactions"]
+    state = config if not scope else config.setdefault("scenarios", {}).setdefault(scope, {})
+    owner, provider, auditor = (config["accounts"][name] for name in ("owner", "provider", "auditor"))
+    record = reg["record"]
+    file_id = record["requestId"]
+
+    def label(name):
+        return f"{name}.{scope}" if scope else name
 
     amount = record["sizeBytes"] * rate
     intent = {"rate": rate, "term": term, "acceptWindow": accept_window, "amount": amount}
-    if "dealIntent" not in config:
-        config["dealIntent"] = {**intent, "acceptBy": chain.latest()["timestamp"] + accept_window}
+    if "dealIntent" not in state:
+        state["dealIntent"] = {**intent, "acceptBy": chain.latest()["timestamp"] + accept_window}
         chain.save()
-    agreement = config["dealIntent"]
+    agreement = state["dealIntent"]
     require(all(agreement.get(field) == value for field, value in intent.items()), "Demo terms differ from the saved deal")
     accept_by = agreement["acceptBy"]
     storage = chain.contract("StorageDeal")
-    receipt = chain.transact(storage.functions.createDeal(file_id, provider, rate, term, accept_by), owner, value=amount)
+    receipt = chain.transact(storage.functions.createDeal(file_id, provider, rate, term, accept_by), owner,
+                             value=amount, label=label("createDeal"))
     created = event(receipt, storage.events.DealCreated, {"fileId": file_id, "provider": provider, "amount": amount})
     deal_id = created["dealId"]
     details = deal_record(chain, storage, deal_id)
     expected = {"dealId": deal_id, "owner": owner, "provider": provider, "fileId": file_id,
                 "rate": rate, "amount": amount, "term": term, "acceptBy": accept_by}
     require(all(details[key] == value for key, value in expected.items()), "Stored deal differs from the agreed terms")
-    if "acceptDeal" not in ledger:
+    if label("acceptDeal") not in ledger:
         require(details["status"] == 0 and chain.latest()["timestamp"] < accept_by, "Deal is not actionable before acceptBy")
         require(chain.web3.eth.get_balance(storage.address) == amount, "Escrow balance differs from the payment")
-    receipt = chain.transact(storage.functions.acceptDeal(deal_id), provider)
+    receipt = chain.transact(storage.functions.acceptDeal(deal_id), provider, label=label("acceptDeal"))
     accepted_at = chain.web3.eth.get_block(receipt["blockNumber"])["timestamp"]
     ends_at = accepted_at + term
     event(receipt, storage.events.DealAccepted, {"dealId": deal_id, "endsAt": ends_at})
@@ -199,17 +212,17 @@ def main_scenario(chain, kubo, rate, term, accept_window, wait_seconds, warp_anv
     require(details["endsAt"] == ends_at and details["status"] in (1, 2), "Unexpected accepted deal state")
     wait_until(chain, ends_at, wait_seconds, warp_anvil)
 
-    if "settleDeal" not in ledger:
+    if label("settleDeal") not in ledger:
         require(chain.call(storage.functions.credits(provider)) == 0, "Use a provider without unrelated credits")
-    receipt = chain.transact(storage.functions.settleDeal(deal_id), owner)
+    receipt = chain.transact(storage.functions.settleDeal(deal_id), owner, label=label("settleDeal"))
     event(receipt, storage.events.DealSettled, {"dealId": deal_id, "amount": amount})
     settled_at = chain.web3.eth.get_block(receipt["blockNumber"])["timestamp"]
     require(settled_at >= ends_at, "Settlement was confirmed before the agreed end")
-    if "withdraw" not in ledger:
+    if label("withdraw") not in ledger:
         require(chain.call(storage.functions.credits(provider)) == amount, "Incorrect provider credit")
-        config["creditBeforeWithdrawal"] = amount
+        state["creditBeforeWithdrawal"] = amount
         chain.save()
-    receipt = chain.transact(storage.functions.withdraw(), provider)
+    receipt = chain.transact(storage.functions.withdraw(), provider, label=label("withdraw"))
     event(receipt, storage.events.Withdrawal, {"account": provider, "amount": amount})
     credit = chain.call(storage.functions.credits(provider))
     final = deal_record(chain, storage, deal_id)
@@ -220,15 +233,16 @@ def main_scenario(chain, kubo, rate, term, accept_window, wait_seconds, warp_anv
     evidence_hash = digest((json_text(payload) + "\n").encode("utf-8"))
     registry = chain.contract("FileRegistry")
     audit = chain.contract("ModelAudit")
-    receipt = chain.transact(registry.functions.auditFile(file_id, record["actualSsim"], evidence_hash), auditor)
+    receipt = chain.transact(registry.functions.auditFile(file_id, record["actualSsim"], evidence_hash), auditor,
+                             label=label("auditFile"))
     audited = event(receipt, audit.events.QualityAudited, {
         "fileId": file_id, "modelId": record["modelId"], "auditor": auditor,
         "score": record["actualSsim"], "evidenceHash": evidence_hash,
     })
     result = {"record": record, "integrity": payload, "auditEvent": audited, "deal": final, "acceptedAt": accepted_at,
-              "settledAt": settled_at, "creditBeforeWithdrawal": config["creditBeforeWithdrawal"], "creditAfterWithdrawal": credit,
+              "settledAt": settled_at, "creditBeforeWithdrawal": state["creditBeforeWithdrawal"], "creditAfterWithdrawal": credit,
               "totalCostWei": chain.spent()}
-    config["demo"] = result
+    state["demo"] = result
     chain.save()
     return result
 

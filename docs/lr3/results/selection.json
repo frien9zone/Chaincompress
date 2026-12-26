@@ -1,0 +1,168 @@
+{
+  "seed": 42,
+  "threshold": 0.95,
+  "split_manifest_sha256": "757eeb19c05feb45f31f31251a74f58282ef5187c50beca0c04c2495ce723241",
+  "hyperparameter_rule": "Minimum validation RMSE per target; first grid entry on exact tie.",
+  "compression_rule": "Lowest mean attempts within 1% of the smallest mean accepted size, then size, then fixed grid order.",
+  "policies": [
+    {
+      "family": "ridge",
+      "margin": 0,
+      "mean_bytes": 6161.4,
+      "mean_attempts": 1.5733333333333333,
+      "success": 300
+    },
+    {
+      "family": "ridge",
+      "margin": 0.0025,
+      "mean_bytes": 6351.793333333333,
+      "mean_attempts": 1.45,
+      "success": 300
+    },
+    {
+      "family": "ridge",
+      "margin": 0.005,
+      "mean_bytes": 6550.56,
+      "mean_attempts": 1.3766666666666667,
+      "success": 300
+    },
+    {
+      "family": "ridge",
+      "margin": 0.01,
+      "mean_bytes": 6880.75,
+      "mean_attempts": 1.2766666666666666,
+      "success": 300
+    },
+    {
+      "family": "ridge",
+      "margin": 0.02,
+      "mean_bytes": 8434.723333333333,
+      "mean_attempts": 1.09,
+      "success": 300
+    },
+    {
+      "family": "hgb",
+      "margin": 0,
+      "mean_bytes": 6153.386666666666,
+      "mean_attempts": 1.4833333333333334,
+      "success": 300
+    },
+    {
+      "family": "hgb",
+      "margin": 0.0025,
+      "mean_bytes": 6299.683333333333,
+      "mean_attempts": 1.42,
+      "success": 300
+    },
+    {
+      "family": "hgb",
+      "margin": 0.005,
+      "mean_bytes": 6415.716666666666,
+      "mean_attempts": 1.33,
+      "success": 300
+    },
+    {
+      "family": "hgb",
+      "margin": 0.01,
+      "mean_bytes": 6662.893333333333,
+      "mean_attempts": 1.22,
+      "success": 300
+    },
+    {
+      "family": "hgb",
+      "margin": 0.02,
+      "mean_bytes": 7480.723333333333,
+      "mean_attempts": 1.0633333333333332,
+      "success": 300
+    }
+  ],
+  "families": {
+    "ridge": {
+      "version": "lr3-ridge-v1",
+      "sha256": "497fe47ae62d8979fd8e6afeec182c216904c71f0d3cb93ea52a4b3d54b69d67",
+      "artifact_bytes": 1785,
+      "selected": {
+        "ssim": {
+          "family": "ridge",
+          "target": "ssim",
+          "parameters": {
+            "alpha": 0.01
+          },
+          "fit_seconds": 0.06967979995533824,
+          "mae": 0.015628467951385627,
+          "rmse": 0.024924621131990933,
+          "r2": 0.46408345499023695
+        },
+        "size_bytes": {
+          "family": "ridge",
+          "target": "size_bytes",
+          "parameters": {
+            "alpha": 0.01
+          },
+          "fit_seconds": 0.013214200269430876,
+          "mae": 1907.2520119070152,
+          "rmse": 2438.613834869795,
+          "r2": 0.8388233518378087
+        }
+      },
+      "policy": {
+        "family": "ridge",
+        "margin": 0,
+        "mean_bytes": 6161.4,
+        "mean_attempts": 1.5733333333333333,
+        "success": 300
+      },
+      "validation_error_q95": {
+        "ssim": 0.04900030911047671,
+        "size_bytes": 5011.949286981892,
+        "ssim_overestimate": 0.048667599185696256
+      }
+    },
+    "hgb": {
+      "version": "lr3-hgb-v1",
+      "sha256": "8c5224baf513c26b217aa5cb6645fd631eb7af8a38b0fbc479e1a24b82a75e29",
+      "artifact_bytes": 294568,
+      "selected": {
+        "ssim": {
+          "family": "hgb",
+          "target": "ssim",
+          "parameters": {
+            "max_iter": 200,
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 15
+          },
+          "fit_seconds": 0.5690529998391867,
+          "mae": 0.012227624071243016,
+          "rmse": 0.020161824207009696,
+          "r2": 0.6493291375728959
+        },
+        "size_bytes": {
+          "family": "hgb",
+          "target": "size_bytes",
+          "parameters": {
+            "max_iter": 200,
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15
+          },
+          "fit_seconds": 0.7907636999152601,
+          "mae": 673.6379738009609,
+          "rmse": 955.911728568786,
+          "r2": 0.9752342414972528
+        }
+      },
+      "policy": {
+        "family": "hgb",
+        "margin": 0,
+        "mean_bytes": 6153.386666666666,
+        "mean_attempts": 1.4833333333333334,
+        "success": 300
+      },
+      "validation_error_q95": {
+        "ssim": 0.0444659716061154,
+        "size_bytes": 1991.8454985983215,
+        "ssim_overestimate": 0.03772487174173162
+      }
+    }
+  },
+  "winner": "hgb"
+}
