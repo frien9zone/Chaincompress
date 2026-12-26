@@ -125,7 +125,7 @@ python -m oracle.rehearse_sepolia --evidence-dir "$run_dir/evidence"
 Після налаштування Foundry/Kubo і встановлення залежностей як вище, додайте власний DIV2K CSV (24 000 рядків) та офіційний validation HR ZIP до `data/processed/div2k_measurements.csv` та `data/raw/DIV2K_valid_HR.zip` відповідно. CSV та ZIP не публікуються. Запустіть з кореня:
 ```bash
 git checkout lab4
-python -m pip install -r backend/requirements.txt
+python -m pip install -r experiments/lr4/requirements.txt
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 forge build
